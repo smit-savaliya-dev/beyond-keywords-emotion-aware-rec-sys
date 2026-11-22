@@ -40,3 +40,4 @@ M7f_nrms_emotion_head_item,,Neural,Standard,True,plan v8 candidate,False,False,0
 B0_R1,Combined ranker,Combined,Standard,False,final,True,True,0.6852,0.4137,0.3247,0.6628,0.4159,0.3208
 B1_R1,,Combined,Standard,True,own blend weight (not the fair twin),False,False,0.6896,0.4184,0.3287,0.6689,0.4205,0.3247
 B1_R1_same_weight,Combined + emotion,Combined,Standard,True,final,True,True,,,,0.665143556511007,0.4176939831419762,0.3217742297127853
+B1d_R1_same_weight,,Combined,Standard,True,"week 10 secondary result, computed after the main results",False,False,0.690165620755031,0.4176751054938175,0.3280121288626991,0.6661764077183799,0.417936377421553,0.3223243956683755

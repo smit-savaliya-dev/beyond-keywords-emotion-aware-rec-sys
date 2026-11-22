@@ -158,7 +158,7 @@ def add_version_row(v, t):
 
     def val(df, k):
         r = df[(df["comparison"] == "main") & (df["metric"] == k)]
-        return round(float(r["value_b"].iloc[0]), 4)
+        return float(r["value_b"].iloc[0])
     row = {"model": "B1d_R1_same_weight", "display_name_if_shown": "", "approach": "Combined", "setting": "Standard", "emotion": True,
            "role": f"week 10 {LABEL}", "shown_in_figures": False, "chosen_on_valid": False, "valid_auc": val(v, "auc"),
            "valid_ndcg@10": val(v, "ndcg@10"), "valid_mrr": val(v, "mrr"), "dev_auc": val(t, "auc"), "dev_ndcg@10": val(t, "ndcg@10"),
@@ -180,7 +180,7 @@ def figure():
     v, t = pd.read_csv(TABLES / "combined_m7d_valid.csv"), pd.read_csv(TABLES / "combined_m7d_test.csv")
     both = pd.concat([v, t], ignore_index=True)
     models = ["B0_R1", "B1_R1_same_weight", "B1d_R1_same_weight"]
-    short = {"B0_R1": "Combined ranker", "B1_R1_same_weight": "+ emotion\n(main results)", "B1d_R1_same_weight": "+ emotion\n(final neural)"}
+    short = {"B0_R1": "ranker", "B1_R1_same_weight": "main", "B1d_R1_same_weight": "new"}
     rows = []
     for part in ("valid", "dev"):
         for k in ("auc", "ndcg@10"):
@@ -201,7 +201,7 @@ def figure():
     tm = t[(t["comparison"] == "main") & (t["metric"] == "auc")].iloc[0]
     better_old = t[(t["comparison"] == "new vs main-results version") & (t["metric"] == "auc")].iloc[0]
     verdict = ("beats" if tm["significant_holm"] and tm["gain"] > 0 else "does not clearly beat")
-    title = f"With the final neural + emotion part, Combined + emotion {verdict} the ranker"
+    title = f"Combined + emotion with the final neural part {verdict} the ranker"
     if len(title) > 74:
         title = f"Final neural + emotion in the blend: {'a significant' if verdict == 'beats' else 'no clear'} gain over the ranker"
     cap = (f"What this shows: AUC and nDCG@10 of the Combined ranker and two Combined + emotion blends, all at the ranker's weight "
@@ -213,34 +213,37 @@ def figure():
     hatch = {"B0_R1": None, "B1_R1_same_weight": "//", "B1d_R1_same_weight": None}
     for i, (k, axis) in enumerate((("auc", "AUC: chance a clicked article ranks above a non-clicked one"),
                                    ("ndcg@10", "nDCG@10: quality of the top-10 order (1 = perfect)"))):
-        ax = fig.add_axes([0.075 + i * 0.475, 0.25, 0.42, 0.56])
+        ax = fig.add_axes([0.085 + i * 0.5, 0.24, 0.39, 0.5])
         d = p[p["metric"] == k]
         lo = float(np.floor(d["value"].min() * 0.985 / 0.01) * 0.01)
-        hi = float(d["value"].max()) + (float(d["value"].max()) - lo) * 0.45
+        hi = float((d["value"] + (d["ci_high"] - d["gain"]).fillna(0)).max()) + (float(d["value"].max()) - lo) * 0.42
         for j, part in enumerate(("valid", "dev")):
             for m_i, code in enumerate(models):
                 r = d[(d["part"] == part) & (d["model"] == code)].iloc[0]
-                x = j * 4 + m_i
+                x = j * 4.2 + m_i * 1.1
                 col = shades[code] if r["significant_holm"] else ps.NS_GREY
                 ax.bar(x, r["value"], width=0.86, color=col, hatch=hatch[code], edgecolor="white", linewidth=2, zorder=2)
-                ax.text(x, r["value"] + (hi - lo) * 0.012, r["label"], ha="center", va="bottom", fontsize=13, zorder=4)
+                top = r["value"] + (0 if code == "B0_R1" else r["ci_high"] - r["gain"])
+                ax.text(x, top + (hi - lo) * 0.012, r["label"], ha="center", va="bottom", fontsize=13, zorder=4)
                 if code != "B0_R1":
                     ax.errorbar(x, r["value"], yerr=[[r["gain"] - r["ci_low"]], [r["ci_high"] - r["gain"]]], color=ps.INK, capsize=5,
                                 lw=1.6, zorder=3)
-                    ax.text(x, r["value"] + (hi - lo) * 0.09, r["gain_label"].replace(" (", "\n("), ha="center", va="bottom",
+                    ax.text(x, top + (hi - lo) * 0.075, r["gain_label"].replace(" (", "\n("), ha="center", va="bottom",
                             fontsize=12.5, color=ps.INK if r["significant_holm"] else ps.MUTED,
                             weight="bold" if r["significant_holm"] else "normal", zorder=4)
-        ax.set_xticks([0, 1, 2, 4, 5, 6])
-        ax.set_xticklabels([short[c] for c in models] * 2, fontsize=12.5)
+        ax.set_xticks([j * 4.2 + m * 1.1 for j in range(2) for m in range(3)])
+        ax.set_xticklabels([short[c] for c in models] * 2, fontsize=13)
         for j, part in enumerate(("Validation (14 Nov)", "Test day (15 Nov)")):
-            ax.text(j * 4 + 1, -0.2, part, transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=15, weight="bold")
+            ax.text(j * 4.2 + 1.1, -0.1, part, transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=15, weight="bold")
         ax.set_ylim(lo, hi)
-        ax.set_xlim(-0.7, 6.7)
+        ax.set_xlim(-0.7, 7.1)
         ax.set_ylabel(textwrap.fill(axis, 36), fontsize=14)
-        ax.set_title(f"{'AUC' if k == 'auc' else 'nDCG@10'} (axis starts at {lo:.2f}); above the bars: gain over the ranker", fontsize=13.5,
+        ax.set_title(f"{'AUC' if k == 'auc' else 'nDCG@10'} (axis starts at {lo:.2f}); bold = gain over the ranker", fontsize=13.5,
                      loc="left", color=ps.MUTED)
         ps.tidy(ax)
     from matplotlib.patches import Patch
+    fig.text(0.035, 0.815, "Bar names: ranker = Combined ranker;  main = Combined + emotion in the main results;  new = with the final neural + emotion", ha="left",
+             fontsize=12.5, color=ps.MUTED)
     fig.legend([Patch(color=shades["B0_R1"]), Patch(facecolor=shades["B1_R1_same_weight"], hatch="//", edgecolor="white"),
                 Patch(color=shades["B1d_R1_same_weight"]), Patch(color=ps.NS_GREY)],
                ["Combined ranker (without emotion)", "Combined + emotion, in the main results (earlier neural + emotion)",

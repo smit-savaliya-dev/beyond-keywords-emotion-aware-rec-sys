@@ -1,0 +1,10 @@
+{
+  "read_at": "2026-11-22T14:50:22+00:00",
+  "freeze_commit": "755cd42689f8527e11c163c58f161d4414af937f",
+  "weights": {
+    "B0_R1": 0.6,
+    "B1_R1_same_weight": 0.6,
+    "B1d_R1_same_weight": 0.6,
+    "B1d_R1_own_weight": 0.6
+  }
+}
