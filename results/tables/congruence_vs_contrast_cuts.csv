@@ -1,0 +1,13 @@
+what,value
+similarity decile cut 1,-0.0783176422517161
+similarity decile cut 2,-0.04831315737136288
+similarity decile cut 3,-0.03029294362443402
+similarity decile cut 4,-0.01697153837965774
+similarity decile cut 5,-0.005901378899151766
+similarity decile cut 6,0.004316206895116646
+similarity decile cut 7,0.015176584154403297
+similarity decile cut 8,0.02813282700269234
+similarity decile cut 9,0.046973406917976315
+popularity: median earlier clicks among articles with any (fit),18.0
+negative share: lower tertile cut (fit readers) = mostly positive at or below,0.3786337624049706
+negative share: upper tertile cut (fit readers) = mostly negative above,0.42790045873865534

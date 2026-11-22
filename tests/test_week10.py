@@ -48,3 +48,34 @@ def test_combined_m7d_figure_labels_equal_their_csv():
     assert (d["value"].astype(float).map(lambda x: f"{x:.4f}") == d["label"]).all()
     assert not d["name"].str.contains(r"\bM\d|B\d|_R1").any()
     assert (WEEK10 / "combined_m7d_comparison.png").stat().st_size > 10_000
+
+
+# ------------------------------------------------------------------------------------------------------------------------- task B
+def test_congruence_uses_no_test_day_and_cuts_come_from_fit():
+    src = (ROOT / "scripts" / "10_congruence_contrast.py").read_text(encoding="utf-8")
+    assert '"dev"' not in src and "'dev'" not in src and "load_truth" not in src
+    for name in ("deciles", "controls", "within_impression", "mood_repair", "summary"):
+        assert set(pd.read_csv(TABLES / f"congruence_vs_contrast_{name}.csv")["part"]) == {"fit", "valid"}
+    cuts = pd.read_csv(TABLES / "congruence_vs_contrast_cuts.csv")
+    dec = cuts[cuts["what"].str.startswith("similarity decile")]["value"].to_numpy()
+    assert len(dec) == 9 and (np.diff(dec) > 0).all()
+    d = pd.read_csv(TABLES / "congruence_vs_contrast_deciles.csv")
+    fit = d[d["part"] == "fit"]
+    assert (fit["rows"] / fit["rows"].sum()).between(0.099, 0.101).all()      # equal-sized deciles on fit
+
+
+def test_congruence_shuffled_control_sits_at_chance():
+    w = pd.read_csv(TABLES / "congruence_vs_contrast_within_impression.csv")
+    sh = w[w["group"].str.startswith("shuffled")]
+    assert ((sh["share"] - 0.5).abs() < 0.02).all() and ((sh["auc"] - 0.5).abs() < 0.005).all()
+    real = w[w["group"] == "all readers"].set_index("part")
+    assert (real["share"] > sh.set_index("part")["share"] + 0.05).all()
+
+
+def test_congruence_figure_labels_equal_their_csv():
+    for name in ("congruence_curve", "congruence_controls", "mood_repair"):
+        d = pd.read_csv(WEEK10 / f"{name}.csv", dtype={"label": str})
+        assert (d["ctr"].map(lambda x: f"{100 * x:.1f}%") == d["label"]).all(), name
+        assert (FIGURES / "4_analysis" / f"{name}.png").exists()
+    d = pd.read_csv(WEEK10 / "congruence_within_impression.csv", dtype={"label": str})
+    assert (d["share"].map(lambda x: f"{100 * x:.1f}%") == d["label"]).all()
