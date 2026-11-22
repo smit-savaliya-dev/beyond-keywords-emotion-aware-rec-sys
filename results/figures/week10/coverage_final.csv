@@ -1,0 +1,9 @@
+part,approach,model,name,emotion,coverage,coverage_ci_low,coverage_ci_high,label,diff_label
+valid,Meaning,M2_sbert,Meaning match,False,0.54248046875,0.5304446650227378,0.5539817204535589,54.2%,
+valid,Meaning,M3b_plus,Meaning + emotion,True,0.5426432291666666,0.5306142325890513,0.5535945017320608,54.3%,+0.0 pts (not significant)
+valid,LightGBM,M4v6_R1,LightGBM,False,0.58935546875,0.5761263304596518,0.601254644282454,58.9%,
+valid,LightGBM,M5v6_R1,LightGBM + emotion,True,0.5906575520833334,0.5779719949190502,0.6025920483231703,59.1%,+0.1 pts (not significant)
+valid,Neural,M6_nrms,Neural,False,0.49658203125,0.4854831158120131,0.5074857003178468,49.7%,
+valid,Neural,M7d_nrms_emotion_fusion,Neural + emotion,True,0.505859375,0.4942009086988071,0.5171937300573637,50.6%,+0.9 pts
+valid,Combined,B0_R1,Combined,False,0.5576171875,0.5450487237128439,0.5694270792145303,55.8%,
+valid,Combined,B1d_R1_same_weight,Combined + emotion (final neural + emotion),True,0.5631510416666666,0.550551065081884,0.5747226651518001,56.3%,+0.6 pts (not significant)

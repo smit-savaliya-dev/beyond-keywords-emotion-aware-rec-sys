@@ -49,6 +49,10 @@ Built by `python scripts/08_week9_figures.py` (D110); copies and the names / glo
 | `4_analysis/not_topic.png` | Result 2 | Discussion: emotion is not just topic | Inside one category the emotion match still beats chance (AUC 0.555 vs 0.500): it is not just topic. | behaviour_e5_within_category_auc.csv, behaviour_e5_m3_gain_within_category.csv |
 | `4_analysis/list_quality.png` | Result 2 | Discussion: list quality (diversity, coverage) | Emotion changes the variety of the top 10 by about 1% or less; category variety falls slightly but significantly for LightGBM, Neural, Combined. Uses the earlier emotion versions of the meaning (M3) and neural (M7b) models. | final_all_metrics.csv, final_twin_gains_all_metrics.csv |
 
+## Week-10 additions (secondary analyses)
+
+`4_analysis/list_quality.png` above used EARLIER emotion models (M3, M7b); for the thesis it is replaced by `week10/diversity_final.png` (final models, D114). Week-10 figures and takeaways: `week10/README.md`; copies of the task B and C figures are in `4_analysis/` as new files (congruence_curve, congruence_within_impression, congruence_controls, mood_repair, diversity_final, coverage_final). The main figures in `3_results/` are unchanged.
+
 ## EDA (kept as it is)
 
 `EDA/` holds the exploratory charts, written by other scripts and not by this one (D102):

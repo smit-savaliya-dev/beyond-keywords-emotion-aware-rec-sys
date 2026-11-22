@@ -79,3 +79,31 @@ def test_congruence_figure_labels_equal_their_csv():
         assert (FIGURES / "4_analysis" / f"{name}.png").exists()
     d = pd.read_csv(WEEK10 / "congruence_within_impression.csv", dtype={"label": str})
     assert (d["share"].map(lambda x: f"{100 * x:.1f}%") == d["label"]).all()
+
+
+# ------------------------------------------------------------------------------------------------------------------------- task C
+def test_diversity_tables_cover_every_pair_and_measure():
+    for f in ("diversity_final_valid.csv", "diversity_final_test.csv"):
+        d = pd.read_csv(TABLES / f)
+        assert len(d) == 4 * 7 and set(d["approach"]) == {"Meaning", "LightGBM", "Neural", "Combined"}
+        assert (d["p_holm"] >= d["p"] - 1e-15).all()
+        assert np.allclose(d["diff"], d["emotion_value"] - d["twin_value"], atol=1e-9)
+        assert (d["ci_low"] <= d["diff"]).all() and (d["diff"] <= d["ci_high"]).all()
+        assert set(d["pair_verdict"]) <= {"narrows", "widens", "no meaningful change"}
+    assert "B1d_R1_same_weight" in set(pd.read_csv(TABLES / "diversity_final_valid.csv")["emotion_model"])
+
+
+def test_diversity_reads_no_click_label():
+    src = (ROOT / "scripts" / "11_diversity_final.py").read_text(encoding="utf-8")
+    body = src.split("def check_top10", 1)[0]          # check_top10 reads valid labels only, to compare with src.final_eval
+    assert '"label"' not in body and "load_truth" not in body
+
+
+def test_diversity_figure_labels_equal_their_csv():
+    d = pd.read_csv(WEEK10 / "diversity_final.csv", dtype={"label": str}, keep_default_na=False)
+    assert (d["value"].astype(float).map(lambda x: f"{x:.3f}") == d["label"]).all()
+    c = pd.read_csv(WEEK10 / "coverage_final.csv", dtype={"label": str}, keep_default_na=False)
+    assert (c["coverage"].astype(float).map(lambda x: f"{100 * x:.1f}%") == c["label"]).all()
+    assert not c["name"].str.contains(r"\bM\d|B\d|_R1").any()
+    for name in ("diversity_final", "coverage_final"):
+        assert (FIGURES / "4_analysis" / f"{name}.png").read_bytes() == (WEEK10 / f"{name}.png").read_bytes()

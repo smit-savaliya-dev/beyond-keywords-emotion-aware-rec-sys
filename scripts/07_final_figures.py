@@ -1013,6 +1013,9 @@ def takeaways(data):
     return t
 
 
+WEEK10_NOTE = ['## Week-10 additions (secondary analyses)', '', '`4_analysis/list_quality.png` above used EARLIER emotion models (M3, M7b); for the thesis it is replaced by `week10/diversity_final.png` (final models, D114). Week-10 figures and takeaways: `week10/README.md`; copies of the task B and C figures are in `4_analysis/` as new files (congruence_curve, congruence_within_impression, congruence_controls, mood_repair, diversity_final, coverage_final). The main figures in `3_results/` are unchanged.', '']
+
+
 def readme(out, data, skipped):
     tk = takeaways(data)
     lines = ["# Final charts", "",
@@ -1033,7 +1036,8 @@ def readme(out, data, skipped):
         lines[i:i] = block.split("\n") + ["", "## Other final charts", ""]
     if skipped:
         lines += ["", "## Not built", ""] + [f"- `{n}`: missing {why}" for n, why in skipped]
-    lines += ["", "## EDA (kept as it is)", "",
+    lines += [""] + WEEK10_NOTE[:-1]                         # week 10 (D114): list_quality is replaced for the thesis
+    lines += ["## EDA (kept as it is)", "",
               "`EDA/` holds the exploratory charts, written by other scripts and not by this one (D102):", "",
               "| Chart | Report section | Written by |", "|---|---|---|",
               "| `EDA/01_part_sizes.png` ... `EDA/06_integrity.png`, `EDA/eda_overview.png`, `EDA/eda_stats.json` | Data: exploratory analysis | `scripts/01_04_eda.py` |",

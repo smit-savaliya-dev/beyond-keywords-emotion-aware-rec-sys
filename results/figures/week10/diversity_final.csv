@@ -1,0 +1,27 @@
+measure,approach,model,name,emotion,value,diff,ci_low,ci_high,pct_of_twin,significant_holm,label,diff_label
+emo_entropy,Meaning,M2_sbert,Meaning match,False,1.6981687867734117,,,,,True,1.698,
+emo_entropy,Meaning,M3b_plus,Meaning + emotion,True,1.6900190880452242,-0.0081496987281875,-0.0102032730457159,-0.006096124410659,-0.4799109954006557,True,1.690,-0.008 (-0.5%)
+cat_entropy,Meaning,M2_sbert,Meaning match,False,2.0314375085787595,,,,,True,2.031,
+cat_entropy,Meaning,M3b_plus,Meaning + emotion,True,2.021772247342669,-0.0096652612360902,-0.0119614589300785,-0.0073690635421019,-0.4757843249065693,True,2.022,-0.010 (-0.5%)
+narrowing,Meaning,M2_sbert,Meaning match,False,0.3204535658591866,,,,,True,0.320,
+narrowing,Meaning,M3b_plus,Meaning + emotion,True,0.3291083899150548,0.0086548240558681,0.0079007598608483,0.009408888250888,2.700804415348989,True,0.329,+0.009 (+2.7%)
+emo_entropy,LightGBM,M4v6_R1,LightGBM,False,1.731065882539199,,,,,True,1.731,
+emo_entropy,LightGBM,M5v6_R1,LightGBM + emotion,True,1.7422315340900232,0.0111656515508245,0.0094290574457511,0.012902245655898,0.6450159790825725,True,1.742,+0.011 (+0.6%)
+cat_entropy,LightGBM,M4v6_R1,LightGBM,False,1.9536864583080045,,,,,True,1.954,
+cat_entropy,LightGBM,M5v6_R1,LightGBM + emotion,True,1.9551635128234983,0.0014770545154941,-0.0005414812684949,0.0034955902994833,0.0756034577203019,False,1.955,"+0.001 (+0.1%)
+not significant"
+narrowing,LightGBM,M4v6_R1,LightGBM,False,0.3179991621708009,,,,,True,0.318,
+narrowing,LightGBM,M5v6_R1,LightGBM + emotion,True,0.3199687872301269,0.001969625059326,0.001268638980168,0.0026706111384841,0.6193805813451005,True,0.320,+0.002 (+0.6%)
+emo_entropy,Neural,M6_nrms,Neural,False,1.7362192072080185,,,,,True,1.736,
+emo_entropy,Neural,M7d_nrms_emotion_fusion,Neural + emotion,True,1.7239288835793258,-0.0122903236286923,-0.0144626839578574,-0.0101179632995273,-0.7078785661204743,True,1.724,-0.012 (-0.7%)
+cat_entropy,Neural,M6_nrms,Neural,False,2.1190837764992385,,,,,True,2.119,
+cat_entropy,Neural,M7d_nrms_emotion_fusion,Neural + emotion,True,2.0959675915284004,-0.0231161849708378,-0.0258576942496899,-0.0203746756919857,-1.0908575313160205,True,2.096,-0.023 (-1.1%)
+narrowing,Neural,M6_nrms,Neural,False,0.3083476603740689,,,,,True,0.308,
+narrowing,Neural,M7d_nrms_emotion_fusion,Neural + emotion,True,0.3178533895760487,0.0095057292019797,0.0085578784580258,0.0104535799459337,3.082795955204594,True,0.318,+0.010 (+3.1%)
+emo_entropy,Combined,B0_R1,Combined,False,1.7318572173233155,,,,,True,1.732,
+emo_entropy,Combined,B1d_R1_same_weight,Combined + emotion (final neural + emotion),True,1.7359740107292352,0.0041167934059198,0.0022062725836983,0.0060273142281414,0.2377097467817024,True,1.736,+0.004 (+0.2%)
+cat_entropy,Combined,B0_R1,Combined,False,1.9724599300378085,,,,,True,1.972,
+cat_entropy,Combined,B1d_R1_same_weight,Combined + emotion (final neural + emotion),True,1.9696063199625955,-0.0028536100752133,-0.0050867766249634,-0.0006204435254631,-0.1446726512288966,False,1.970,"-0.003 (-0.1%)
+not significant"
+narrowing,Combined,B0_R1,Combined,False,0.3149752283447788,,,,,True,0.315,
+narrowing,Combined,B1d_R1_same_weight,Combined + emotion (final neural + emotion),True,0.3204467857385005,0.0054715573937216,0.0046708554034597,0.0062722593839834,1.7371389561252484,True,0.320,+0.005 (+1.7%)
