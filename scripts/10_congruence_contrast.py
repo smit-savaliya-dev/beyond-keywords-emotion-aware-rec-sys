@@ -28,6 +28,8 @@ from src.stats import clustered_paired_test
 
 PARTS = ("fit", "valid")                        # never the test day
 WINDOW = {"size": 50, "decay": 1.0}             # frozen M3b+ window
+PREFIX = "congruence_vs_contrast"               # output tables; --profile m7d writes ..._m7d_profile_* instead (robustness check, D116)
+PROFILES = {"m7d": ({"size": 50, "decay": 0.9}, "congruence_vs_contrast_m7d_profile")}
 NEG = ["go_pct_nervousness", "go_pct_annoyance", "go_pct_fear"]
 N_BOOT = 500
 MIN_CELL = 200                                  # a (group, decile) cell enters a controlled curve only with this many rows
@@ -198,7 +200,7 @@ def analyse():
                  + [{"what": "popularity: median earlier clicks among articles with any (fit)", "value": med},
                     {"what": "negative share: lower tertile cut (fit readers) = mostly positive at or below", "value": neg_lo},
                     {"what": "negative share: upper tertile cut (fit readers) = mostly negative above", "value": neg_hi}]
-                 ).to_csv(TABLES / "congruence_vs_contrast_cuts.csv", index=False)
+                 ).to_csv(TABLES / f"{PREFIX}_cuts.csv", index=False)
     dec_rows, ctl_rows, wi_rows, mood_rows, summ = [], [], [], [], []
     for part, d in data.items():
         d["decile"] = bin_of(d["sim"].to_numpy(), cuts)
@@ -248,7 +250,7 @@ def analyse():
     out = {"deciles": pd.concat(dec_rows), "controls": pd.concat(ctl_rows), "within_impression": pd.DataFrame(wi_rows),
            "mood_repair": pd.concat(mood_rows), "summary": pd.DataFrame(summ)}
     for k, v in out.items():
-        v.to_csv(TABLES / f"congruence_vs_contrast_{k}.csv", index=False)
+        v.to_csv(TABLES / f"{PREFIX}_{k}.csv", index=False)
     print(out["summary"].to_string(index=False))
     print(out["within_impression"].to_string(index=False))
 
@@ -389,8 +391,99 @@ def figures():
     save(fig, "mood_repair", m)
 
 
+def profile_rows(prefix, name):
+    """Headline numbers of one run (fit and valid): decile ratio, within-impression share, similarity AUC, shuffled control, mood split."""
+    s = pd.read_csv(TABLES / f"{prefix}_summary.csv").set_index(["part", "group"])
+    w = pd.read_csv(TABLES / f"{prefix}_within_impression.csv").set_index(["part", "group"])
+    rows = []
+    for part in PARTS:
+        a, sh = s.loc[(part, "all readers")], w.loc[(part, "shuffled clicks (control)")]
+        items = [("top / bottom decile click rate", a["top_vs_bottom_decile_ctr"], np.nan, np.nan, "ratio"),
+                 ("clicked article more similar (all readers)", a["share"], a["share_ci_low"], a["share_ci_high"], "pct"),
+                 ("shuffled clicks (control)", sh["share"], sh["ci_low"], sh["ci_high"], "pct"),
+                 ("similarity-only AUC", a["auc"], w.loc[(part, "all readers"), "auc_ci_low"], w.loc[(part, "all readers"), "auc_ci_high"], "auc"),
+                 ("shuffled-click AUC (control)", sh["auc"], sh["auc_ci_low"], sh["auc_ci_high"], "auc")]
+        for g in ("mostly negative readers", "mostly positive readers"):
+            r = s.loc[(part, g)]
+            items.append((f"clicked article more similar ({g})", r["share"], r["share_ci_low"], r["share_ci_high"], "pct"))
+        ng, po = s.loc[(part, "mostly negative readers")], s.loc[(part, "mostly positive readers")]
+        diff = ng["share"] - po["share"]           # two separate reader groups: CI from the two group CIs (normal approximation)
+        half = 1.96 * np.hypot((ng["share_ci_high"] - ng["share_ci_low"]) / 3.92, (po["share_ci_high"] - po["share_ci_low"]) / 3.92)
+        items.append(("negative minus positive readers (more-similar share)", diff, diff - half, diff + half, "pts"))
+        for measure, v, lo, hi, kind in items:
+            rows.append({"profile": name, "part": part, "measure": measure, "value": float(v), "ci_low": float(lo), "ci_high": float(hi),
+                         "kind": kind, "verdict": a["verdict"], "verdict_within_category": a["verdict_within_category"],
+                         "verdict_within_popularity": a["verdict_within_popularity"]})
+    return rows
+
+
+def comparison_figure():
+    """Original (equal-weight) profile next to the M7d profile (recency decay 0.9): one figure, NEW files only."""
+    fmt = {"ratio": lambda x: f"{x:.2f}x", "pct": pct, "auc": lambda x: f"{x:.3f}", "pts": lambda x: f"{100 * x:+.1f} pts"}
+    d = pd.DataFrame(profile_rows("congruence_vs_contrast", "equal-weight (last 50 clicks)")
+                     + profile_rows(PROFILES["m7d"][1], "M7d profile (last 50, decay 0.9)"))
+    d["label"] = [fmt[k](v) for k, v in zip(d["kind"], d["value"])]
+    d = ps.write_csv(d, WEEK10 / "congruence_profile_comparison.csv")
+    names = list(dict.fromkeys(d["profile"]))
+    held = (d.drop_duplicates(["profile", "part"])[["verdict", "verdict_within_category", "verdict_within_popularity"]] == "congruence").all().all()
+    panels = [("top / bottom decile click rate", "Most vs least similar decile:\nclick-rate ratio", None),
+              ("clicked article more similar (all readers)", "Lists where the clicked article\nis the more similar one", "shuffled clicks (control)"),
+              ("similarity-only AUC", "Similarity-only AUC\n(0.50 = chance)", "shuffled-click AUC (control)"),
+              ("negative minus positive readers (more-similar share)", "Mood repair check: negative minus\npositive readers (> 0 = no repair)", None)]
+    v = d[(d["part"] == "valid")].set_index(["profile", "measure"])
+    title = ("Congruence holds with the M7d reader profile" if held else "With the M7d profile the congruence finding weakens")
+    cap = ("What this shows: the congruence analysis with the original equal-weight profile (light) and the M7d profile that weights recent "
+           "clicks more (dark), fit (9-13 Nov) and validation (14 Nov); dashed = shuffled-click control; error bar = 95% CI by reader. Take-away "
+           f"(validation): more-similar share {v.loc[(names[0], panels[1][0]), 'label']} vs {v.loc[(names[1], panels[1][0]), 'label']}, AUC "
+           f"{v.loc[(names[0], panels[2][0]), 'label']} vs {v.loc[(names[1], panels[2][0]), 'label']}; verdict "
+           f"{'congruence for both profiles' if held else 'differs'}.")
+    fig = ps.figure(title, cap)
+    shade = {names[0]: ps.FAMILY_SHADES["Meaning"][0], names[1]: ps.FAMILY_SHADES["Meaning"][1]}
+    for i, (meas, axis, ref) in enumerate(panels):
+        ax = fig.add_axes([0.05 + i * 0.245, 0.25, 0.2, 0.5])
+        xs, labs = [], []
+        for j, part in enumerate(PARTS):
+            for m_i, prof in enumerate(names):
+                x = j * 2.6 + m_i
+                r = d[(d["part"] == part) & (d["profile"] == prof) & (d["measure"] == meas)].iloc[0]
+                ax.bar(x, r["value"], width=0.9, color=shade[prof], edgecolor="white", linewidth=2, zorder=2)
+                top = r["value"] if np.isnan(r["ci_high"]) else r["ci_high"]
+                if not np.isnan(r["ci_high"]):
+                    ax.errorbar(x, r["value"], yerr=[[r["value"] - r["ci_low"]], [r["ci_high"] - r["value"]]], color=ps.INK, capsize=4, lw=1.3, zorder=3)
+                ax.text(x, top, r["label"], ha="center", va="bottom", fontsize=12, zorder=4)
+                if ref:
+                    q = d[(d["part"] == part) & (d["profile"] == prof) & (d["measure"] == ref)].iloc[0]
+                    ax.plot([x - 0.45, x + 0.45], [q["value"]] * 2, color=ps.MUTED, lw=2.2, ls="--", zorder=4)
+            xs.append(j * 2.6 + 0.5)
+            labs.append(PART_NAME[part].replace(" (", "\n("))
+        kind = d[d["measure"] == meas]["kind"].iloc[0]
+        lo = {"ratio": 1.0, "pts": 0.0}.get(kind, 0.45)
+        hi = float(d[d["measure"] == meas]["ci_high"].fillna(d["value"]).max()) * {"ratio": 1.12, "pts": 1.25}.get(kind, 1.06)
+        ax.set_ylim(lo, hi)
+        if kind in ("pct", "pts"):
+            ax.yaxis.set_major_formatter((lambda y, _: f"{100 * y:.0f}%") if kind == "pct" else (lambda y, _: f"{100 * y:.0f} pts"))
+        start = {"ratio": "; axis from 1", "pct": "; axis from 45%", "auc": "; axis from 0.45"}.get(kind, "")
+        ax.set_xticks(xs)
+        ax.set_xticklabels(labs, fontsize=12.5)
+        ax.set_title(axis + start, fontsize=13, loc="left", pad=10)
+        if ref and "mostly" not in ref:
+            ax.text(0.02, 0.97, "dashed = shuffled clicks", transform=ax.transAxes, fontsize=11, color=ps.MUTED, va="top")
+        ps.tidy(ax)
+    from matplotlib.patches import Patch
+    fig.legend([Patch(color=shade[n]) for n in names], [f"Reader profile: {n}" for n in names], loc="upper left", bbox_to_anchor=(0.03, 0.915),
+               ncol=2, frameon=False, fontsize=14)
+    ps.save(fig, WEEK10 / "congruence_profile_comparison.png")
+    print("wrote congruence_profile_comparison;", "held" if held else "not held")
+
+
 if __name__ == "__main__":
     import sys
-    if "--figures" not in sys.argv:
-        analyse()
-    figures()
+    if "--profile" in sys.argv:                          # robustness check: new files only, the original tables and figures are not touched
+        WINDOW, PREFIX = PROFILES[sys.argv[sys.argv.index("--profile") + 1]]
+        if "--figures" not in sys.argv:
+            analyse()
+        comparison_figure()
+    else:
+        if "--figures" not in sys.argv:
+            analyse()
+        figures()

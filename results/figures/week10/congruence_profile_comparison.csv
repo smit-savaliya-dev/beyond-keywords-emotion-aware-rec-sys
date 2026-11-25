@@ -1,0 +1,33 @@
+profile,part,measure,value,ci_low,ci_high,kind,verdict,verdict_within_category,verdict_within_popularity,label
+equal-weight (last 50 clicks),fit,top / bottom decile click rate,2.7333155839545613,,,ratio,congruence,congruence,congruence,2.73x
+equal-weight (last 50 clicks),fit,clicked article more similar (all readers),0.6281625063390995,0.6252581513382511,0.631066861339948,pct,congruence,congruence,congruence,62.8%
+equal-weight (last 50 clicks),fit,shuffled clicks (control),0.512150947041351,0.5093604739025195,0.5149414201801826,pct,congruence,congruence,congruence,51.2%
+equal-weight (last 50 clicks),fit,similarity-only AUC,0.5769565851994567,0.5751236958047526,0.5787894745941606,auc,congruence,congruence,congruence,0.577
+equal-weight (last 50 clicks),fit,shuffled-click AUC (control),0.4998000194439416,0.4980871877624209,0.5015128511254625,auc,congruence,congruence,congruence,0.500
+equal-weight (last 50 clicks),fit,clicked article more similar (mostly negative readers),0.6551715483271842,0.6502619124406424,0.6600811842137261,pct,congruence,congruence,congruence,65.5%
+equal-weight (last 50 clicks),fit,clicked article more similar (mostly positive readers),0.5970534355084243,0.5916375704730673,0.6024693005437813,pct,congruence,congruence,congruence,59.7%
+equal-weight (last 50 clicks),fit,negative minus positive readers (more-similar share),0.05811811281875989,0.05080811154518802,0.06542811409233176,pts,congruence,congruence,congruence,+5.8 pts
+equal-weight (last 50 clicks),valid,top / bottom decile click rate,2.413653195081886,,,ratio,congruence,congruence,congruence,2.41x
+equal-weight (last 50 clicks),valid,clicked article more similar (all readers),0.6316021425181368,0.625998993443228,0.6372052915930457,pct,congruence,congruence,congruence,63.2%
+equal-weight (last 50 clicks),valid,shuffled clicks (control),0.507864939995932,0.5021448406489045,0.5135850393429594,pct,congruence,congruence,congruence,50.8%
+equal-weight (last 50 clicks),valid,similarity-only AUC,0.574063845686993,0.5707032143346309,0.5774244770393551,auc,congruence,congruence,congruence,0.574
+equal-weight (last 50 clicks),valid,shuffled-click AUC (control),0.5002787257533912,0.4969191123339668,0.5036383391728155,auc,congruence,congruence,congruence,0.500
+equal-weight (last 50 clicks),valid,clicked article more similar (mostly negative readers),0.6414406200136767,0.6311667021571524,0.6517145378702011,pct,congruence,congruence,congruence,64.1%
+equal-weight (last 50 clicks),valid,clicked article more similar (mostly positive readers),0.6193541794400164,0.6094731434374374,0.6292352154425953,pct,congruence,congruence,congruence,61.9%
+equal-weight (last 50 clicks),valid,negative minus positive readers (more-similar share),0.022086440573660382,0.007832028603786964,0.0363408525435338,pts,congruence,congruence,congruence,+2.2 pts
+"M7d profile (last 50, decay 0.9)",fit,top / bottom decile click rate,2.5897865584759217,,,ratio,congruence,congruence,congruence,2.59x
+"M7d profile (last 50, decay 0.9)",fit,clicked article more similar (all readers),0.6199518630915487,0.6170013525556075,0.6229023736274898,pct,congruence,congruence,congruence,62.0%
+"M7d profile (last 50, decay 0.9)",fit,shuffled clicks (control),0.5111608400614993,0.508384874222561,0.5139368059004377,pct,congruence,congruence,congruence,51.1%
+"M7d profile (last 50, decay 0.9)",fit,similarity-only AUC,0.5717423702016321,0.5698958270750714,0.5735889133281928,auc,congruence,congruence,congruence,0.572
+"M7d profile (last 50, decay 0.9)",fit,shuffled-click AUC (control),0.4996063715825614,0.4978926521050347,0.501320091060088,auc,congruence,congruence,congruence,0.500
+"M7d profile (last 50, decay 0.9)",fit,clicked article more similar (mostly negative readers),0.6482798774776599,0.6432397707209823,0.6533199842343376,pct,congruence,congruence,congruence,64.8%
+"M7d profile (last 50, decay 0.9)",fit,clicked article more similar (mostly positive readers),0.5860625461708938,0.5808228369658203,0.5913022553759675,pct,congruence,congruence,congruence,58.6%
+"M7d profile (last 50, decay 0.9)",fit,negative minus positive readers (more-similar share),0.0622173313067661,0.05494703360499069,0.06948762900854151,pts,congruence,congruence,congruence,+6.2 pts
+"M7d profile (last 50, decay 0.9)",valid,top / bottom decile click rate,2.3275990349658486,,,ratio,congruence,congruence,congruence,2.33x
+"M7d profile (last 50, decay 0.9)",valid,clicked article more similar (all readers),0.6204827445928538,0.6148320920555167,0.6261333971301908,pct,congruence,congruence,congruence,62.0%
+"M7d profile (last 50, decay 0.9)",valid,shuffled clicks (control),0.5072208285307479,0.5015035006609725,0.5129381564005232,pct,congruence,congruence,congruence,50.7%
+"M7d profile (last 50, decay 0.9)",valid,similarity-only AUC,0.568547472725241,0.5651690512643388,0.571925894186143,auc,congruence,congruence,congruence,0.569
+"M7d profile (last 50, decay 0.9)",valid,shuffled-click AUC (control),0.5006450265605764,0.497279942439638,0.5040101106815148,auc,congruence,congruence,congruence,0.501
+"M7d profile (last 50, decay 0.9)",valid,clicked article more similar (mostly negative readers),0.6361268403171008,0.6259223900761562,0.6463312905580454,pct,congruence,congruence,congruence,63.6%
+"M7d profile (last 50, decay 0.9)",valid,clicked article more similar (mostly positive readers),0.60182102995888,0.5920839913995835,0.6115580685181764,pct,congruence,congruence,congruence,60.2%
+"M7d profile (last 50, decay 0.9)",valid,negative minus positive readers (more-similar share),0.03430581035822078,0.02020117549498734,0.04841044522145421,pts,congruence,congruence,congruence,+3.4 pts

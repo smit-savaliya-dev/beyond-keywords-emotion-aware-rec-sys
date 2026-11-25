@@ -107,3 +107,18 @@ def test_diversity_figure_labels_equal_their_csv():
     assert not c["name"].str.contains(r"\bM\d|B\d|_R1").any()
     for name in ("diversity_final", "coverage_final"):
         assert (FIGURES / "4_analysis" / f"{name}.png").read_bytes() == (WEEK10 / f"{name}.png").read_bytes()
+
+
+def test_congruence_m7d_profile_robustness_is_new_files_only():
+    for name in ("deciles", "controls", "within_impression", "mood_repair", "summary", "cuts"):
+        assert (TABLES / f"congruence_vs_contrast_m7d_profile_{name}.csv").exists()
+    old = pd.read_csv(TABLES / "congruence_vs_contrast_cuts.csv")["value"].to_numpy()
+    new = pd.read_csv(TABLES / "congruence_vs_contrast_m7d_profile_cuts.csv")["value"].to_numpy()
+    assert len(old) == len(new) and not np.allclose(old[:9], new[:9])          # deciles re-fixed on fit for the new similarity
+    w = pd.read_csv(TABLES / "congruence_vs_contrast_m7d_profile_within_impression.csv")
+    sh = w[w["group"].str.startswith("shuffled")]
+    assert ((sh["share"] - 0.5).abs() < 0.02).all() and ((sh["auc"] - 0.5).abs() < 0.005).all()
+    d = pd.read_csv(WEEK10 / "congruence_profile_comparison.csv", dtype={"label": str})
+    fmt = {"ratio": lambda x: f"{x:.2f}x", "pct": lambda x: f"{100 * x:.1f}%", "auc": lambda x: f"{x:.3f}", "pts": lambda x: f"{100 * x:+.1f} pts"}
+    assert all(fmt[k](v) == lab for k, v, lab in zip(d["kind"], d["value"], d["label"]))
+    assert d["profile"].nunique() == 2 and set(d["part"]) == {"fit", "valid"}

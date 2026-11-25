@@ -20,6 +20,7 @@ Decisions: D111-D115 in `docs/decisions.md`. Figures: `results/figures/week10/` 
   (50.8% with shuffled clicks); similarity alone has a within-list AUC of 0.574. The pattern holds within topic and
   within popularity groups. Negative-history readers are MORE congruent (64.1%) than positive ones (61.9%).
 - **Verdict:** congruence, for all readers and for both negative and positive readers; no sign of mood repair.
+- **Robustness (D116):** Yes: with the M7d profile the congruence finding holds on fit and validation (validation: decile ratio 2.33x vs 2.41x, more-similar share 62.0% vs 63.2% with 50.7% shuffled, AUC 0.569 vs 0.574), it survives the topic and popularity controls, and negative readers stay more congruent than positive ones (+3.4 pts), so still no mood repair.
 
 ## C. Diversity with the final models
 
