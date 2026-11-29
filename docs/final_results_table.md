@@ -1,5 +1,10 @@
 # Final results table (all models, plan v7)
 
+**Final models (week 9 onward):** one pair per approach, chosen on validation AUC (D109): Meaning match vs Meaning + emotion (M2 vs M3b+),
+LightGBM vs LightGBM + emotion (M4v6_R1 vs M5v6_R1), Neural vs Neural + emotion (M6 vs M7d), Combined vs Combined + emotion (B0_R1 vs B1_R1
+at B0_R1's weight). All 8 metrics with user-clustered CIs and Holm: `results/tables/final_metrics_all_models.csv` and
+`final_emotion_gains_all_metrics.csv`. The table below lists every model version, including earlier ones.
+
 MIND-small. **Valid** = 14 Nov (for M4v6 / M5v6 and the R1 models: the fold-F4 prediction, whose early stopping used the same day, so it
 is optimistic). **Dev** = 15 Nov, the final test. Dev was already seen in weeks 7 and 8, so every week-8 and v7 dev number is a further look;
 the primary evidence for the tree models is the rolling-origin folds F1-F4 (days 11-14). Gain = dev AUC of the model minus its twin
@@ -26,7 +31,7 @@ R1 STANDARD (primary, declared before results): previous days only. All other mo
 | M6 NRMS | both | no | 0.6407 | 0.6082 | - | - | - | - | reproduced, weaker than trees |
 | M7 (M7b, gated) | both | yes | 0.6410 | 0.6085 | M6 | +0.0002 | 0.33 | 0.004 | no effect |
 | M7ctrl (emotion permuted) | both | control | 0.6407 | 0.6091 | M7 | M7 - M7ctrl -0.0006 | 0.14 | -0.007 | no emotion information effect |
-| M7d = M6 + personal emotion match (late fusion, plan v8) | both | yes | 0.6468 (cross-fitted 0.6446) | **0.6136** | M6 | **+0.0053** | 2e-42 (clustered by user) | 0.051 | beats its twin; replaces M7b as the final Neural + emotion (D106-D108) |
+| M7d = M6 + personal emotion match (late fusion, plan v8) | both | yes | 0.6468 (cross-fitted 0.6446) | **0.6136** | M6 | **+0.0053** | 6.5e-41 (clustered by user, Holm over 4 pairs x 8 metrics) | 0.051 | beats its twin; replaces M7b as the final Neural + emotion (D106-D108) |
 | B0 = M4v6 + M6 | R2 | no | 0.7287 | 0.7075 | M4v6 | -0.0036 | <0.001 | -0.034 | blending does not help |
 | B1 = M5v6 + M7 | R2 | yes | 0.7291 | **0.7120** | B0 | +0.0045 (same weight: +0.0008) | 6e-34 | 0.045 | best dev AUC; gain mostly a weight difference |
 | B0_R1 = M4v6_R1 + M6 | R1 | no | 0.6852 | 0.6628 | M4v6_R1 | -0.0017 | <0.001 | -0.013 | blending does not help |
@@ -83,7 +88,10 @@ Shuffled-label controls: fixed-round retrains on F4 0.499-0.507; dev files score
 - In the standard offline setting (R1), user-relative emotion features beat a fairly tuned twin on every rolling fold and on the final test,
   by a small amount (+0.005 to +0.008 AUC, dz about 0.05).
 - In the real-time setting (R2), where same-day click-through is available, emotion adds nothing significant (+0.0007).
-- Emotion helps content models a little (M3, M3b+: +0.003 to +0.004) and does not help NRMS (M7).
+- Emotion helps content models a little (M3, M3b+: +0.003 to +0.004). Inside NRMS (the gated M7b) it did nothing (+0.0002), but fused
+  late with the neural score (M7d, the final Neural + emotion) it adds +0.0053 AUC (D108).
+- Across the four final pairs (week 9, all 8 metrics), 29 of 32 emotion gains are significant and none is a significant loss
+  (`results/tables/final_emotion_gains_all_metrics.csv`).
 - M4v6's large gain comes from same-day click-through, not from emotion or from better long-term features.
 - Emotion's gain is somewhat larger for emotionally consistent users (descriptive).
 
