@@ -51,7 +51,7 @@ The week 7-10 scripts (`06_*` to `11_*`) are run by hand in order; see the READM
 2. [final_results_table.md](final_results_table.md): every model and the claims allowed / not allowed.
 3. [reports/week10_findings.md](reports/week10_findings.md): congruence, diversity and the Combined + emotion update.
 4. [changes_from_ca2.md](changes_from_ca2.md): what changed from the proposal and why.
-5. [limitations.md](limitations.md) and [ethics.md](ethics.md).
+5. [limitations.md](limitations.md) and [ethics.md](ethics.md); [figures_guide.md](figures_guide.md) for the 10 presentation figures.
 6. [methodology_notes.md](methodology_notes.md): why the method is what it is.
 7. [decisions.md](decisions.md): every decision, with alternatives and evidence.
 8. [final_audit_report.md](final_audit_report.md): the last audit (checks, clean-up and presentation plan).
