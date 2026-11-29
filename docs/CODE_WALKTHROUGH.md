@@ -1,28 +1,32 @@
 # Code walkthrough for the reviewer
 
 ## The project in five lines
-1. Question: does the emotional context inferred from a user's recent reading help rank news (standing in for ads) beyond matching content?
-2. Data: MIND-small. `fit` (train without its last day) trains, `valid` (the last train day) chooses settings, `dev` is the final test, used once per model.
-3. Emotion layer: GoEmotions scores on title and abstract (soft probabilities), NRC lexicon features as a second source, checked against human ratings on SemEval-2007 headlines.
-4. Models M0 to M5 (popularity, TF-IDF, Sentence-BERT, + emotion, LightGBM, + emotion) are built, tuned on valid and tested once on dev. M6 and M7 (NRMS) are not built.
-5. Result: emotion gives a small gain on top of Sentence-BERT (M3 - M2 = +0.0029 AUC) and no gain on top of LightGBM (M5 - M4 = -0.0030); the valid gain for M5 was mostly item identity (D69 to D71).
+1. Question: does the emotional context inferred from a reader's recent reading help rank news (standing in for ads) beyond matching content?
+2. Data: MIND-small. `fit` (9-13 Nov) trains, `valid` (14 Nov) chooses settings, `dev` (15 Nov) is the final test, run once per model.
+3. Emotion layer: GoEmotions scores on title and abstract (soft probabilities), NRC lexicon features as a second source, checked against human
+   ratings on SemEval-2007 headlines. A reader's emotional profile is the mean emotion of their last 50 history clicks.
+4. Models in twin pairs, each without and with emotion: Popularity and TF-IDF (baselines); Meaning match M2 vs M3b+; LightGBM M4v6_R1 vs
+   M5v6_R1; Neural (NRMS) M6 vs M7d; Combined B0_R1 vs B1_R1. Main setting: standard (previous days only); real-time (same-day clicks) is secondary.
+5. Result: emotion raises test-day AUC for every pair (+0.0023 to +0.0053, Holm-significant, small effects), 29 of 32 pair x metric gains are
+   significant and none is a loss; the best model is LightGBM + emotion (AUC 0.6696). Readers click emotionally congruent news, and emotion
+   matching narrows the top 10 only slightly. Full table: `docs/final_results_table.md`.
 
 ## Folder map
 | Folder | Contents |
 |---|---|
-| `src/` | All logic (32 modules). `config.py` holds every constant; `pipeline.py` is the step runner. |
-| `scripts/` | Thin scripts, named `<stage>_<number>_<what>.py` (see the run order below), plus `run_pipeline.py` and `show_results.py`. |
-| `tests/` | One test file per module, with small fakes (no internet, GPU or real data). |
-| `config/` | Frozen emotion specifications `emotion_spec_v1.json` to `v4.json` (hash-locked by a test). |
-| `docs/` | `decisions.md` (every choice and its evidence), `open_questions.md`, `progress.md`, `methodology_notes.md`, `figures_guide.md`, `reports/`. |
-| `results/tables/` | Every result table. `summary.csv`: model metrics per part. `runs_log.csv`: every run. |
-| `results/figures/` | `results/` (the 6 charts below), `basic/` (8 data and emotion charts), `EDA/` (EDA and feature importance). |
+| `src/` | All logic (42 modules). `config.py` holds every constant; `pipeline.py` is the step runner. |
+| `scripts/` | Thin scripts, named `<stage>_<number>_<what>.py` (run order below), plus `run_pipeline.py` and `show_results.py`. |
+| `tests/` | One test file per module, with small fakes (no internet, GPU or real data), plus checks of the final tables and figures. |
+| `config/` | Frozen emotion specifications `emotion_spec_v1.json` to `v5.json` (hash-locked by a test). |
+| `docs/` | `decisions.md` (D01-D118, every choice and its evidence), `final_results_table.md`, `changes_from_ca2.md`, `limitations.md`, `ethics.md`, `methodology_notes.md`, `experiments_plan_v5`-`v8` (pre-declarations), `reports/`. |
+| `results/tables/` | Every result table. Final: `final_metrics_all_models.csv`, `final_emotion_gains_all_metrics.csv`; `summary.csv` (model metrics per part), `runs_log.csv` (every run). |
+| `results/figures/` | The final chart set: `1_method/`, `2_data/`, `3_results/` (week-9 main set `01`-`11`), `4_analysis/`, `EDA/`; copies in `week9/` and `week10/`. Index: `results/figures/README.md`. |
 | `results/frozen/` | Settings of each model, frozen on valid before its dev run. |
-| `results/archive/` | Superseded or cancelled material and the proof records of the clean-ups. |
+| `results/archive/`, `archive/` | Superseded material, older charts and the proof records of the clean-ups. |
 | `data/` | Raw data, processed tables and caches. Git-ignored. |
 
 ## Run order (one line per script)
-Step ids are the script names without `.py`. Scripts marked "by hand" are not pipeline steps because they read dev results.
+Step ids are the script names without `.py`. "By hand" = not a pipeline step, because it reads saved dev results or runs a model on dev once.
 
 **01 data**
 - `01_01_download_mind` downloads MIND-small. `01_02_prepare_mind` builds the news, behaviour and impression tables and checks them.
@@ -40,54 +44,79 @@ Step ids are the script names without `.py`. Scripts marked "by hand" are not pi
 - `03_06_true_recency` earlier log clicks (analysis only). `03_07_percentile_robustness` train-only percentiles. `03_08_story_charts` the 8 story charts.
 - `03_09_semeval_validation` selects the labelling rule on SemEval trial and reports on test.
 
-**04 models**
+**04 models (weeks 4-6)**
 - `04_01_m0_popularity`, `04_02_m1_tfidf` baselines. `04_03_compare_baselines` paired M1 against M0.
 - `04_04_m2_encode` embeddings (GPU). `04_05_m2_sbert` M2. `04_06_m3_fusion` M3. `04_07_compare_m2m3` paired comparisons.
-- `04_08_where_it_helps` RQ5 breakdowns on dev (by hand). `04_09_ltr_features` M4 and M5 feature tables. `04_10_m4m5_lightgbm` M4, M5 and M5-all.
+- `04_08_where_it_helps` breakdowns on dev (by hand). `04_09_ltr_features` M4 and M5 feature tables. `04_10_m4m5_lightgbm` M4, M5 and M5-all.
 - Each model script has `--tune` (valid, in the pipeline) and `--final-dev` (dev, once, by hand).
 
-**05 results**
+**05 results (week 6)**
 - `05_01_m5_controls` item-identity controls. `05_02_compare_m4m5` paired comparisons. `05_03_feature_importance` what M5 uses.
-- `05_04_model_ladder` dev AUC per model (by hand). `05_05_results_charts` the 6 results charts.
+- `05_04_model_ladder` dev AUC per model (by hand). `05_05_results_charts` the 6 results charts. `05_presentation_charts` old slide charts.
+
+**06 when does emotion help? (week 7, plan v5, by hand)**
+- `06_01`-`06_06` E1-E6: consistency, short windows and same-day profiles, drift, new articles, emotion within topic, time patterns.
+- `06_07_e7_m3b_plus` **M3b+** (the final Meaning + emotion). `06_08_e7_m5b` M5b. `06_09_e7_final_report` the week-7 tests.
+- `06_10_e8_personas` emotional personas. `06_11_e9_diversity` first diversity check. `06_12_overview`, `06_present_charts` week-7 charts.
+
+**07 fair comparison (week 8, plan v6)**
+- `07_00_audit` item overlap, seed noise and tuning parity. `07_02_trees_v6` M4v6 / M5v6 on rolling folds. `07_03_nrms` **M6** NRMS and M7a/b/c.
+- `07_04_blends` the Combined blends B0 / B1. `07_05_twin_analysis`, `07_06_final_report` week-8 analysis. `07_final_figures` the final chart set.
+
+**08 two settings and the final evaluation (plan v7, week 9)**
+- `08_01_regimes` the standard-setting trees **M4v6_R1 / M5v6_R1**. `08_02_regime_analysis` standard vs real-time, folds, subgroups.
+- `08_03_final_metrics` every final model x every metric from saved dev predictions. `08_04_week9_metrics` the model choice on valid (D109) and
+  the final tables `final_metrics_all_models.csv`, `final_emotion_gains_all_metrics.csv`. `08_week9_figures` figures `3_results/01`-`11`.
+
+**09-11 final neural model and week-10 analyses**
+- `09_01_nrms_v8` **M7d** = M6 fused with the personal emotion match (`--freeze-m7d`, `--final-dev` once).
+- `09_combined_m7d` Combined + emotion with M7d (secondary result). `10_congruence_contrast` congruence vs contrast on fit and valid
+  (`--profile m7d` for the robustness check). `11_diversity_final` diversity and coverage of the final models.
 - `show_results.py` prints the summary from saved tables.
 
-## Read these first
-1. `docs/reports/m4m5_report.md`: the latest findings in plain language.
-2. `src/config.py`: every number the project depends on, with short comments.
-3. `src/evaluate.py` and `src/metrics.py`: the one evaluation path and the metric definitions every model goes through.
-4. `src/congruence.py`: how the emotional context of a user is built from the history column only.
-5. `src/lightgbm_ranker.py`: M4 and M5, and the leakage rule for click statistics (D64).
-6. `scripts/04_06_m3_fusion.py`: the pattern of a model script: tune on valid, freeze, dev once.
-7. `src/run_registry.py` and `src/pipeline.py`: the frozen settings, the dev-once guard and the incremental runner.
-8. `docs/decisions.md`: why each choice was made, with the data part it came from.
+## Read these first (the six files that explain the pipeline)
+1. `src/config.py`: every constant and path, the splits and the frozen choices in one place.
+2. `src/evaluate.py` and `src/metrics.py`: the one evaluation path and the metric definitions every model goes through.
+3. `src/congruence.py` and `src/behaviour.py` (`window_profiles`, `personal_match`): the reader's emotional profile and the personal match.
+4. `src/same_day.py`: how behavioural features use previous days only (the standard setting), with its leakage tests.
+5. `scripts/09_01_nrms_v8.py` (`freeze_m7d`, `final_dev_m7d`): freeze on valid, then one test-day run.
+6. `src/stats.py` (`clustered_paired_test`, `holm`) with `scripts/08_04_week9_metrics.py`: how the gains, CIs and Holm p in the tables are made.
+
+Then `docs/decisions.md` for why each choice was made, with the data part it came from.
 
 ## Where the key results and charts are
 | What | Where |
 |---|---|
-| Model ladder, dev AUC with 95% CI (M0 to M5) | `archive/figures/results/1_model_ladder.png`, `results/tables/model_ladder.csv` |
-| Gain from emotion per metric: M3 - M2 and M5 - M4, valid and dev, Holm | `archive/figures/results/2_m3_gain_by_metric.png`, `m2m3_comparison.csv`, `m4m5_comparison.csv` |
-| Alpha curve of the fusion (valid) | `archive/figures/results/3_alpha_ablation.png`, `m3_fusion_grid_valid.csv` |
-| Where emotion helps M3: by category and by history length (descriptive) | `4_m3_gain_by_category.png`, `5_m3_gain_by_history.png`, `m3_where_it_helps_dev.csv` |
-| Emotion scores against human ratings (SemEval-2007) | `6_emotion_validation.png`, `semeval2007_validation.csv` |
-| Item-identity controls and the fresh-item split behind the M5 result | `m5_controls_valid.csv`, `m5_fresh_items.csv`, `docs/decisions.md` D69 to D71 |
-| Click signal and congruence analyses | `emotion_signal_v2.csv`, `congruence_signal_fit.csv`, `context_windows_signal.csv`, `archive/figures/basic/` |
-| All model metrics, every part | `results/tables/summary.csv` (`runs_log.csv` for every run) |
-| Every chart explained | `docs/figures_guide.md` |
+| Final models x 8 metrics (standard setting, test day) | `results/tables/final_metrics_all_models.csv`, `results/figures/3_results/01_metrics_table.png` |
+| Emotion gain vs twin, 8 metrics, user-clustered CI, Holm | `results/tables/final_emotion_gains_all_metrics.csv`, `3_results/02_emotion_gain_table.png`, `11_emotion_gain_auc.png` |
+| AUC of every final model | `3_results/03_auc.png` (other metrics: `04`-`09`) |
+| Standard vs real-time setting | `3_results/10_two_settings.png`, `two_settings_all_metrics.png`, `same_day_check.png` |
+| Every model version, valid and test day | `docs/final_results_table.md`, `results/tables/all_versions_full.csv` |
+| Robustness: rolling folds, shuffled-label controls | `3_results/fold_evidence.png`, `3_results/controls.png` |
+| Who and where emotion helps (LightGBM pair) | `4_analysis/gain_by_consistency.png`, `gain_by_category.png`, `results/tables/v7_subgroups.csv` |
+| Congruence vs contrast, mood repair | `4_analysis/congruence_curve.png`, `congruence_controls.png`, `mood_repair.png`, `congruence_vs_contrast_*.csv` |
+| Diversity and coverage | `4_analysis/diversity_final.png`, `coverage_final.png`, `diversity_final_*.csv` |
+| Combined + emotion with M7d (secondary) | `results/figures/week10/combined_m7d_comparison.png`, `combined_m7d_test.csv` |
+| Emotion scores against human ratings (SemEval-2007) | `2_data/emotion_validation.png`, `semeval2007_validation.csv` |
+| Every chart, with its report section | `results/figures/README.md` |
 
 ## How to run
 ```bash
 python scripts/run_pipeline.py     # runs what is out of date (or --dry-run to see the plan), then prints the summary
 python scripts/show_results.py     # the summary alone, from saved tables
-python -m pytest -q                # all tests
+python -m pytest -q                # all tests (about 5 minutes)
 ```
-`--rebuild` reruns every step except GPU scoring; dev runs are never part of the pipeline. Setup, data locations and the options are in the README.
+`--rebuild` reruns every step except GPU scoring; dev runs are never part of the pipeline. Setup, data locations and the week 7-10 commands
+are in the README.
 
 ## Data-discipline rules
 - **fit / valid / dev.** fit trains and is used for analyses, valid chooses settings and replicates findings, dev is the final test. Each model runs on dev once
   (`--final-dev`, refused a second time without a written reason), after its settings are frozen in `results/frozen/` and recorded in `docs/decisions.md`.
-- **Selection rules are pre-declared.** Rules and thresholds are written in `docs/decisions.md` and committed before the numbers are computed.
+- **Selection rules are pre-declared.** Rules and thresholds are written in `docs/decisions.md` (and `docs/experiments_plan_v5`-`v8.md`) and committed
+  before the numbers are computed.
 - **Leakage rule.** Features are item-level text only, or built from data strictly earlier than what is scored: the user profile uses the history column only, and click
-  statistics use days strictly before the row's day (D64). `position` is log order and is never a feature.
-- **Dev is never used to choose anything.** Analysis scripts never load dev. The few scripts that read saved dev results (`04_08`, `05_04`) are run by hand after the dev runs and select nothing.
+  statistics use days strictly before the row's day (D64, standard setting). `position` is log order and is never a feature.
+- **Dev is never used to choose anything.** Analysis scripts that read saved dev results run after the dev runs and select nothing; dev was looked
+  at again in weeks 7-10, which `docs/final_results_table.md` states as a limitation.
 - **Reproducibility.** Seeds are fixed, boosters are checked by hash, and `scripts/snapshot_results.py` proves a rebuild reproduces every table.
 - **Wording.** "Emotional context inferred from the user's recent reading", never "the user's emotional state".
