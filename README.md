@@ -1,16 +1,64 @@
 # Beyond Keywords: Emotion-Aware Ranking
 
-Does emotional context improve click ranking beyond content matching? An 8-model ablation (M0 to M7, each with and without emotion) on
-MIND-small. All models (M0 to M7, blends, both regimes) are done: **results in [docs/final_results_table.md](docs/final_results_table.md)**.
-**Charts: [results/figures/](results/figures/README.md)** (the final set for slides and the report, one README row per chart with its report section; EDA charts in `results/figures/EDA/`; older charts in `archive/figures/`).
-**Every metric beyond AUC:** `results/tables/final_all_metrics.csv` (final models x AUC, MRR, nDCG, precision, recall, hit rate,
-diversity, coverage) and `results/tables/final_twin_gains_all_metrics.csv` (emotion vs twin per metric, with CIs and Holm p), computed
-from the saved final dev predictions by `scripts/08_03_final_metrics.py`; charts rebuilt by `python scripts/07_final_figures.py`.
-MSc Data Analytics Research Practicum, NCI.
+**Research question.** Does the emotional context inferred from a reader's recent reading improve news click ranking beyond matching
+content? Each model is built as a twin pair, without and with emotion, on MIND-small (Microsoft News): trained on 9-13 Nov, settings chosen
+on 14 Nov (validation), tested once on 15 Nov (test day). MSc Data Analytics Research Practicum, NCI.
 Demo platform: [AURA](https://github.com/smit-savaliya-dev/aura-ai-powered-emotion-aware-ad-recommender-platform).
 
-**Reviewing this project? Read [docs/CODE_WALKTHROUGH.md](docs/CODE_WALKTHROUGH.md) first** (folder map, run order, what to read, where results live).
-Day-to-day notes are in [docs/START_HERE.md](docs/START_HERE.md).
+**Reviewing this project? Read [docs/START_HERE.md](docs/START_HERE.md) and [docs/CODE_WALKTHROUGH.md](docs/CODE_WALKTHROUGH.md) first**
+(reading order, folder map, run order, where results live).
+
+## Key results (test day, standard setting: previous days only)
+Source: `results/tables/final_metrics_all_models.csv` and `final_emotion_gains_all_metrics.csv` (`scripts/08_04_week9_metrics.py`, D109).
+Emotion gain = emotion model minus its twin on the same test-day lists; 95% CI clustered by user; Holm over 4 pairs x 8 metrics.
+
+| Model | Code | AUC | nDCG@10 | MRR | HR@10 | Emotion gain in AUC (95% CI, Holm p) |
+|---|---|---|---|---|---|---|
+| Popularity | M0_popularity | 0.5890 | 0.3506 | 0.2749 | 0.6599 |  |
+| Keyword match (TF-IDF) | M1_tfidf | 0.5744 | 0.3554 | 0.2759 | 0.6710 |  |
+| Meaning match (Sentence-BERT) | M2_sbert | 0.6253 | 0.3850 | 0.2979 | 0.7116 |  |
+| Meaning + emotion | M3b_plus | 0.6293 | 0.3865 | 0.2991 | 0.7134 | +0.0040 (+0.0034 to +0.0046, 1e-35) |
+| LightGBM ranker | M4v6_R1 | 0.6645 | 0.4164 | 0.3224 | 0.7502 |  |
+| LightGBM + emotion | M5v6_R1 | 0.6696 | 0.4198 | 0.3248 | 0.7545 | +0.0051 (+0.0043 to +0.0058, 8e-38) |
+| Neural ranker (NRMS) | M6_nrms | 0.6082 | 0.3658 | 0.2784 | 0.7030 |  |
+| Neural + emotion | M7d_nrms_emotion_fusion | 0.6136 | 0.3687 | 0.2803 | 0.7072 | +0.0053 (+0.0046 to +0.0061, 6e-41) |
+| Combined ranker | B0_R1 | 0.6628 | 0.4159 | 0.3208 | 0.7540 |  |
+| Combined + emotion | B1_R1_same_weight | 0.6651 | 0.4177 | 0.3218 | 0.7571 | +0.0023 (+0.0016 to +0.0030, 3e-09) |
+
+- Emotion raises AUC for every pair; of the 32 pair x metric gains tested (8 metrics), 29 are significant and positive and none is a significant loss.
+- With same-day clicks (real-time setting, secondary) emotion adds +0.0007 AUC (Holm p 0.069, not significant).
+- Readers click emotionally congruent news (2.4x click rate from the least to the most similar decile on validation), and emotion matching
+  narrows the top 10 only slightly (`docs/reports/week10_findings.md`).
+- Effects are small (dz 0.02-0.05). The final LightGBM pair is below the week-6 LightGBM (0.6739) on the test day, so the claim is "emotion
+  beats its fairly tuned twin", not "emotion gives the best recommender" (`docs/final_results_table.md`, claims allowed / not allowed).
+
+**More:** every model version: [docs/final_results_table.md](docs/final_results_table.md) and `results/tables/all_versions_full.csv`;
+charts: [results/figures/](results/figures/README.md) (final set; older charts in `archive/figures/`); what changed from the proposal:
+[docs/changes_from_ca2.md](docs/changes_from_ca2.md); [limitations](docs/limitations.md); [ethics](docs/ethics.md); decisions D01-D118:
+[docs/decisions.md](docs/decisions.md).
+
+## Folder map
+| Folder | What |
+|---|---|
+| `src/` | all logic (`config.py` holds every constant) |
+| `scripts/` | numbered scripts in run order (`01` data ... `11` diversity), `run_pipeline.py`, `show_results.py` |
+| `tests/` | the test suite (no data, GPU or internet needed) |
+| `config/` | frozen emotion specifications |
+| `docs/` | start here, walkthrough, results, decisions, plans, limitations, ethics, reports |
+| `results/tables/`, `results/figures/`, `results/frozen/` | result tables, the final chart set, frozen model settings |
+| `archive/` | older charts and tables |
+| `data/` | raw and processed data (git-ignored; not redistributed) |
+
+## Model names
+| Name in charts | Code | Built by |
+|---|---|---|
+| Popularity, Keyword match (TF-IDF) | M0_popularity, M1_tfidf | `04_01`, `04_02` |
+| Meaning match (Sentence-BERT) / + emotion | M2_sbert / M3b_plus | `04_05` / `06_07` |
+| LightGBM ranker / + emotion (standard setting) | M4v6_R1 / M5v6_R1 | `08_01` |
+| LightGBM ranker / + emotion (real-time setting) | M4v6 / M5v6 | `07_02` |
+| Neural ranker (NRMS) / + emotion | M6_nrms / M7d_nrms_emotion_fusion | `07_03` / `09_01` |
+| Combined ranker / + emotion | B0_R1 / B1_R1 at B0_R1's blend weight | `08_02` (blends), `08_04` |
+| Earlier versions (shown as "earlier version") | M3_sbert_emotion, M7b_nrms_emotion_gated, M4/M5_lightgbm, M5b | see `docs/final_results_table.md` |
 
 ## The commands to know
 ```bash
@@ -110,6 +158,14 @@ Pre-declared in `docs/experiments_plan_v5.md`; findings in `docs/reports/week7_b
 (`overview.png`). Scripts `06_01` to `06_12` are run by hand in order; they read saved dev result files, so they are not pipeline steps (D76).
 `06_07_e7_m3b_plus.py` and `06_08_e7_m5b.py` have `--tune` (valid) and `--final-dev` (once).
 
+## Weeks 8-10
+- **Week 8 (plan v6, `docs/experiments_plan_v6.md`)**: rolling-origin folds, LightGBM M4v6 / M5v6, NRMS M6 and M7a-c, blends B0 / B1
+  (`07_*` scripts; report `docs/reports/week8_improvement_findings.md`).
+- **Week 9 (plans v7-v8)**: the two settings (`08_01`, `08_02`), the final neural + emotion model M7d (`09_01`), and the final multi-metric
+  evaluation with one pair per approach chosen on validation (`08_03`, `08_04`, `08_week9_figures`; D107-D110).
+- **Week 10**: Combined + emotion with M7d (secondary), congruence vs contrast, diversity with the final models (`09_combined_m7d`,
+  `10_congruence_contrast`, `11_diversity_final`; D111-D116; `docs/reports/week10_findings.md`).
+
 ## Regimes (plan v7)
 **R1 STANDARD (primary).** Every behavioural feature (item click-through, exposure, article age, the user's logged clicks) is computed from
 days before the scored day only, so a model never sees a click or impression from the day it ranks. This is the usual offline protocol and
@@ -134,7 +190,15 @@ its scores are not comparable with standard offline MIND results.
    `--tune NAME` and `--evaluate NAME`; then `--select` and `--controls`; record the printed frozen markers in `docs/decisions.md`;
    `--final-dev M4v6_R1` and `--final-dev M5v6_R1` (once each); then `python scripts/08_02_regime_analysis.py --blends` and `--report`.
    About 4 CPU hours on a 2024 laptop (heavy jobs one at a time; about 12 GB RAM peak).
-7. **Dev runs** are never part of the pipeline: each model's `--final-dev` refuses to run unless its frozen settings are recorded in
+7. **Plan v8 (final Neural + emotion, M7d)**: `python scripts/09_01_nrms_v8.py --fusion`, `--select`, `--freeze-m7d`, record the marker in
+   `docs/decisions.md`, then `--final-dev` (once). Needs the saved M6 checkpoints from `07_03_nrms.py` (GPU, about one hour per seed).
+8. **Final tables and figures (week 9)**: `python scripts/08_03_final_metrics.py`, `python scripts/08_04_week9_metrics.py` (model choice on
+   valid, `final_metrics_all_models.csv`, `final_emotion_gains_all_metrics.csv`), `python scripts/08_week9_figures.py` and
+   `python scripts/07_final_figures.py`. All read saved predictions only.
+9. **Week 10**: `python scripts/09_combined_m7d.py` (valid) and `--figure` (the `--test` step was run once after its freeze, D111-D112),
+   `python scripts/10_congruence_contrast.py` (fit and valid only; `--profile m7d` for the robustness check),
+   `python scripts/11_diversity_final.py`. Findings: `docs/reports/week10_findings.md`.
+10. **Dev runs** are never part of the pipeline: each model's `--final-dev` refuses to run unless its frozen settings are recorded in
    `docs/decisions.md` and it has no earlier dev run.
 
 ## Rules that protect the results
