@@ -202,3 +202,20 @@ def build_summary(tables, processed):
         lines += _section(title) + body
     lines += ["", "dz: effect size in SD units; 0.1-0.2 is small but real. Associations only, not ranking gains.", "=" * WIDTH]
     return "\n".join(lines)
+
+FINAL_METRICS = ["auc", "mrr", "ndcg@5", "ndcg@10", "p@5", "r@10", "hr@5", "hr@10"]
+FINAL_HEAD = ["AUC", "MRR", "nDCG@5", "nDCG@10", "P@5", "R@10", "HR@5", "HR@10"]
+
+
+def final_lines(tables):
+    """The final models x 8 metrics (test day, standard setting) from final_metrics_all_models.csv, with a name column wide enough for
+    every display name. Used by `show_results.py --final` and `scripts/demo.py table`."""
+    m = _read(tables / "final_metrics_all_models.csv")
+    if m is None:
+        return ["  not available"]
+    s = m[m["setting"] == "Standard"]
+    w = max(len(n) for n in s["display_name"]) + 2
+    out = ["Final models, test day (15 Nov), standard setting (previous days only)", "",
+           "Model".ljust(w) + "".join(h.rjust(9) for h in FINAL_HEAD), "-" * (w + 9 * len(FINAL_HEAD))]
+    out += [r["display_name"].ljust(w) + "".join(f"{r[k]:9.4f}" for k in FINAL_METRICS) for _, r in s.iterrows()]
+    return out
