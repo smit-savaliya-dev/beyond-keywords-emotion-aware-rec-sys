@@ -7,6 +7,22 @@ This page lists what changed and why, with the decision ids of `docs/decisions.m
 (The CA2 document itself is not in this repository; this page follows the commitments as listed by the student. Check it against the CA2
 PDF before submission.)
 
+## CA2 commitment by commitment
+| CA2 commitment | Planned | Done | Reason for any difference | Decisions |
+|---|---|---|---|---|
+| Emotion classes | 6 classes (anger, fear, joy, sadness, surprise, neutral) | 6 classes kept for **reporting** (v2b labels, `src/emotion.py`); models use soft scores on 8 GoEmotions emotions (`go_pct_*`), mapped to the 6 classes where a class view is needed | A hard label called 76-81% of articles neutral and throws information away; soft scores keep it | D08, D25, D38, D47 |
+| Reader profile | Recency profile of the last 50 clicks; corpus profile for new users | Done: last 50 known history clicks; cold start = corpus-mean profile. Final weights: M3b+ equal weights (decay 1.0), M7d recency decay 0.9 | The equal-weight window was 0.0004 better on validation for M3b+ (pre-declared rule) | D11, D77, D107 |
+| Fusion formula | score = alpha x content + (1 - alpha) x emotion, alpha in 0-1 | Done: alpha x minmax(content) + (1 - alpha) x minmax(emotion) within each impression, alpha grid 0-1 on validation. M3 alpha 0.8; M3b+ 0.8; M7d 0.75 / 0.80 / 0.80 per seed | - | D53, D58, D77, D107 |
+| Congruence measures | Cosine, dominant-emotion match, KL, per-class affinity | Cosine (main), KL (variant and exploratory), valence distance (variant); dominant match and per-class affinity evaluated afterwards as single signals on fit and validation (see "Dominant match and per-class affinity" below) | Soft-probability design (no hard label as a model feature) | D11-D14, D120 |
+| Manual validation sample with Cohen's kappa | Hand-label a sample of MIND headlines, kappa vs the model | Replaced by SemEval-2007 Task 14 (1,250 human-rated headlines): kappa for label rules on trial, Spearman per emotion on test (GoEmotions valence 0.72; anger, fear, joy, sadness 0.46-0.60) | Hand labelling was cancelled; SemEval gives independent human ratings | D26, D45-D49 |
+| Lexicon as a second labeller | NRC lexicon labels next to GoEmotions | Done: NRC EmoLex and NRC VAD features as source B, checked on SemEval (NRC also passes, D49) and against GoEmotions (cross-source Spearman, `EDA/emotion_cross_source_spearman.png`) | - | D06, D07, D26, D29, D49 |
+| Statistical tests | Paired t-test and Wilcoxon, Holm, effect sizes, seed variance | Paired t-test (user-clustered standard errors for the final tables), Holm, Cohen's dz; Wilcoxon kept as a robustness column only; 3 seeds per model and the twin's seed noise used in the selection rule | Wilcoxon gave 93 false positives out of 101 with shuffled labels here, so it is not the primary test | D09, D83, D86, D108-D109 |
+| Experiment tracking | MLflow | Not used. Every run is logged in `results/tables/runs_log.csv`, frozen settings with hashes in `results/frozen/`, decisions in `docs/decisions.md` (all in git) | Lighter, versioned with the code, and enforces one test-day run per model | D19, D72 |
+| NRMS reproduction | About 0.66 AUC (static word embeddings) / about 0.69 (language-model embeddings) | Not reached: M6 validation 0.6407 (inside the pre-declared gate), test day 0.6082 | GloVe could not be downloaded (mpnet input embeddings instead), MIND-small, training on fit days only; see `docs/nrms_reproduction_note.md` | D80, D86 |
+| Business metrics | Precision, recall and hit rate at K | Done: P@5, R@10, HR@5, HR@10 for every final model and every pair | - | D109 |
+| Counterfactual explanation | "What if the article's emotion were different" | Not done: future work. Error-analysis examples show where emotion helped and hurt (`docs/error_analysis_final.md`) | Time | - |
+| Demonstrator | A working demo application | Not built in this repository (the README links a separate platform, AURA). `scripts/demo.py` shows the ranking for one impression from saved files | Time; the thesis is about the offline evaluation | - |
+
 ## Kept as planned
 | CA2 commitment | Where it is |
 |---|---|
