@@ -1,0 +1,70 @@
+approach,pair,breakdown,group,impressions,gain,ci_low,ci_high,p_holm,significant_holm,too_small,label
+Meaning,Meaning + emotion vs Meaning match,consistency tertile,mid,10002,0.0052155882613894,0.0035608923236434,0.0066971262794201,3.7680417217848276e-10,True,False,+0.005
+Meaning,Meaning + emotion vs Meaning match,consistency tertile,low,9409,0.0010846822521241,-0.0005242121306262,0.0027706652478187,0.1974988447659018,False,False,+0.001
+Meaning,Meaning + emotion vs Meaning match,consistency tertile,high,9669,0.0040059287252141,0.0024078875766248,0.0055874723532539,1.5877183272585972e-06,True,False,+0.004
+Meaning,Meaning + emotion vs Meaning match,consistency tertile,no_history,1190,0.0033152942656527,0.0002505213907363,0.0068471403220298,0.0961255225408446,False,False,+0.003
+Meaning,Meaning + emotion vs Meaning match,clicked category,other,9424,-0.0039457466108365,-0.0055103070987644,-0.0023671007461196,5.605061918113523e-06,True,False,-0.004
+Meaning,Meaning + emotion vs Meaning match,clicked category,news,7792,0.0140052920970541,0.0122177925444665,0.0158428858684869,7.89511197792666e-46,True,False,+0.014
+Meaning,Meaning + emotion vs Meaning match,clicked category,tv,1571,0.0074291535625646,0.0037794373402324,0.0109638616941004,0.0002158259715864,True,False,+0.007
+Meaning,Meaning + emotion vs Meaning match,clicked category,music,2022,0.0227818265992789,0.0191753578662751,0.0266413160482462,6.484185773949467e-32,True,False,+0.023
+Meaning,Meaning + emotion vs Meaning match,clicked category,finance,2335,-0.0066303571652164,-0.0100550826549874,-0.0033246283255114,0.0002158259715864,True,False,-0.007
+Meaning,Meaning + emotion vs Meaning match,clicked category,sports,2561,-0.0067048577625121,-0.0095086952799165,-0.003661607871362,1.0151154551809406e-05,True,False,-0.007
+Meaning,Meaning + emotion vs Meaning match,clicked category,lifestyle,4565,0.0017575170298348,-0.0002716445179307,0.0038547095359147,0.081944567333699,False,False,+0.002
+Meaning,Meaning + emotion vs Meaning match,known history items,21+,14682,0.0047486500170488,0.0035011795318381,0.0059123845454953,2.572510524655321e-13,True,False,+0.005
+Meaning,Meaning + emotion vs Meaning match,known history items,1-5,4411,0.0013020998726182,-0.0012211792091915,0.0039698741205361,0.6680623392981705,False,False,+0.001
+Meaning,Meaning + emotion vs Meaning match,known history items,6-20,10405,0.002843572516333,0.0013532629195178,0.0044295612767919,0.0011547021609532,True,False,+0.003
+Meaning,Meaning + emotion vs Meaning match,known history items,0,772,0.0,0.0,0.0,1.0,False,False,+0.000
+Meaning,Meaning + emotion vs Meaning match,history,has history,29498,0.0035612792094676,0.0026414567953845,0.0044713098041599,6.093705427865833e-14,True,False,+0.004
+Meaning,Meaning + emotion vs Meaning match,history,no history,772,0.0,0.0,0.0,1.0,False,False,+0.000
+Meaning,Meaning + emotion vs Meaning match,clicked article emotion,neutral,11046,0.0047805073171306,0.0033006668958725,0.0062827312964097,1.6314585815806595e-08,True,False,+0.005
+Meaning,Meaning + emotion vs Meaning match,clicked article emotion,sadness,4504,0.0149887508051804,0.0124768902105788,0.0176422813231066,2.6250370756380395e-32,True,False,+0.015
+Meaning,Meaning + emotion vs Meaning match,clicked article emotion,joy,7963,-0.0068860567422106,-0.0083569436643514,-0.0053031976232322,1.848303237445353e-17,True,False,-0.007
+Meaning,Meaning + emotion vs Meaning match,clicked article emotion,surprise,4570,0.0043274671616452,0.0020717661698325,0.0063398073503683,0.0001726091026538,True,False,+0.004
+Meaning,Meaning + emotion vs Meaning match,clicked article emotion,fear,946,0.0054726499320138,0.001272710007089,0.0096012810059111,0.012017838090587,True,False,+0.005
+Meaning,Meaning + emotion vs Meaning match,clicked article emotion,anger,1241,0.0117774494304088,0.0074508697718718,0.0164975350602645,2.133077326002301e-06,True,False,+0.012
+LightGBM,LightGBM + emotion vs LightGBM,consistency tertile,mid,10002,0.0052987954421795,0.0033364631505462,0.0071847137399178,2.877878138027232e-07,True,False,+0.005
+LightGBM,LightGBM + emotion vs LightGBM,consistency tertile,low,9409,0.0046190309831102,0.0025156537127231,0.0066206620708707,2.571619451420699e-05,True,False,+0.005
+LightGBM,LightGBM + emotion vs LightGBM,consistency tertile,high,9669,0.005760935337362,0.0036072489801518,0.0078275635002136,5.043888969755841e-07,True,False,+0.006
+LightGBM,LightGBM + emotion vs LightGBM,consistency tertile,no_history,1190,0.0091828916012478,0.0015640868391569,0.016675340183222,0.022506847830123,True,False,+0.009
+LightGBM,LightGBM + emotion vs LightGBM,clicked category,other,9424,0.0033353224849213,0.0011519307307878,0.0056244440864966,0.0098215197228252,True,False,+0.003
+LightGBM,LightGBM + emotion vs LightGBM,clicked category,news,7792,-0.0067186915360641,-0.0092406905811347,-0.0043274541092999,3.503154310033632e-07,True,False,-0.007
+LightGBM,LightGBM + emotion vs LightGBM,clicked category,tv,1571,0.0374495961218138,0.032696582356331,0.0422631021782775,2.433256047872505e-46,True,False,+0.037
+LightGBM,LightGBM + emotion vs LightGBM,clicked category,music,2022,0.0319373396471237,0.0270860629550249,0.0369366918164587,3.3465617731758024e-33,True,False,+0.032
+LightGBM,LightGBM + emotion vs LightGBM,clicked category,finance,2335,0.0027515595761565,-0.0007064993377567,0.0066309059316083,0.1429024084828074,False,False,+0.003
+LightGBM,LightGBM + emotion vs LightGBM,clicked category,sports,2561,0.004824706663354,0.0015308240508871,0.0083867773284686,0.0103731410478949,True,False,+0.005
+LightGBM,LightGBM + emotion vs LightGBM,clicked category,lifestyle,4565,0.0091604650640277,0.00655404133128,0.0117340466842676,2.4162089123005555e-11,True,False,+0.009
+LightGBM,LightGBM + emotion vs LightGBM,known history items,21+,14682,0.0053754041573655,0.0039169695288803,0.006810995238909,1.012154872329783e-12,True,False,+0.005
+LightGBM,LightGBM + emotion vs LightGBM,known history items,1-5,4411,0.0034911388586036,-0.0005353678390351,0.0073066420178621,0.0795028489896026,False,False,+0.003
+LightGBM,LightGBM + emotion vs LightGBM,known history items,6-20,10405,0.0057534862243442,0.0035155046193775,0.0076985845879865,2.4815460059651334e-07,True,False,+0.006
+LightGBM,LightGBM + emotion vs LightGBM,known history items,0,772,0.0115324064859575,0.0021116727277458,0.0210554913367891,0.0365031336417262,True,False,+0.012
+LightGBM,LightGBM + emotion vs LightGBM,history,has history,29498,0.0052270025597682,0.0039796253572919,0.0063974794124103,1.0775790965783738e-17,True,False,+0.005
+LightGBM,LightGBM + emotion vs LightGBM,history,no history,772,0.0115324064859575,0.0021116727277458,0.0210554913367891,0.0182515668208631,True,False,+0.012
+LightGBM,LightGBM + emotion vs LightGBM,clicked article emotion,neutral,11046,-0.0009610878313187,-0.0029674909241574,0.0009264694256415,0.6382786541527179,False,False,-0.001
+LightGBM,LightGBM + emotion vs LightGBM,clicked article emotion,sadness,4504,0.0270346778127117,0.0235065380851932,0.0305163780709332,1.8423073723922835e-49,True,False,+0.027
+LightGBM,LightGBM + emotion vs LightGBM,clicked article emotion,joy,7963,-0.0029902841635069,-0.0052585922994243,-0.0006623923423401,0.0360360856700567,True,False,-0.003
+LightGBM,LightGBM + emotion vs LightGBM,clicked article emotion,surprise,4570,-0.000630690202238,-0.0029808969894779,0.0017723489396958,0.6382786541527179,False,False,-0.001
+LightGBM,LightGBM + emotion vs LightGBM,clicked article emotion,fear,946,0.0666103933256122,0.0607769997423319,0.072761000248135,1.5978723840454488e-76,True,False,+0.067
+LightGBM,LightGBM + emotion vs LightGBM,clicked article emotion,anger,1241,0.0125878981174056,0.0066525446723138,0.018679161911194,0.0002804334311266,True,False,+0.013
+Neural,Neural + emotion vs Neural,consistency tertile,mid,10002,0.0069506655522388,0.0049673419727441,0.0088845477678261,9.975388077237598e-12,True,False,+0.007
+Neural,Neural + emotion vs Neural,consistency tertile,low,9409,0.0027586622647296,0.0003688691528172,0.0048233023153685,0.0231893931056478,True,False,+0.003
+Neural,Neural + emotion vs Neural,consistency tertile,high,9669,0.0088183179968683,0.0067712556146546,0.0108716033586627,2.2149923107362446e-17,True,False,+0.009
+Neural,Neural + emotion vs Neural,consistency tertile,no_history,1190,0.0034318898486455,-0.0004315417730819,0.0072566028095659,0.0714449101312019,False,False,+0.003
+Neural,Neural + emotion vs Neural,clicked category,other,9424,-0.0006802488105025,-0.0028567106556168,0.0014345920382024,0.5263186795906717,False,False,-0.001
+Neural,Neural + emotion vs Neural,clicked category,news,7792,0.0102773942534927,0.0080783888373338,0.0124076248037955,1.1180135011024317e-19,True,False,+0.010
+Neural,Neural + emotion vs Neural,clicked category,tv,1571,0.0186535559776386,0.0141962354187995,0.0232195222530289,5.040890524882531e-16,True,False,+0.019
+Neural,Neural + emotion vs Neural,clicked category,music,2022,0.0270498559108941,0.0230281087567192,0.0310905750328424,1.3933567829897502e-35,True,False,+0.027
+Neural,Neural + emotion vs Neural,clicked category,finance,2335,-0.007282649001212,-0.0118747695182572,-0.0026527038287858,0.0087182639732966,True,False,-0.007
+Neural,Neural + emotion vs Neural,clicked category,sports,2561,-0.0058174061631457,-0.0096124994928134,-0.0017357054788817,0.0087695337080094,True,False,-0.006
+Neural,Neural + emotion vs Neural,clicked category,lifestyle,4565,0.012937152685619,0.0104350261905415,0.015439041933358,6.183516596817501e-21,True,False,+0.013
+Neural,Neural + emotion vs Neural,known history items,21+,14682,0.0066530644403345,0.0050260580361371,0.0081739072304228,1.0033052788101177e-15,True,False,+0.007
+Neural,Neural + emotion vs Neural,known history items,1-5,4411,0.0034687394738223,0.0002801744632891,0.0065151902703903,0.0729881457893062,False,False,+0.003
+Neural,Neural + emotion vs Neural,known history items,6-20,10405,0.0069047740319001,0.0049647763375741,0.008942631902597,3.654578136686448e-11,True,False,+0.007
+Neural,Neural + emotion vs Neural,known history items,0,772,0.0,0.0,0.0,1.0,False,False,+0.000
+Neural,Neural + emotion vs Neural,history,has history,29498,0.006265681596513,0.0050416838855766,0.0073969464874208,1.2250230188623663e-25,True,False,+0.006
+Neural,Neural + emotion vs Neural,history,no history,772,0.0,0.0,0.0,1.0,False,False,+0.000
+Neural,Neural + emotion vs Neural,clicked article emotion,neutral,11046,0.0056596258917277,0.003718953007538,0.0074360597623697,7.935903419715137e-08,True,False,+0.006
+Neural,Neural + emotion vs Neural,clicked article emotion,sadness,4504,0.0149614845147681,0.0117487398951012,0.0181802412482348,3.503663005928669e-20,True,False,+0.015
+Neural,Neural + emotion vs Neural,clicked article emotion,joy,7963,0.0012365665873492,-0.0009302118353535,0.003357866759971,0.5155658793502336,False,False,+0.001
+Neural,Neural + emotion vs Neural,clicked article emotion,surprise,4570,0.0007058532525678,-0.0019541750299645,0.0032358362974491,0.5949710678399874,False,False,+0.001
+Neural,Neural + emotion vs Neural,clicked article emotion,fear,946,0.0124838769293431,0.0072129952449316,0.0173251626669217,6.9526315148710666e-06,True,False,+0.012
+Neural,Neural + emotion vs Neural,clicked article emotion,anger,1241,0.0242063216800541,0.0185099645958651,0.0300206642084783,6.452241047231519e-16,True,False,+0.024

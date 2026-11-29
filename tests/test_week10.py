@@ -131,3 +131,13 @@ def test_ca2_congruence_measures_fit_valid_only_and_controls_at_chance():
     assert set(t["part"]) == {"fit", "valid"} and t.groupby(["part", "clicks"]).size().eq(5).all()
     sh = t[t["clicks"].str.startswith("shuffled")]
     assert (sh["dz"].abs() < 0.02).all() and ((sh["within_impression_auc"] - 0.5).abs() < 0.005).all() and not sh["significant_both"].any()
+
+
+def test_segments_all_pairs_are_validation_only_and_labels_match():
+    src = (ROOT / "scripts" / "13_segments_all_pairs.py").read_text(encoding="utf-8")
+    assert '"dev"' not in src and "__dev" not in src
+    t = pd.read_csv(TABLES / "segments_all_pairs_valid.csv")
+    assert set(t["part"]) == {"valid"} and set(t["approach"]) == {"Meaning", "LightGBM", "Neural"}
+    assert (t["p_holm"] >= t["p"] - 1e-12).all()
+    d = pd.read_csv(FIGURES / "4_analysis" / "gain_by_segment_all_pairs.csv", dtype={"label": str})
+    assert (d["gain"].map(lambda x: f"{x:+.3f}") == d["label"]).all()
