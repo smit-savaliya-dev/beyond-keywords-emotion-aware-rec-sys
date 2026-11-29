@@ -45,8 +45,17 @@ PDF before submission.)
 | Settings | One evaluation setting | Two: **standard** (previous days only, primary) and **real-time** (same-day clicks, secondary) | The real-time features carried same-day click-through, which hid the emotion effect and is not the standard offline protocol | D90-D95 |
 | Robustness | Single validation day | Rolling-origin folds (days 11-14), three seeds, a pre-declared "Rule 8" for choosing emotion variants | One validation day was too noisy to choose between variants | D81, D83 |
 | Uncertainty | Paired t-test per impression | Paired t-test with the standard error clustered by user, Holm over 4 pairs x 8 metrics | Impressions of the same user are not independent | D108-D109 |
-| Congruence measures | Cosine, dominant-emotion match, KL, per-class affinity | Cosine (main), KL (variant and exploratory), valence distance (variant), plus personal and other-user controls. Dominant-emotion match and per-class affinity were **not** evaluated as congruence measures | The supervisor-approved design uses soft probabilities everywhere and never a hard label as a feature, which rules out a dominant-label match; cosine on the 8 emotion percentiles already compares the per-class profile. Dominant emotions are used for reporting and for the diversity "narrowing" measure | D11-D14, D52-D53 |
+| Congruence measures | Cosine, dominant-emotion match, KL, per-class affinity | Cosine (main), KL (variant and exploratory), valence distance (variant), plus personal and other-user controls; all of these feed the models through the cosine. Dominant-emotion match and per-class affinity were evaluated later as single click signals on fit and validation, not used in the models (section below) | The supervisor-approved design uses soft probabilities everywhere and never a hard label as a model feature; the two label-based measures carry a weaker signal than the cosine | D11-D14, D52-D53, D120 |
 | Extra analyses | - | When emotion helps (week 7), congruence vs contrast and mood repair, diversity and coverage of the final models | Questions raised by the results and by the supervisor | D74-D78, D113-D116 |
+
+## Dominant match and per-class affinity (CA2 measures, evaluated afterwards)
+Both were tested as single click signals with the same method as the other congruence measures (per-impression clicked-minus-unclicked
+t-test, dz, Holm, user-level test, within-impression AUC, shuffled-click control), on fit and validation only
+(`scripts/12_congruence_measures_ca2.py`, `results/tables/congruence_measures_ca2.csv`, D120).
+On validation dz: dominant match 0.068 (personal 0.069), class affinity 0.059 (personal 0.079), cosine personal 0.242; within-impression AUC 0.515 / 0.522 vs 0.569; fit dz 0.055 to 0.148 vs cosine 0.249. All significant at impression and user level (Holm) on both parts; shuffled clicks dz -0.001 to 0.008, AUC 0.500-0.503.
+**Reading:** readers do click articles whose dominant emotion matches their own, and articles from emotion classes they read often, but these
+hard-label measures carry less signal than the soft cosine on 8 emotions (dz about a quarter to two thirds of it). The cosine therefore stays
+the measure used by every emotion model; the two CA2 measures confirm the congruence finding with a simpler, label-based definition.
 
 ## Planned but only partly done
 | CA2 commitment | Status | Note |

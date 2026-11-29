@@ -122,3 +122,12 @@ def test_congruence_m7d_profile_robustness_is_new_files_only():
     fmt = {"ratio": lambda x: f"{x:.2f}x", "pct": lambda x: f"{100 * x:.1f}%", "auc": lambda x: f"{x:.3f}", "pts": lambda x: f"{100 * x:+.1f} pts"}
     assert all(fmt[k](v) == lab for k, v, lab in zip(d["kind"], d["value"], d["label"]))
     assert d["profile"].nunique() == 2 and set(d["part"]) == {"fit", "valid"}
+
+
+def test_ca2_congruence_measures_fit_valid_only_and_controls_at_chance():
+    src = (ROOT / "scripts" / "12_congruence_measures_ca2.py").read_text(encoding="utf-8")
+    assert '"dev"' not in src and "load_truth" not in src
+    t = pd.read_csv(TABLES / "congruence_measures_ca2.csv")
+    assert set(t["part"]) == {"fit", "valid"} and t.groupby(["part", "clicks"]).size().eq(5).all()
+    sh = t[t["clicks"].str.startswith("shuffled")]
+    assert (sh["dz"].abs() < 0.02).all() and ((sh["within_impression_auc"] - 0.5).abs() < 0.005).all() and not sh["significant_both"].any()
