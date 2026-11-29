@@ -890,15 +890,15 @@ CHARTS = [("1_method", "pipeline", "How it works", pipeline), ("1_method", "time
           ("1_method", "model_pairs", "Models", model_pairs), ("2_data", "dataset_overview", "Problem", dataset_overview),
           ("2_data", "neutral_fix", "Problem", neutral_fix), ("2_data", "emotion_validation", "How it works", emotion_validation),
           ("2_data", "emotion_match_signal", "Problem", emotion_match_signal),
-          ("3_results", "all_models_auc_every_run", "Backup", all_models_auc_every_run),
           ("3_results", "two_settings_all_metrics", "Same-day check", two_settings_all_metrics),
           ("3_results", "same_day_check", "Same-day check", same_day_check), ("3_results", "fold_evidence", "Result 1", fold_evidence),
           ("3_results", "controls", "Backup", controls),
           ("4_analysis", "gain_by_consistency", "Result 2", gain_by_consistency), ("4_analysis", "gain_by_category", "Result 2", gain_by_category),
           ("4_analysis", "not_topic", "Result 2", not_topic), ("4_analysis", "list_quality", "Result 2", list_quality)]
 # Superseded by the week-9 set (scripts/08_week9_figures.py, D110) and moved to archive/figures/week9_superseded/: all_models_auc,
-# all_models_ndcg10, all_metrics_heatmap, emotion_gain_all_metrics, emotion_gain_auc, two_settings, overview (their functions are kept
-# so the archived charts can be rebuilt with --out).
+# all_models_ndcg10, all_metrics_heatmap, emotion_gain_all_metrics, emotion_gain_auc, two_settings, overview, and (D119)
+# all_models_auc_every_run, whose "final models" group predates the week-9 pairs (their functions are kept so the archived charts can be
+# rebuilt with --out).
 REPORT = {"pipeline": "Methodology: system design", "time_split": "Methodology: evaluation design", "model_pairs": "Methodology: models",
           "dataset_overview": "Data: dataset description", "neutral_fix": "Methodology: emotion labelling",
           "emotion_validation": "Methodology: emotion labelling (validity)", "emotion_match_signal": "Data analysis: is there an emotion signal?",
