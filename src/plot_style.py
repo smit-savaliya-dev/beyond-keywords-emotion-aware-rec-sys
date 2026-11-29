@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 DISPLAY = {"M0_popularity": "Popularity", "M1_tfidf": "Keyword match (TF-IDF)", "M2_sbert": "Meaning match (Sentence-BERT)",
-           "M3_sbert_emotion": "Meaning + emotion", "M3b_plus": "Meaning + emotion, tuned profile",
+           "M3_sbert_emotion": "Meaning + emotion (earlier version)", "M3b_plus": "Meaning + emotion",   # same names as the week-9 tables (D118)
            "M4v6_R1": "LightGBM ranker", "M5v6_R1": "LightGBM + emotion", "M4v6": "LightGBM ranker", "M5v6": "LightGBM + emotion",
            "M6_nrms": "Neural ranker (NRMS)", "M7b_nrms_emotion_gated": "Neural + emotion (earlier version)", "M7d_nrms_emotion_fusion": "Neural + emotion",
            "B0_R1": "Combined ranker (LightGBM + neural)", "B1_R1": "Combined + emotion (own blend weight)", "B0": "Combined ranker (LightGBM + neural)",

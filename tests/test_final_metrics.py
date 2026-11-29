@@ -129,3 +129,14 @@ def test_week9_figures_write_every_file_with_names_not_codes(tmp_path):
     text = (tmp_path / "week9" / "README.md").read_text(encoding="utf-8")
     assert "## Names used" in text and "## Metric glossary" in text and "M7d_nrms_emotion_fusion" in text
     assert "<!-- week9:start -->" in (tmp_path / "README.md").read_text(encoding="utf-8")
+
+
+def test_one_display_name_never_means_two_models():
+    """src/plot_style.DISPLAY and the week-9 table names (08_04) agree: a name used for a final model is not given to another model (D118)."""
+    from src import plot_style as ps
+    sys.path.insert(0, str(ROOT / "scripts"))
+    week9 = importlib.import_module("08_04_week9_metrics").DISPLAY
+    same = [{"M4v6_R1", "M4v6"}, {"M5v6_R1", "M5v6"}, {"B0_R1", "B0"}, {"B1_R1_same_weight", "B1_same_weight", "B1"}]
+    for code, name in week9.items():
+        allowed = next((s for s in same if code in s), {code})
+        assert {c for c, n in ps.DISPLAY.items() if n == name} <= allowed, (code, name)

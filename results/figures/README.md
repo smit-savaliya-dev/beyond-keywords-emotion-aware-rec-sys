@@ -69,8 +69,8 @@ Built by `python scripts/08_week9_figures.py` (D110); copies and the names / glo
 | Popularity | M0 |
 | Keyword match (TF-IDF) | M1 |
 | Meaning match (Sentence-BERT) | M2 |
-| Meaning + emotion | M3 |
-| Meaning + emotion, tuned profile | M3b+ |
+| Meaning + emotion (earlier version) | M3 |
+| Meaning + emotion | M3b+ |
 | LightGBM ranker | M4v6 |
 | LightGBM + emotion | M5v6 |
 | Neural ranker (NRMS) | M6 |
