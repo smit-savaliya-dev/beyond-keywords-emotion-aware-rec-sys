@@ -13,7 +13,6 @@ Built by `python scripts/08_week9_figures.py` (D110); copies and the names / glo
 
 | Chart | Takeaway | Source |
 |---|---|---|
-| `00_week9_overview.png` | One 16:9 page with figures 01, 02, 03, 06, 10 and 11. | the six chart PNGs |
 | `1_method/12_metrics_explained.png` | A worked example (10 articles, clicks at positions 2 and 7) showing what AUC, MRR, nDCG@10, P@5, R@10 and HR@10 measure. | computed with src/metrics.py on the example list |
 | `3_results/01_metrics_table.png` | LightGBM + emotion is best in 6 of 8 columns; every emotion model is above its twin in every column. | final_metrics_all_models.csv |
 | `3_results/02_emotion_gain_table.png` | 29 of 32 gains are significant and positive, none is a significant loss; the not-significant ones are Meaning match P@5, Meaning match HR@5, Meaning match HR@10. | final_emotion_gains_all_metrics.csv |

@@ -1,13 +1,12 @@
 # Week-9 figures
 
-Copies of every figure made or updated by `python scripts/08_week9_figures.py` (originals in `3_results/`, `1_method/` and the
-figures root). Built only from saved tables (`scripts/08_04_week9_metrics.py`), test day = 15 Nov, standard setting unless
+Copies of every figure made or updated by `python scripts/08_week9_figures.py` (originals in `3_results/`, `1_method/`).
+Built only from saved tables (`scripts/08_04_week9_metrics.py`), test day = 15 Nov, standard setting unless
 stated. Models: one per approach, chosen on validation AUC (D109). PNGs only here; the plotted numbers are in the source tables
 in `results/tables/`.
 
 | Figure | Takeaway | Source CSV |
 |---|---|---|
-| `00_week9_overview.png` | One 16:9 page with figures 01, 02, 03, 06, 10 and 11. | the six chart PNGs |
 | `01_metrics_table.png` | LightGBM + emotion is best in 6 of 8 columns; every emotion model is above its twin in every column. | final_metrics_all_models.csv |
 | `02_emotion_gain_table.png` | 29 of 32 gains are significant and positive, none is a significant loss; the not-significant ones are Meaning match P@5, Meaning match HR@5, Meaning match HR@10. | final_emotion_gains_all_metrics.csv |
 | `03_auc.png` | best is LightGBM + emotion (0.670); emotion helps significantly for Meaning match, LightGBM, Neural (NRMS), Combined. | final_metrics_all_models.csv, final_emotion_gains_all_metrics.csv |

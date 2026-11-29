@@ -1,10 +1,10 @@
 """Week-9 figures: one pair per approach (chosen on valid AUC, D109), 8 metrics, emotion gains; built only from saved tables.
 
 Reads:  results/tables/final_metrics_all_models.csv, final_emotion_gains_all_metrics.csv (scripts/08_04_week9_metrics.py).
-Writes: results/figures/3_results/01_metrics_table ... 11_emotion_gain_auc (.png only), results/figures/1_method/12_metrics_explained,
-        results/figures/00_week9_overview; a copy of each in results/figures/week9/ with its README.md; the week-9 block of
-        results/figures/README.md. Colours and names: src/plot_style.py (FAMILY_SHADES).
-Run:    python scripts/08_week9_figures.py [--out DIR]
+Writes: results/figures/3_results/01_metrics_table ... 11_emotion_gain_auc (.png only), results/figures/1_method/12_metrics_explained;
+        a copy of each in results/figures/week9/ with its README.md; the week-9 block of results/figures/README.md.
+        Colours and names: src/plot_style.py (FAMILY_SHADES). The one-page overview 00_week9_overview was retired (D117): --overview.
+Run:    python scripts/08_week9_figures.py [--out DIR] [--overview]
 """
 import argparse
 import shutil
@@ -493,8 +493,8 @@ def readmes(out):
     rows = [(f"{f}/{n}.png" if f else f"{n}.png", n, tk, src) for f, n, tk, src in CREATED]
     order = sorted(rows, key=lambda r: r[1])
     lines = ["# Week-9 figures", "",
-             "Copies of every figure made or updated by `python scripts/08_week9_figures.py` (originals in `3_results/`, `1_method/` and the",
-             "figures root). Built only from saved tables (`scripts/08_04_week9_metrics.py`), test day = 15 Nov, standard setting unless",
+             "Copies of every figure made or updated by `python scripts/08_week9_figures.py` (originals in `3_results/`, `1_method/`).",
+             "Built only from saved tables (`scripts/08_04_week9_metrics.py`), test day = 15 Nov, standard setting unless",
              "stated. Models: one per approach, chosen on validation AUC (D109). PNGs only here; the plotted numbers are in the source tables",
              "in `results/tables/`.", "",
              "| Figure | Takeaway | Source CSV |", "|---|---|---|"]
@@ -523,7 +523,7 @@ def readmes(out):
     readme.write_text(text, encoding="utf-8", newline="\n")
 
 
-def main(out=FIGURES):
+def main(out=FIGURES, with_overview=False):
     CREATED.clear()
     DATA.clear()
     m, g = load()
@@ -541,7 +541,8 @@ def main(out=FIGURES):
     two_settings(out, m, g)
     gain_auc(out, m, g)
     metrics_explained(out)
-    overview(out)
+    if with_overview:                      # the one-page overview was retired (D117); kept for a rebuild with --overview
+        overview(out)
     readmes(out)
     return CREATED
 
@@ -549,4 +550,6 @@ def main(out=FIGURES):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(FIGURES))
-    main(type(FIGURES)(ap.parse_args().out))
+    ap.add_argument("--overview", action="store_true", help="also build the retired one-page overview (D117)")
+    a = ap.parse_args()
+    main(type(FIGURES)(a.out), with_overview=a.overview)

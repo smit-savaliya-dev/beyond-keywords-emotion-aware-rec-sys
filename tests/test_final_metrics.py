@@ -113,7 +113,8 @@ def test_week9_figures_write_every_file_with_names_not_codes(tmp_path):
     sys.path.insert(0, str(ROOT / "scripts"))
     mod = importlib.import_module("08_week9_figures")
     created = mod.main(tmp_path)
-    assert len(created) == 13
+    assert len(created) == 12                                      # the overview is retired (D117)
+    assert not (tmp_path / "00_week9_overview.png").exists() and not (tmp_path / "week9" / "00_week9_overview.png").exists()
     for folder, name, takeaway, _ in created:
         base = (tmp_path / folder / name) if folder else (tmp_path / name)
         assert base.with_suffix(".png").stat().st_size > 10_000 and takeaway
