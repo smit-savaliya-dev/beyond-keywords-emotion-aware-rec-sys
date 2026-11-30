@@ -1,0 +1,42 @@
+{
+  "part": "valid (14 Nov); the test day is never read",
+  "tolerance": 1e-09,
+  "results": [
+    {
+      "model": "M3b_plus",
+      "preset": "meaning_plus_emotion",
+      "impressions": 30270,
+      "candidates": 1222429,
+      "max_abs_score_diff": 0.0,
+      "scores_bit_identical": 1222429,
+      "per_impression_auc_identical": true,
+      "mean_auc_recomputed": 0.6502917703396343,
+      "mean_auc_saved": 0.6502917703396343
+    },
+    {
+      "model": "M7d_nrms_emotion_fusion",
+      "preset": "neural_plus_emotion",
+      "impressions": 30270,
+      "candidates": 1222429,
+      "max_abs_score_diff": 0.0,
+      "scores_bit_identical": 1222429,
+      "per_impression_auc_identical": true,
+      "mean_auc_recomputed": 0.6468095410030045,
+      "mean_auc_saved": 0.6468095410030045
+    }
+  ],
+  "run_info": {
+    "timestamp_utc": "2026-11-30T12:34:54+00:00",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "git_commit": "cca4a6b",
+    "git_dirty": true,
+    "pandas": "3.0.6",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "pyarrow": "25.0.1",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.18.0"
+  }
+}

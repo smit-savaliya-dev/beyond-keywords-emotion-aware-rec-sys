@@ -34,8 +34,19 @@ Emotion gain = emotion model minus its twin on the same test-day lists; 95% CI c
 
 **More:** every model version: [docs/results/final_results_table.md](docs/results/final_results_table.md) and `results/tables/all_versions_full.csv`;
 charts: [results/figures/](results/figures/README.md) (final set; older charts in `archive/figures/`); what changed from the proposal:
-[docs/method/changes_from_ca2.md](docs/method/changes_from_ca2.md); [limitations](docs/method/limitations.md); [ethics](docs/method/ethics.md); decisions D01-D123:
+[docs/method/changes_from_ca2.md](docs/method/changes_from_ca2.md); [limitations](docs/method/limitations.md); [ethics](docs/method/ethics.md); decisions D01-D125:
 [docs/decisions.md](docs/decisions.md).
+
+## Use the re-ranker
+`src/emotion_rerank.py` adds an emotion signal to any ranker's candidate list (numpy only; copy the file if you like). It is the exact
+recipe of our Meaning + emotion and Neural + emotion models (identical scores on all 30,270 validation impressions,
+`results/tables/rerank_equivalence_valid.json`). Guide, settings and when not to use it: [docs/reranker.md](docs/reranker.md).
+```python
+from src.emotion_rerank import emotion_rerank, PRESETS
+r = emotion_rerank(base_scores, candidate_emotions, history_emotions, corpus_mean=catalogue_mean, weight=0.2)   # weight capped at 0.3
+r.order, r.rank_change, r.emotion_contribution
+```
+`python scripts/demo.py rerank-example` shows a 5-article example.
 
 ## Folder map
 | Folder | What |

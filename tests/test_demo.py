@@ -43,3 +43,17 @@ def test_demo_impression_is_validation_only_and_shows_the_rank_change():
 def test_demo_headline_prints_eight_emotions():
     out = demo.headline_lines("N33828")
     assert out[0].startswith("N33828:") and sum(1 for l in out if l.startswith("  ")) == 8
+
+
+def test_rerank_example_toy_needs_no_data():
+    out = "\n".join(demo.rerank_example_lines())
+    first = out.split("article\n", 1)[1].splitlines()[0]
+    assert "Flood leaves families homeless" in first and "+2" in first and "rank changes add up to 0" in out
+
+
+@pytest.mark.skipif(not HAS_DATA, reason="needs data/processed and the saved validation scores")
+def test_rerank_example_reproduces_the_saved_meaning_plus_emotion_list():
+    out = demo.rerank_example_lines("train-127311")
+    assert out[-1].endswith("0.0e+00")
+    with pytest.raises(SystemExit):
+        demo.rerank_example_lines("train-1")

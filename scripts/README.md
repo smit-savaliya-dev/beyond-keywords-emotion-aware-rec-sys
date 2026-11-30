@@ -128,6 +128,7 @@ outside the pipeline; *tool* = helper. **Test day:** how the script touches the 
 | `12_congruence_measures_ca2.py` | CA2 congruence measures not evaluated before: dominant-emotion match and per-class affinity, as single click signals (D120). | by hand | never |
 | `13_segments_all_pairs.py` | Where does emotion help? Segment breakdown of the emotion gain for the three model pairs, on VALIDATION (14 Nov) only. Exploratory (D121). | by hand | never |
 | `14_error_analysis_m7d.py` | Error-analysis examples for the final neural pair: Neural + emotion (M7d) against Neural (M6), on VALIDATION (14 Nov) only (D122). | by hand | never |
+| `15_rerank_equivalence.py` | The reusable re-ranker (src/emotion_rerank.py) recomputes M3b+ and M7d on every VALIDATION impression and is compared with the saved scores and AUC (D125). | by hand | never |
 
 ## Tools
 
@@ -136,7 +137,7 @@ outside the pipeline; *tool* = helper. **Test day:** how the script touches the 
 | `tools/check_goemotions.py` | Optional in-domain check: the GoEmotions classifier plus the 28 -> 6 mapping on the GoEmotions test split. | tool | never |
 | `tools/check_logic_unchanged.py` | Prove the tidy-up changed no logic: every .py file has the same normalised syntax tree as at the base commit. | tool | never |
 | `tools/check_sbert_encoder.py` | Correctness check of D50: saved transformers-based embeddings vs the sentence-transformers package, on random items, both text variants. | tool | never |
-| `demo.py` | Live demo for the presentation, from SAVED files only (no model is run, the test day is never read). Each command takes a few seconds. | tool | never |
+| `demo.py` | Live demo for the presentation, from SAVED files only (no model is run, the test day is never read). Each command takes a few seconds. `rerank-example` shows the reusable re-ranker. | tool | never |
 | `run_pipeline.py` | Whole pipeline in order, rerunning only what is out of date. Stops at the first failure. | tool | never (no test-day step is ever in the pipeline) |
 | `show_results.py` | Print a short summary of the results from saved tables. Reads no impression data, so dev is never loaded. | tool | never |
 | `tools/snapshot_results.py` | Prove that a change did not alter results: --take stores a manifest and copies, --check compares (floats within 1e-9). | tool | never |
