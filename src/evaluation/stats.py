@@ -32,8 +32,8 @@ def paired_test(a, b):
         t = st.ttest_1samp(d, 0.0)
         t_stat, p = float(t.statistic), float(t.pvalue)
         dz = mean / sd
-    else:
-        half, t_stat, p, dz = 0.0, np.nan, 1.0, 0.0
+    else:                                     # no spread: identical differences are certain unless they are all 0
+        half, t_stat, p, dz = 0.0, np.nan, 0.0 if n > 1 and mean != 0 else 1.0, 0.0
     nz = d[d != 0]
     p_w = float(st.wilcoxon(nz).pvalue) if len(nz) else 1.0
     return {"n": n, "mean_a": float(a[ok].mean()) if n else np.nan, "mean_b": float(b[ok].mean()) if n else np.nan,
@@ -88,8 +88,8 @@ def clustered_paired_test(a, b, groups):
     if k > 1 and se > 0:
         half = float(st.t.ppf(0.975, k - 1) * se)
         p = float(2 * st.t.sf(abs(mean / se), k - 1))
-    else:
-        half, p = 0.0, 1.0
+    else:                                     # no spread between clusters: certain unless the difference is 0
+        half, p = 0.0, 0.0 if k > 1 and mean != 0 else 1.0
     sd = float(d.std(ddof=1)) if n > 1 else np.nan
     return {"n": n, "clusters": k, "mean_a": float(a[ok].mean()), "mean_b": float(b[ok].mean()), "mean_diff": mean,
             "se": se, "ci_low": mean - half, "ci_high": mean + half, "p": p, "dz": mean / sd if sd and sd > 0 else 0.0}

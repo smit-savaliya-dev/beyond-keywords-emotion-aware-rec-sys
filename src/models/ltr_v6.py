@@ -25,6 +25,10 @@ def window_counts(event_keys, event_times, event_values, row_keys, row_times, wi
     """For each row: number and value-sum of events with the same key and time in [t - width, t) (strictly earlier).
     Keys are non-negative integers, times integer seconds below 10**7."""
     big = 10 ** 7
+    for name, v in (("event_keys", event_keys), ("row_keys", row_keys), ("event_times", event_times), ("row_times", row_times)):
+        v = np.asarray(v)
+        if v.size and (v.min() < 0 or (name.endswith("times") and v.max() >= big)):
+            raise ValueError(f"{name} must be non-negative" + (f" and below {big} seconds" if name.endswith("times") else ""))
     ek = np.asarray(event_keys, dtype=np.int64) * big + np.asarray(event_times, dtype=np.int64)
     order = np.argsort(ek, kind="stable")
     ek, ev = ek[order], np.asarray(event_values, dtype=np.float64)[order]

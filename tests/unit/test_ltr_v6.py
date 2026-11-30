@@ -58,3 +58,12 @@ def test_emotion_columns_are_user_relative_and_history_only():
     assert "label" not in sig.parameters and "truth" not in sig.parameters
     src = inspect.getsource(lv.emotion_columns)
     assert "go_pct_" not in src and "item_features" not in src      # no raw item-level column is copied in
+
+
+def test_window_counts_refuses_negative_keys_and_times_out_of_range():
+    with pytest.raises(ValueError):
+        lv.window_counts([-1], [0], [1.0], [0], [5], None)
+    with pytest.raises(ValueError):
+        lv.window_counts([0], [10 ** 7], [1.0], [0], [5], None)
+    shows, clicks = lv.window_counts([0, 0, 0], [1, 2, 5], [1.0, 0.0, 1.0], [0], [5], None)
+    assert shows.tolist() == [2] and clicks.tolist() == [1.0]          # the event at t = 5 itself is not counted

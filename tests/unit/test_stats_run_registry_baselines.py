@@ -8,7 +8,7 @@ from scipy import sparse
 
 from src.models.baselines import cosine_scores, fit_tfidf, item_ctr, popularity_scores, profile_weights, unique_profiles, unseen_share
 from src.utils.run_registry import append_run, check_final_dev, config_hash, dev_already_run, frozen_marker, load_frozen, save_frozen
-from src.evaluation.stats import compare_models, holm, paired_test
+from src.evaluation.stats import clustered_paired_test, compare_models, holm, paired_test
 
 
 # ---------- stats ----------
@@ -149,3 +149,10 @@ def test_clustered_paired_test_equals_paired_test_with_one_pair_per_cluster_and_
     cl, plain = clustered_paired_test(a, b2, users), paired_test(a, b2)
     assert cl["mean_diff"] == pytest.approx(plain["mean_diff"]) and cl["clusters"] == 20
     assert cl["ci_high"] - cl["ci_low"] > plain["ci_high"] - plain["ci_low"]
+
+
+def test_identical_nonzero_differences_are_significant_and_zero_differences_are_not():
+    a = np.zeros(6)
+    assert paired_test(a, a + 0.01)["p"] == 0.0 and paired_test(a, a)["p"] == 1.0
+    users = np.array([1, 1, 2, 2, 3, 3])
+    assert clustered_paired_test(a, a + 0.01, users)["p"] == 0.0 and clustered_paired_test(a, a, users)["p"] == 1.0
