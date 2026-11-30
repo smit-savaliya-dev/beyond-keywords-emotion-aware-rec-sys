@@ -140,6 +140,7 @@ outside the pipeline; *tool* = helper. **Test day:** how the script touches the 
 | `demo.py` | Live demo for the presentation, from SAVED files only (no model is run, the test day is never read). Each command takes a few seconds. `rerank-example` shows the reusable re-ranker. | tool | never |
 | `run_pipeline.py` | Whole pipeline in order, rerunning only what is out of date. Stops at the first failure. | tool | never (no test-day step is ever in the pipeline) |
 | `show_results.py` | Print a short summary of the results from saved tables. Reads no impression data, so dev is never loaded. | tool | never |
+| `tools/check_setup.py` | Check that this computer can run the project (Python, packages, GPU, memory, disk, data and saved files), say what is missing and which run level works. | tool | never |
 | `tools/snapshot_results.py` | Prove that a change did not alter results: --take stores a manifest and copies, --check compares (floats within 1e-9). | tool | never |
 
 `_bootstrap.py` (and `tools/_bootstrap.py`) puts the repository root on the import path for every script.

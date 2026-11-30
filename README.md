@@ -34,7 +34,7 @@ Emotion gain = emotion model minus its twin on the same test-day lists; 95% CI c
 
 **More:** every model version: [docs/results/final_results_table.md](docs/results/final_results_table.md) and `results/tables/all_versions_full.csv`;
 charts: [results/figures/](results/figures/README.md) (final set; older charts in `archive/figures/`); what changed from the proposal:
-[docs/method/changes_from_ca2.md](docs/method/changes_from_ca2.md); [limitations](docs/method/limitations.md); [ethics](docs/method/ethics.md); decisions D01-D127:
+[docs/method/changes_from_ca2.md](docs/method/changes_from_ca2.md); [limitations](docs/method/limitations.md); [ethics](docs/method/ethics.md); decisions D01-D131:
 [docs/decisions.md](docs/decisions.md).
 
 ## Use the re-ranker
@@ -83,14 +83,17 @@ with our evidence and a minimum version for small projects.
 python scripts/run_pipeline.py --dry-run     # what would run and why; runs nothing
 python scripts/run_pipeline.py               # run what is out of date, then print the summary
 python scripts/show_results.py               # only the summary, from saved tables
-python -m pytest -q                          # the test suite (no internet, GPU or real lexicons needed)
+python -m pytest -q                          # all tests: tests/unit (fakes) and tests/integration (saved results); no data, GPU or internet needed
 ```
 
 ## Setup
 ```bash
 python -m venv .venv && .venv\Scripts\activate      # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
+python scripts/tools/check_setup.py                 # what is installed and present, what is missing, which run level works
 ```
+Requirements, run levels with measured times and troubleshooting: [docs/guides/configuration_manual_notes.md](docs/guides/configuration_manual_notes.md).
+
 Put MIND-small in `data/raw/train/` and `data/raw/dev/` (`news.tsv`, `behaviors.tsv`), or let step `01_01_download_mind` download it.
 NRC lexicons (research-only licence, git-ignored, never commit). Unzip so these files exist:
 - `data/external/nrc/NRC-Emotion-Lexicon/NRC-Emotion-Lexicon-Wordlevel-v0.92.txt` ([EmoLex](https://saifmohammad.com/WebPages/NRC-Emotion-Lexicon.htm))
@@ -199,7 +202,8 @@ its scores are not comparable with standard offline MIND results.
    see [docs/checks/reproducibility_check.md](docs/checks/reproducibility_check.md)). GPU: install the CUDA build of torch 2.11 (comment in the lock file).
 2. **Data** (not redistributed: MIND and the NRC lexicons have their own licences): put MIND-small `news.tsv` and `behaviors.tsv` in
    `data/raw/train/` and `data/raw/dev/` (or let step `01_01` download them), and the NRC files as in Setup.
-3. **Tests**: `python -m pytest -q` (no data, GPU or internet needed).
+3. **Tests**: `python -m pytest -q` (no data, GPU or internet needed; on a fresh clone 5 tests that need `data/processed` are skipped);
+   `python -m pytest tests/unit` or `tests/integration` runs one kind.
 4. **Pipeline (weeks 1-6, valid only)**: `python scripts/run_pipeline.py`. GPU steps (`02_01`, `02_02`, `02_10`, `04_04`) need
    `--force-step` the first time. Quick CPU smoke path: `python scripts/run_pipeline.py --only 01_02 01_03 01_04 04_01 04_02 --skip-tests`.
 5. **Week 7** (`06_*` scripts) and **week 8** (`07_02_trees_v6.py --build/--tune/--evaluate/--select`, `07_03_nrms.py --train/--select`,
