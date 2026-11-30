@@ -17,7 +17,7 @@ import sys
 import time
 
 import _bootstrap  # noqa: F401
-from src.config import (ARCHIVED_SHEET, DIAGNOSTICS, EMOLEX_PATH, FROZEN_DIR, M0_NAME, M1_NAME, LTR_FEATURE_FILE, M2_GRID, M2_NAME, M3_NAME, M4_NAME, M4_SAME_NAME, M5_ALL_NAME, M5_CONG_NAME, M5_FAIR_NAME, M5_ITEM_NAME, M5_NAME, M5_PERM_NAME, PROCESSED, RAW, RESULT_CHARTS, RESULTS, RESULTS_FIGS, ROOT,
+from src.config import (ARCHIVED_SHEET, DIAGNOSTICS, EDA_DATA, EMOLEX_PATH, FROZEN_DIR, M0_NAME, M1_NAME, LTR_FEATURE_FILE, M2_GRID, M2_NAME, M3_NAME, M4_NAME, M4_SAME_NAME, M5_ALL_NAME, M5_CONG_NAME, M5_FAIR_NAME, M5_ITEM_NAME, M5_NAME, M5_PERM_NAME, PROCESSED, RAW, RESULT_CHARTS, RESULTS, RESULTS_FIGS, ROOT,
                         SEMEVAL_DIR, SEMEVAL_SPLITS, STORY_CHARTS, STORY_DIR, TABLES, VAD_PATH)
 from src.semeval import split_files
 from src.pipeline import Pipeline, Step, StepFailed, held_gpu_steps, rebuild_steps
@@ -42,7 +42,7 @@ def build_steps(skip_official_check):
              outputs=[NEWS, BEH, IMPS, P / "data_summary.json"]),
         Step("01_03_harness_check", [S / "01_03_harness_check.py"], inputs=[IMPS], script=S / "01_03_harness_check.py"),
         Step("01_04_eda", [S / "01_04_eda.py"], inputs=[NEWS, BEH, IMPS, P / "data_summary.json"], script=S / "01_04_eda.py",
-             outputs=[DIAGNOSTICS / f"{f}.png" for f in EDA_FIGS] + [DIAGNOSTICS / "eda_stats.json"]),
+             outputs=[DIAGNOSTICS / f"{f}.png" for f in EDA_FIGS] + [EDA_DATA / "eda_stats.json"]),
         Step("01_05_download_semeval", [S / "01_05_download_semeval.py"], outputs=SEMEVAL_FILES, create_only=True),
         Step("02_01_label_combined", [S / "02_01_label_combined.py"], inputs=[NEWS], script=S / "02_01_label_combined.py",
              outputs=[P / "news_emotion_raw28.parquet", P / "news_emotion.parquet", P / "news_emotion_meta.json"],
@@ -205,7 +205,7 @@ def build_steps(skip_official_check):
              outputs=[T / "m4m5_comparison.csv", T / "m4m5_user_level.csv", T / "m5_fresh_items.csv"]),
         Step("05_03_feature_importance", [S / "05_03_feature_importance.py"], script=S / "05_03_feature_importance.py",
              inputs=[P / LTR_FEATURE_FILE.format(part="valid"), FROZEN_DIR / f"{M5_NAME}.json"],
-             outputs=[T / "m5_feature_importance.csv", T / "m5_feature_importance_meta.json", DIAGNOSTICS / "m5_feature_importance.png"],
+             outputs=[T / "m5_feature_importance.csv", T / "m5_feature_importance_meta.json", RESULTS_FIGS / "m5_feature_importance.png"],
              note="valid only"),
         Step("05_05_results_charts", [S / "05_05_results_charts.py"], script=S / "05_05_results_charts.py",
              inputs=[T / f for f in ("model_ladder.csv", "m2m3_comparison.csv", "m4m5_comparison.csv", "m3_fusion_grid_valid.csv", "m3_fusion_meta.json",

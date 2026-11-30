@@ -1,13 +1,12 @@
 """Week-9 figures: one pair per approach (chosen on valid AUC, D109), 8 metrics, emotion gains; built only from saved tables.
 
 Reads:  results/tables/final_metrics_all_models.csv, final_emotion_gains_all_metrics.csv (scripts/08_04_week9_metrics.py).
-Writes: results/figures/3_results/01_metrics_table ... 11_emotion_gain_auc (.png only), results/figures/1_method/12_metrics_explained;
-        a copy of each in results/figures/week9/ with its README.md; the week-9 block of results/figures/README.md.
-        Colours and names: src/plot_style.py (FAMILY_SHADES). The one-page overview 00_week9_overview was retired (D117): --overview.
-Run:    python scripts/08_week9_figures.py [--out DIR] [--overview]
+Writes: results/figures/3_results/01_metrics_table ... 11_emotion_gain_auc and results/figures/1_method/12_metrics_explained (.png);
+        the plotted numbers of each in results/figure_data/ (same folder and name, .csv). Colours and names: src/plot_style.py
+        (FAMILY_SHADES). The week-9 copies, their README and the one-page overview were removed in the reorganisation (D117, D123).
+Run:    python scripts/08_week9_figures.py [--out DIR]
 """
 import argparse
-import shutil
 import textwrap
 
 import _bootstrap  # noqa: F401
@@ -37,7 +36,7 @@ APPROACHES = ["Baselines", "Meaning", "LightGBM", "Neural", "Combined"]
 APPROACH_NAME = {"Baselines": "Baselines", "Meaning": "Meaning match", "LightGBM": "LightGBM", "Neural": "Neural (NRMS)", "Combined": "Combined"}
 NS = "not significant"
 CREATED = []                                      # (folder, name, takeaway, source) of every figure written
-DATA = {}                                         # name -> the plotted numbers (no CSV is written for 3_results/)
+DATA = {}                                         # name -> the plotted numbers (also written to results/figure_data/)
 
 
 def load():
@@ -66,8 +65,7 @@ def write(fig, out, folder, name, d, takeaway, source):
     path = (out / folder if folder else out)
     path.mkdir(parents=True, exist_ok=True)
     DATA[name] = d
-    if (folder or "") not in ps.NO_CSV_FOLDERS:
-        d.to_csv(path / f"{name}.csv", index=False, encoding="utf-8")
+    d.to_csv(ps.data_file(path / f"{name}.csv"), index=False, encoding="utf-8")
     ps.save(fig, path / f"{name}.png")
     CREATED.append((folder, name, takeaway, source))
     print("wrote", f"{folder}/{name}.png" if folder else f"{name}.png", flush=True)
@@ -457,73 +455,7 @@ def metrics_explained(out):
     return write(fig, out, "1_method", "12_metrics_explained", d, tk, "computed with src/metrics.py on the example list")
 
 
-# ---------------------------------------------------------------------------------------------- 00: overview
-def overview(out):
-    panels = ["3_results/01_metrics_table.png", "3_results/02_emotion_gain_table.png", "3_results/03_auc.png",
-              "3_results/06_ndcg10.png", "3_results/10_two_settings.png", "3_results/11_emotion_gain_auc.png"]
-    fig = plt.figure(figsize=(16, 9), facecolor="white")
-    fig.text(0.5, 0.985, "Emotion-aware news ranking: week-9 results (test day, standard setting)", ha="center", va="top", fontsize=24,
-             weight="bold")
-    for i, p in enumerate(panels):
-        ax = fig.add_axes([0.005 + (i % 3) * 0.332, 0.475 - (i // 3) * 0.465, 0.325, 0.44])
-        ax.imshow(plt.imread(out / p))
-        ax.axis("off")
-    d = pd.DataFrame({"position": range(1, 7), "chart": panels})
-    return write(fig, out, "", "00_week9_overview", d, "One 16:9 page with figures 01, 02, 03, 06, 10 and 11.", "the six chart PNGs")
-
-
-# ---------------------------------------------------------------------------------------------- READMEs
-NAMES_TABLE = [("Popularity", "M0_popularity"), ("Keyword match (TF-IDF)", "M1_tfidf"), ("Meaning match (Sentence-BERT)", "M2_sbert"),
-               ("Meaning + emotion", "M3b_plus (tuned profile)"), ("LightGBM ranker", "M4v6_R1 (standard); M4v6 (real-time, figure 10)"),
-               ("LightGBM + emotion", "M5v6_R1 (standard); M5v6 (real-time, figure 10)"), ("Neural ranker (NRMS)", "M6_nrms"),
-               ("Neural + emotion", "M7d_nrms_emotion_fusion"), ("Combined ranker", "B0_R1"),
-               ("Combined + emotion", "B1_R1_same_weight (B1_R1 at B0_R1's blend weight)"),
-               ("previous days only (standard setting)", "R1"), ("with same-day clicks (real-time setting)", "R2")]
-GLOSSARY = ["- **AUC**: chance that a clicked article is ranked above a non-clicked one in the same list; 0.50 = random, 1 = perfect.",
-            "- **MRR**: 1 / position of the clicked article (1 = first place), averaged over clicks: how high the clicks appear.",
-            "- **nDCG@5 / nDCG@10**: quality of the order of the top 5 / top 10, with more credit for clicks near the top (0 to 1).",
-            "- **P@5 (Precision@5)**: share of the top 5 that were clicked.",
-            "- **R@10 (Recall@10)**: share of the user's clicks found in the top 10.",
-            "- **HR@5 / HR@10 (Hit rate)**: share of lists with at least one click in the top 5 / top 10.",
-            "- **Gain**: emotion model minus its twin without emotion, on the same test-day lists. **95% CI**: clustered by user.",
-            "  **Holm p**: paired t-test p corrected for the 32 tests (4 approaches x 8 metrics); above 0.05 = not significant (n.s.)."]
-
-
-def readmes(out):
-    rows = [(f"{f}/{n}.png" if f else f"{n}.png", n, tk, src) for f, n, tk, src in CREATED]
-    order = sorted(rows, key=lambda r: r[1])
-    lines = ["# Week-9 figures", "",
-             "Copies of every figure made or updated by `python scripts/08_week9_figures.py` (originals in `3_results/`, `1_method/`).",
-             "Built only from saved tables (`scripts/08_04_week9_metrics.py`), test day = 15 Nov, standard setting unless",
-             "stated. Models: one per approach, chosen on validation AUC (D109). PNGs only here; the plotted numbers are in the source tables",
-             "in `results/tables/`.", "",
-             "| Figure | Takeaway | Source CSV |", "|---|---|---|"]
-    lines += [f"| `{n}.png` | {tk} | {src} |" for _, n, tk, src in order]
-    lines += ["", "## Names used", "", "| Display name | Internal code |", "|---|---|"] + [f"| {a} | {b} |" for a, b in NAMES_TABLE]
-    lines += ["", "Every earlier version and its validation and test-day scores: `results/tables/all_versions_full.csv` (not in figures).",
-              "", "## Metric glossary", ""] + GLOSSARY + [""]
-    wk = out / "week9"
-    wk.mkdir(parents=True, exist_ok=True)
-    for path, n, _, _ in rows:
-        shutil.copyfile(out / path, wk / f"{n}.png")
-    for old in wk.glob("*.csv"):
-        old.unlink()
-    (wk / "README.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
-    block = ["<!-- week9:start -->", "## Week-9 figures (main set for the meeting and the report)", "",
-             "Built by `python scripts/08_week9_figures.py` (D110); copies and the names / glossary tables in `week9/README.md`.", "",
-             "| Chart | Takeaway | Source |", "|---|---|---|"] + [f"| `{p}` | {tk} | {src} |" for p, _, tk, src in sorted(rows)] + ["<!-- week9:end -->"]
-    readme = out / "README.md"
-    text = readme.read_text(encoding="utf-8") if readme.exists() else "# Final charts\n"
-    if "<!-- week9:start -->" in text:
-        a, rest = text.split("<!-- week9:start -->", 1)
-        text = a + "\n".join(block) + rest.split("<!-- week9:end -->", 1)[1]
-    else:
-        head, sep, tail = text.partition("\n\n| Chart |")
-        text = head + "\n\n" + "\n".join(block) + "\n\n## Other final charts" + sep + tail if sep else text + "\n" + "\n".join(block) + "\n"
-    readme.write_text(text, encoding="utf-8", newline="\n")
-
-
-def main(out=FIGURES, with_overview=False):
+def main(out=FIGURES):
     CREATED.clear()
     DATA.clear()
     m, g = load()
@@ -541,15 +473,10 @@ def main(out=FIGURES, with_overview=False):
     two_settings(out, m, g)
     gain_auc(out, m, g)
     metrics_explained(out)
-    if with_overview:                      # the one-page overview was retired (D117); kept for a rebuild with --overview
-        overview(out)
-    readmes(out)
     return CREATED
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(FIGURES))
-    ap.add_argument("--overview", action="store_true", help="also build the retired one-page overview (D117)")
-    a = ap.parse_args()
-    main(type(FIGURES)(a.out), with_overview=a.overview)
+    main(type(FIGURES)(ap.parse_args().out))

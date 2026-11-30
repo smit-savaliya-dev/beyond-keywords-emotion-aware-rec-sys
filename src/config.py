@@ -9,10 +9,13 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 PROCESSED = ROOT / "data" / "processed"
 RESULTS = ROOT / "results"
-FIGURES = RESULTS / "figures"                 # final chart set only (scripts/07_final_figures.py)
+FIGURES = RESULTS / "figures"                 # final charts only, PNG, in six numbered folders (index: results/figures/README.md)
+FIGURE_DATA = RESULTS / "figure_data"         # the numbers behind each chart: same folders and file names as FIGURES
 ARCHIVE_FIGS = ROOT / "archive" / "figures"   # older charts, kept for the record (D99)
 TABLES = RESULTS / "tables"
-DIAGNOSTICS = FIGURES / "EDA"
+DIAGNOSTICS = FIGURES / "5_eda"
+EDA_DATA = FIGURE_DATA / "5_eda"
+SUPPORT = "6_supporting_evidence"             # charts that check the main result is real (controls, folds, validation, robustness)
 
 MIND_URLS = {
     "train": "https://mind201910small.blob.core.windows.net/release/MINDsmall_train.zip",

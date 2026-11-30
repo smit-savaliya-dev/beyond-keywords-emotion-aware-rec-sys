@@ -8,11 +8,11 @@ and counted. Every cut-off (similarity deciles, popularity groups, negative / po
 
 Reads:  data/processed impressions (fit, valid), behaviors, news (category), news_emotion_features_v2 (go_pct vectors).
 Writes: results/tables/congruence_vs_contrast_{deciles,controls,within_impression,mood_repair,cuts,summary}.csv;
-        results/figures/week10/{congruence_curve,congruence_within_impression,congruence_controls,mood_repair}.png (+ CSV) and copies
-        in results/figures/4_analysis/ (new files).
+        results/figures/4_analysis/{congruence_curve,congruence_within_impression,mood_repair}.png and
+        results/figures/6_supporting_evidence/congruence_controls.png (plotted numbers: results/figure_data/, same folder and name, .csv).
+        --profile m7d: congruence_vs_contrast_m7d_profile_*.csv and 6_supporting_evidence/congruence_profile_comparison.png.
 Run:    python scripts/10_congruence_contrast.py
 """
-import shutil
 import textwrap
 
 import numpy as np
@@ -22,7 +22,7 @@ import _bootstrap  # noqa: F401
 from src import plot_style as ps
 from src.behaviour import personal_match, window_profiles
 from src.behaviour_runs import load_context
-from src.config import FIGURES, GO_PCT_COLUMNS, PROCESSED, SEED, TABLES
+from src.config import FIGURES, GO_PCT_COLUMNS, PROCESSED, SEED, SUPPORT, TABLES
 from src.evaluate import evaluate
 from src.stats import clustered_paired_test
 
@@ -33,7 +33,7 @@ PROFILES = {"m7d": ({"size": 50, "decay": 0.9}, "congruence_vs_contrast_m7d_prof
 NEG = ["go_pct_nervousness", "go_pct_annoyance", "go_pct_fear"]
 N_BOOT = 500
 MIN_CELL = 200                                  # a (group, decile) cell enters a controlled curve only with this many rows
-WEEK10, ANALYSIS = FIGURES / "week10", FIGURES / "4_analysis"
+ANALYSIS, CHECKS = FIGURES / "4_analysis", FIGURES / SUPPORT       # curve, within-list, mood repair | controls, other profile
 PART_NAME = {"fit": "Fit days (9-13 Nov)", "valid": "Validation (14 Nov)"}
 PART_COLOUR = {"fit": ps.FAMILY_SHADES["LightGBM"][1], "valid": ps.FAMILY_SHADES["Combined"][1]}
 
@@ -256,10 +256,8 @@ def analyse():
 
 
 # ------------------------------------------------------------------------------------------------------------------------ figures
-def save(fig, name, d):
-    ps.save(fig, WEEK10 / f"{name}.png")
-    for ext in (".png", ".csv"):
-        shutil.copyfile(WEEK10 / f"{name}{ext}", ANALYSIS / f"{name}{ext}")
+def save(fig, name, d, folder=ANALYSIS):
+    ps.save(fig, folder / f"{name}.png")
     print("wrote", name)
 
 
@@ -276,12 +274,13 @@ def curve_axis(ax, ylabel):
 
 
 def figures():
-    WEEK10.mkdir(parents=True, exist_ok=True)
+    ANALYSIS.mkdir(parents=True, exist_ok=True)
+    CHECKS.mkdir(parents=True, exist_ok=True)
     s = pd.read_csv(TABLES / "congruence_vs_contrast_summary.csv")
     sa = s[s["group"] == "all readers"].set_index("part")
     dec = pd.read_csv(TABLES / "congruence_vs_contrast_deciles.csv")
     d = ps.write_csv(dec.assign(label=dec["ctr"].map(pct))[["part", "decile", "rows", "clicks", "ctr", "ci_low", "ci_high", "average_ctr", "label"]],
-                     WEEK10 / "congruence_curve.csv")
+                     ANALYSIS / "congruence_curve.csv")
     v = sa.loc["valid"]
     word = {"congruence": "similar", "contrast": "different", "no clear pattern": "neither similar nor different"}[v["verdict"]]
     title = f"Readers click emotionally {word} articles more often" if v["verdict"] != "no clear pattern" else "No clear link between emotional similarity and clicks"
@@ -312,7 +311,7 @@ def figures():
     shuf = wi[(wi["part"] == "valid") & wi["group"].str.startswith("shuffled")].iloc[0]
     wi["label"] = wi["share"].map(pct)
     w = ps.write_csv(wi[["part", "group", "name", "impressions", "users", "share", "ci_low", "ci_high", "p_vs_50", "auc", "label"]],
-                     WEEK10 / "congruence_within_impression.csv")
+                     ANALYSIS / "congruence_within_impression.csv")
     fig = ps.figure("In most lists the clicked article is the more similar one" if v["share_ci_low"] > 0.5 else
                     "Clicked articles are not more similar than the rest of the list",
                     f"What this shows: share of impressions where the clicked article(s) are emotionally closer to the reader than the average "
@@ -339,7 +338,7 @@ def figures():
     ctl = pd.read_csv(TABLES / "congruence_vs_contrast_controls.csv")
     main = ctl[ctl["curve"].isin(["overall", "within category", "within popularity group"])].copy()
     main["label"] = main["ctr"].map(pct)
-    c = ps.write_csv(main[["part", "curve", "decile", "ctr", "ci_low", "ci_high", "label"]], WEEK10 / "congruence_controls.csv")
+    c = ps.write_csv(main[["part", "curve", "decile", "ctr", "ci_low", "ci_high", "label"]], CHECKS / "congruence_controls.csv")
     kept = (sa["verdict_within_category"] == sa["verdict"]).all() and (sa["verdict_within_popularity"] == sa["verdict"]).all()
     fig = ps.figure("The pattern survives topic and popularity controls" if kept else "Topic or popularity explains part of the pattern",
                     "What this shows: click rate by emotional-similarity decile, overall and after holding topic (category) or earlier popularity "
@@ -361,11 +360,11 @@ def figures():
         ax.legend(loc="upper left", frameon=False, fontsize=12.5, title="least -> most similar decile", title_fontsize=12.5)
         ax.set_title(PART_NAME[part], fontsize=16, loc="left", weight="bold")
         ax.yaxis.set_major_formatter(lambda y, _: f"{100 * y:.1f}%")
-    save(fig, "congruence_controls", c)
+    save(fig, "congruence_controls", c, CHECKS)
 
     mood = pd.read_csv(TABLES / "congruence_vs_contrast_mood_repair.csv")
     mood["label"] = mood["ctr"].map(pct)
-    m = ps.write_csv(mood[["part", "group", "decile", "rows", "ctr", "ci_low", "ci_high", "average_ctr", "label"]], WEEK10 / "mood_repair.csv")
+    m = ps.write_csv(mood[["part", "group", "decile", "rows", "ctr", "ci_low", "ci_high", "average_ctr", "label"]], ANALYSIS / "mood_repair.csv")
     sn = s[s["group"] != "all readers"].set_index(["part", "group"])
     neg, posv = sn.loc[("valid", "mostly negative readers")], sn.loc[("valid", "mostly positive readers")]
     repair = neg["share_ci_high"] < posv["share_ci_low"]
@@ -423,7 +422,7 @@ def comparison_figure():
     d = pd.DataFrame(profile_rows("congruence_vs_contrast", "equal-weight (last 50 clicks)")
                      + profile_rows(PROFILES["m7d"][1], "M7d profile (last 50, decay 0.9)"))
     d["label"] = [fmt[k](v) for k, v in zip(d["kind"], d["value"])]
-    d = ps.write_csv(d, WEEK10 / "congruence_profile_comparison.csv")
+    d = ps.write_csv(d, CHECKS / "congruence_profile_comparison.csv")
     names = list(dict.fromkeys(d["profile"]))
     held = (d.drop_duplicates(["profile", "part"])[["verdict", "verdict_within_category", "verdict_within_popularity"]] == "congruence").all().all()
     panels = [("top / bottom decile click rate", "Most vs least similar decile:\nclick-rate ratio", None),
@@ -472,7 +471,7 @@ def comparison_figure():
     from matplotlib.patches import Patch
     fig.legend([Patch(color=shade[n]) for n in names], [f"Reader profile: {n}" for n in names], loc="upper left", bbox_to_anchor=(0.03, 0.915),
                ncol=2, frameon=False, fontsize=14)
-    ps.save(fig, WEEK10 / "congruence_profile_comparison.png")
+    ps.save(fig, CHECKS / "congruence_profile_comparison.png")
     print("wrote congruence_profile_comparison;", "held" if held else "not held")
 
 

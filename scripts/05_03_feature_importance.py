@@ -2,7 +2,8 @@
 Dev is never read.
 
 Reads:  data/processed/ltr_features_valid.parquet and the frozen M5 booster.
-Writes: results/tables/m5_feature_importance.csv, m5_feature_importance_meta.json, results/figures/EDA/m5_feature_importance.png.
+Writes: results/tables/m5_feature_importance.csv, m5_feature_importance_meta.json, archive/figures/results/m5_feature_importance.png (the earlier
+        week-4 M5, not a final model, so its chart is with the other week-6 results charts).
 Run:    python scripts/05_03_feature_importance.py
 """
 import json
@@ -10,7 +11,7 @@ import json
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.config import DIAGNOSTICS, LTR_FEATURE_FILE, LTR_IMPORTANCE_IMPRESSIONS, M5_NAME, PROCESSED, SEED, TABLES
+from src.config import LTR_FEATURE_FILE, LTR_IMPORTANCE_IMPRESSIONS, M5_NAME, PROCESSED, RESULTS_FIGS, SEED, TABLES
 from src.run_registry import load_frozen
 from src.lightgbm_ranker import family_shares, importance_table, load_model, model_features
 from src.provenance import run_info
@@ -30,7 +31,7 @@ def main():
     (TABLES / "m5_feature_importance_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     caption = (f"Mean absolute contribution to the M5 score on {LTR_IMPORTANCE_IMPRESSIONS:,} valid impressions: emotion features hold "
                f"{100 * shares['emotion']['contrib_share']:.0f}% of the total and the strongest, {best['feature']}, ranks {int(best['contrib_rank'])} of {len(t)}.")
-    importance_chart(t, DIAGNOSTICS / "m5_feature_importance.png", "What M5 uses: contribution of each feature", caption)
+    importance_chart(t, RESULTS_FIGS / "m5_feature_importance.png", "What M5 uses: contribution of each feature", caption)
     pd.set_option("display.width", 150)
     print(t.round(4).to_string(index=False))
     print(shares)

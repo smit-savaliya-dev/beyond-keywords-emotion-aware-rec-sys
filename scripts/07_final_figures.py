@@ -5,9 +5,10 @@ Reads:  results/tables/final_all_metrics.csv, final_twin_gains_all_metrics.csv, 
         behaviour_e5_m3_gain_within_category.csv, emotion_weighted_vs_combined.json, emotion_label_variants_grid.csv,
         emotion_v2_choice.json, story_emotion_mix.csv, semeval2007_validation.csv, emotion_signal_v2.csv,
         v7_dev_shuffled_controls.csv; src.config (history length).
-Writes: results/figures/{1_method,2_data,3_results,4_analysis}/*.png + one CSV per chart (plotted numbers and exact label text; none in 3_results/),
-        results/figures/overview.png (+ CSV), results/figures/README.md. Names and colours: src/plot_style.py.
-        results/figures/EDA/ is written by the EDA scripts (01_04, 02_05, 05_03), not by this script; the README lists it.
+Writes: the PNGs of 1_method/, 2_data/, 4_analysis/ and 6_supporting_evidence/ listed in CHARTS (results/figures/), and the plotted
+        numbers and exact label text of each in results/figure_data/ (same folder and name, .csv). Names and colours: src/plot_style.py.
+        The other charts in those folders are written by 08_week9_figures, 09_combined_m7d, 10_*, 11_*, 13_* and the EDA scripts
+        (index: results/figures/README.md).
 Run:    python scripts/07_final_figures.py [--out DIR]
 """
 import argparse
@@ -21,25 +22,14 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch
 
 from src import plot_style as ps
-from src.config import CONGRUENCE_MAX_HISTORY, FIGURES, TABLES
-from src.plot_style import (AUC_AXIS, BLUE, CODE, DISPLAY, GAIN_AXIS, GREEN, GREY, INK, LIGHT, MUTED, NS, ORANGE, SETTING, SKY,
-                            VERMILION, auc_txt, gain_txt, holm_txt)
+from src.config import CONGRUENCE_MAX_HISTORY, FIGURES, SUPPORT, TABLES
+from src.plot_style import (BLUE, CODE, DISPLAY, GAIN_AXIS, GREEN, GREY, INK, LIGHT, MUTED, NS, ORANGE, SETTING, SKY,
+                            VERMILION, auc_txt, gain_txt)
 
 STD, RT = "Standard", "Real-time"
 RANK8 = ["auc", "mrr", "ndcg@5", "ndcg@10", "p@5", "r@10", "hr@5", "hr@10"]
 METRIC_LABEL = {"auc": "AUC", "mrr": "MRR", "ndcg@5": "nDCG@5", "ndcg@10": "nDCG@10", "p@5": "Precision@5", "r@10": "Recall@10",
                 "hr@5": "Hit rate@5", "hr@10": "Hit rate@10"}
-STD_ORDER = ["M0_popularity", "M1_tfidf", "M2_sbert", "M3_sbert_emotion", "M3b_plus", "M4v6_R1", "M5v6_R1", "M6_nrms",
-             "M7b_nrms_emotion_gated", "B0_R1", "B1_R1"]
-PAIR_SHORT = {"Meaning + emotion vs Meaning match": "Meaning + emotion",
-              "Tuned profile vs Meaning match": "Meaning + emotion, tuned profile",
-              "LightGBM + emotion vs LightGBM (Standard)": "LightGBM + emotion",
-              "LightGBM + emotion vs LightGBM (Real-time)": "LightGBM + emotion (real-time)",
-              "Neural + emotion vs Neural": "Neural + emotion",
-              "Combined + emotion vs Combined (Standard, same weight)": "Combined + emotion",
-              "Combined + emotion vs Combined (Real-time, same weight)": "Combined + emotion (real-time)"}
-STD_PAIRS = ["Meaning + emotion vs Meaning match", "Tuned profile vs Meaning match", "LightGBM + emotion vs LightGBM (Standard)",
-             "Neural + emotion vs Neural", "Combined + emotion vs Combined (Standard, same weight)"]
 
 
 class Missing(Exception):
@@ -332,255 +322,7 @@ def emotion_match_signal(out):
     return d
 
 
-# ======================================================================= 3_results
-def _all_models_bars(out, name, metric, value_col, title, caption, ylim, ylabel, random_line):
-    """Final models of the standard setting as bars grouped by family (shared by the AUC and the nDCG@10 chart)."""
-    m = final_metrics()
-    m = m[m["setting"] == STD].set_index("model").loc[STD_ORDER].reset_index()
-    early = one(tab("summary.csv"), "summary.csv", model="M4_lightgbm", part="dev")
-    d = ps.write_csv(pd.DataFrame({"model": m["model"], "name": m["model"].map(DISPLAY), "code": m["model"].map(CODE), "family": m["family"],
-                                   "emotion": m["emotion"], value_col: m[metric].round(3), "label": m[metric].map(auc_txt)}).assign(
-        **{f"earlier_lightgbm_{metric.replace('@', '')}": round(float(early[metric]), 3)}), out / f"{name}.csv")
-    fig = ps.figure(title(d), caption, size=(16, 9))
-    ax = fig.add_axes([0.07, 0.31, 0.91, 0.54])
-    ps.tidy(ax)
-    gap, xs, x, prev = 0.6, [], 0.0, None
-    for fam in d["family"]:
-        if prev is not None and fam != prev:
-            x += gap
-        xs.append(x)
-        x += 1
-        prev = fam
-    xs = np.array(xs)
-    ax.bar(xs, d[value_col] - ylim[0], bottom=ylim[0], width=0.8, color=[ps.model_colour(e, f) for e, f in zip(d["emotion"], d["family"])])
-    step = (ylim[1] - ylim[0]) / 83
-    for xx, (_, r) in zip(xs, d.iterrows()):
-        ax.text(xx, r[value_col] + step, r["label"], ha="center", va="bottom", fontsize=14, weight="bold")
-    if random_line:
-        ax.axhline(0.5, color=INK, ls="--", lw=1.6)
-        ax.text(xs[-1] + 0.45, 0.502, "random", ha="right", va="bottom", fontsize=14)
-    wrap = {"Meaning match (Sentence-BERT)": "Meaning\nmatch\n(S-BERT)", "Keyword match (TF-IDF)": "Keyword\nmatch\n(TF-IDF)",
-            "Meaning + emotion, tuned profile": "Meaning +\nemotion,\ntuned", "Combined ranker (LightGBM + neural)": "Combined\nranker",
-            "Neural ranker (NRMS)": "Neural\nranker\n(NRMS)", "Meaning + emotion": "Meaning +\nemotion", "LightGBM + emotion": "LightGBM +\nemotion",
-            "Neural + emotion": "Neural +\nemotion", "Combined + emotion": "Combined +\nemotion", "LightGBM ranker": "LightGBM\nranker"}
-    ax.set_xticks(xs, [wrap.get(n, n) for n in d["name"]], fontsize=13)
-    for fam in d["family"].unique():
-        xx = xs[(d["family"] == fam).to_numpy()]
-        ax.annotate(fam, xy=(xx.mean(), 0), xycoords=("data", "axes fraction"), xytext=(0, -92), textcoords="offset points",
-                    ha="center", va="top", fontsize=16, weight="bold", color=MUTED)
-    ax.set_ylim(*ylim)
-    ax.set_xlim(xs[0] - 0.6, xs[-1] + 0.6)
-    ax.set_ylabel(ylabel)
-    fig.text(0.035, 0.085, f"An earlier LightGBM without emotion scored {d.iloc[0, -1]:.3f} in the standard setting; "
-             "see the full results table.", fontsize=14.5, color=MUTED)
-    ps.save(fig, out / f"{name}.png")
-    return d
-
-
-def all_models_auc(out):
-    return _all_models_bars(out, "all_models_auc", "auc", "test_auc",
-                            lambda d: "Every final model beats random; emotion adds a little within each family",
-                            "Final-test AUC (15 Nov), standard setting (previous days only). Grey = baselines, blue = without emotion, "
-                            "orange = with emotion.", (0.45, 0.70), "AUC (0.50 = random)", True)
-
-
-def all_models_ndcg10(out):
-    def title(d):
-        best = d.loc[d["test_ndcg10"].idxmax()]
-        return f"Top-10 ranking quality (nDCG@10): best is {best['name']} at {best['label']}"
-    return _all_models_bars(out, "all_models_ndcg10", "ndcg@10", "test_ndcg10", title,
-                            "Final-test nDCG@10 (15 Nov), standard setting; 0 to 1. Grey = baselines, blue = without emotion, orange = "
-                            "with emotion.", (0.30, 0.44), "nDCG@10 (axis starts at 0.30)", False)
-
-
-STD_FINAL, RT_FINAL = "Standard setting: final models", "Real-time setting: final models"
-EARLIER = "Standard setting: earlier versions and controls"
-EVERY_RUN = ([(STD_FINAL, c, DISPLAY[c], CODE[c], "final") for c in STD_ORDER]
-             + [(EARLIER, "M4_lightgbm", "Earlier LightGBM ranker (week 4)", "M4", "earlier"),
-                (EARLIER, "M5_lightgbm_emotion", "Earlier LightGBM + emotion (week 4)", "M5", "earlier"),
-                (EARLIER, "M5_congruence_only", "Earlier LightGBM + emotion match only", "M5 match-only", "earlier"),
-                (EARLIER, "M5b_lightgbm_emotion", "LightGBM + emotion, week-7 version", "M5b", "earlier"),
-                (EARLIER, "M5_permuted_items", "Control: earlier LightGBM, emotions shuffled", "M5 permuted", "control"),
-                (EARLIER, "M7ctrl_nrms_permuted", "Control: neural, emotions shuffled", "M7ctrl", "control")]
-             + [(RT_FINAL, c, DISPLAY[c], CODE[c], "final") for c in ("M4v6", "M5v6", "B0", "B1")])
-WITH_EMOTION = ("M3", "M5", "M7", "B1")
-
-
-def all_models_auc_every_run(out):
-    """Every model ever scored on the final test day (from presentation/1_model_scores), with its setting and status made explicit."""
-    fm = tab("final_all_metrics.csv").set_index("model")
-    s = tab("summary.csv")
-    s = s[s["part"] == "dev"].set_index("model")
-    rows = []
-    for group, code, name, short, kind in EVERY_RUN:
-        if code in fm.index:
-            auc, src = float(fm.loc[code, "auc"]), "final_all_metrics.csv"
-        elif code in s.index:
-            auc, src = float(s.loc[code, "auc"]), "summary.csv (dev)"
-        else:
-            raise Missing(f"results/tables/summary.csv: dev row for {code}")
-        rows.append({"group": group, "model": code, "name": name, "code": short, "kind": kind,
-                     "emotion": code.startswith(WITH_EMOTION), "baseline": code in ("M0_popularity", "M1_tfidf"),
-                     "test_auc": auc, "label": auc_txt(auc), "source": src})
-    d = ps.write_csv(pd.DataFrame(rows), out / "all_models_auc_every_run.csv")
-    fig = ps.figure("AUC of every model run on the final test day",
-                    "Final test (15 Nov), bars start at 0.50 = random. Faded = earlier versions replaced by the final models; hatched = "
-                    "controls with article emotions shuffled. Real-time models also use same-day clicks, so compare within a setting.")
-    ax = fig.add_axes([0.36, 0.19, 0.6, 0.64])
-    ps.tidy(ax, grid="x")
-    y, ticks, labels, pos = 0.0, [], [], []
-    for g in dict.fromkeys(d["group"]):
-        ax.text(0.5005, y, g, ha="left", va="center", fontsize=15, weight="bold", color=MUTED)
-        y -= 1
-        for _, r in d[d["group"] == g].iterrows():
-            pos.append(y)
-            ticks.append(y)
-            labels.append(f"{r['name']}  [{r['code']}]")
-            y -= 1
-        y -= 0.4
-    pos = np.array(pos)
-    for yy, (_, r) in zip(pos, d.iterrows()):
-        col = LIGHT if r["kind"] == "control" else (GREY if r["baseline"] else (ORANGE if r["emotion"] else BLUE))
-        ax.barh(yy, r["test_auc"] - 0.5, left=0.5, height=0.72, color=col, alpha=0.45 if r["kind"] == "earlier" else 1,
-                hatch="//" if r["kind"] == "control" else None, ec=MUTED if r["kind"] == "control" else "none", lw=0.6)
-        ax.text(r["test_auc"] + 0.002, yy, r["label"], va="center", ha="left", fontsize=13, weight="bold" if r["kind"] == "final" else "normal")
-    ax.set_yticks(ticks, labels, fontsize=12.5)
-    for tl, (_, r) in zip(ax.get_yticklabels(), d.iterrows()):
-        tl.set_color(INK if r["kind"] == "final" else MUTED)
-    ax.set_xlim(0.5, 0.74)
-    ax.set_ylim(y + 0.6, 0.7)
-    ax.set_xlabel("AUC on the final test day (0.50 = random)")
-    ax.legend(handles=[Patch(color=GREY, label="baseline"), Patch(color=BLUE, label="without emotion"), Patch(color=ORANGE, label="with emotion"),
-                       Patch(color=ORANGE, alpha=0.45, label="earlier version"), Patch(fc=LIGHT, ec=MUTED, hatch="//", label="control")],
-              loc="upper right", bbox_to_anchor=(0.97, 0.9), bbox_transform=fig.transFigure, ncol=5, frameon=False, fontsize=13)
-    ps.save(fig, out / "all_models_auc_every_run.png")
-    return d
-
-
-def all_metrics_heatmap(out):
-    m = final_metrics()
-    m = m[m["setting"] == STD].set_index("model").loc[STD_ORDER].reset_index()
-    d = ps.write_csv(pd.DataFrame({"model": m["model"], "name": m["model"].map(DISPLAY), "family": m["family"],
-                                   **{k: m[k].round(3) for k in RANK8}}), out / "all_metrics_heatmap.csv")
-    fig = ps.figure("Every ranking metric orders the model families the same way",
-                    "Final test day, standard setting. Colour runs from the lowest (light) to the highest (dark) model in each column.")
-    ax = fig.add_axes([0.27, 0.13, 0.71, 0.72])
-    vals = d[RANK8].to_numpy(float)
-    norm = (vals - vals.min(0)) / np.where(np.ptp(vals, 0) > 0, np.ptp(vals, 0), 1)
-    ax.imshow(norm, cmap="Blues", vmin=-0.15, vmax=1.15, aspect="auto")
-    for i in range(vals.shape[0]):
-        for j in range(vals.shape[1]):
-            ax.text(j, i, f"{vals[i, j]:.3f}", ha="center", va="center", fontsize=14, color="white" if norm[i, j] > 0.6 else INK)
-    ax.set_xticks(range(len(RANK8)), [METRIC_LABEL[k] for k in RANK8], fontsize=14)
-    ax.xaxis.tick_top()
-    ax.set_yticks(range(len(d)), d["name"], fontsize=14)
-    for t, e in zip(ax.get_yticklabels(), m["emotion"]):
-        t.set_color(VERMILION if e else INK)
-    for k in range(1, len(d)):
-        if d["family"].iloc[k] != d["family"].iloc[k - 1]:
-            ax.axhline(k - 0.5, color="white", lw=4)
-    ax.tick_params(length=0)
-    for s in ax.spines.values():
-        s.set_visible(False)
-    fig.text(0.035, 0.075, "Names in vermilion use emotion. Within a family, single models can swap places on some metrics.", fontsize=14.5, color=MUTED)
-    ps.save(fig, out / "all_metrics_heatmap.png")
-    return d
-
-
-def emotion_gain_all_metrics(out):
-    g = gains()
-    g = g[g["pair"].isin(STD_PAIRS) & g["metric"].isin(RANK8)].copy()
-    g["pair_name"] = g["pair"].map(PAIR_SHORT)
-    g["label"] = g["gain"].map(gain_txt)
-    g["significant"] = g["significant_holm"].astype(bool)
-    d = ps.write_csv(g[["pair", "pair_name", "metric", "metric_name", "gain", "ci_low", "ci_high", "user_ci_low", "user_ci_high", "p_holm",
-                        "significant", "dz", "label"]], out / "emotion_gain_all_metrics.csv")
-    fig = ps.figure("Standard setting: emotion's gain is positive on every ranking metric, but small",
-                    "Gain over the twin, standard setting, final test day, 95% CIs. Light grey, n.s. = not significant (Holm over all tests).")
-    names = [PAIR_SHORT[p] for p in STD_PAIRS]
-    for k, metric in enumerate(RANK8):
-        r, c = divmod(k, 4)
-        ax = fig.add_axes([0.2 + c * 0.2, 0.52 - r * 0.38, 0.165, 0.3])
-        sub = d[d["metric"] == metric].set_index("pair").loc[STD_PAIRS].reset_index()
-        y = np.arange(len(sub))[::-1]
-        ax.barh(y, sub["gain"], height=0.66, color=[ps.gain_colour(a, s) for a, s in zip(sub["gain"], sub["significant"])])
-        ax.errorbar(sub["gain"], y, xerr=[sub["gain"] - sub["ci_low"], sub["ci_high"] - sub["gain"]], fmt="none", ecolor=INK, elinewidth=1.2,
-                    capsize=3)
-        ax.axvline(0, color=INK, lw=1)
-        ps.tidy(ax, grid="x")
-        ax.set_title(METRIC_LABEL[metric], fontsize=16, weight="bold", loc="left")
-        ax.set_yticks(y, [f"{n}" if not s else n for n, s in zip(names, sub["significant"])] if c == 0 else [""] * len(y), fontsize=13)
-        lo, hi = min(float(sub["ci_low"].min()), 0), max(float(sub["ci_high"].max()), 0)
-        span = hi - lo
-        ax.set_xlim(lo - 0.1 * span, hi + 0.9 * span)
-        ax.locator_params(axis="x", nbins=3)
-        ax.tick_params(axis="x", labelsize=11)
-        for yy, (_, rr) in zip(y, sub.iterrows()):
-            ax.text(max(rr["ci_high"], 0) + 0.05 * span, yy, rr["label"] + ("" if rr["significant"] else " n.s."), va="center", fontsize=12,
-                    weight="bold" if rr["significant"] else "normal", color=INK if rr["significant"] else MUTED)
-    fig.text(0.035, 0.075, "Axes differ per metric because the metrics have different scales.", fontsize=14, color=MUTED)
-    ps.save(fig, out / "emotion_gain_all_metrics.png")
-    return d
-
-
-def emotion_gain_auc(out):
-    g = gains()
-    pairs = ["Meaning + emotion vs Meaning match", "Tuned profile vs Meaning match", "LightGBM + emotion vs LightGBM (Standard)",
-             "LightGBM + emotion vs LightGBM (Real-time)", "Neural + emotion vs Neural"]
-    names = {"Meaning + emotion vs Meaning match": "Meaning + emotion", "Tuned profile vs Meaning match": "Meaning + emotion, tuned profile",
-             "LightGBM + emotion vs LightGBM (Standard)": "LightGBM + emotion, standard setting",
-             "LightGBM + emotion vs LightGBM (Real-time)": "LightGBM + emotion, real-time setting", "Neural + emotion vs Neural": "Neural + emotion"}
-    rows = [one(g, "final_twin_gains_all_metrics.csv", pair=p, metric="auc") for p in pairs]
-    d = ps.write_csv(pd.DataFrame([{"pair": p, "name": names[p], "setting": r["setting"], "gain": r["gain"], "ci_low": r["ci_low"],
-                                    "ci_high": r["ci_high"], "user_ci_low": r["user_ci_low"], "user_ci_high": r["user_ci_high"],
-                                    "p_holm": r["p_holm"], "significant": bool(r["significant_holm"]), "label": gain_txt(r["gain"])}
-                                   for p, r in zip(pairs, rows)]), out / "emotion_gain_auc.csv")
-    ylab = [n + ("" if s else f"\n{NS} ({holm_txt(p)})") for n, s, p in zip(d["name"], d["significant"], d["p_holm"])]
-    fig = ps.figure("Emotion adds a small AUC gain; clearest in the standard LightGBM ranker",
-                    "AUC gain of each emotion model over its twin without emotion, final test day, 95% CIs. Light grey = not significant (Holm).")
-    ax = fig.add_axes([0.33, 0.15, 0.63, 0.7])
-    hbar_gains(ax, d, ylab, label_size=16)
-    ax.set_xlabel(GAIN_AXIS)
-    ps.save(fig, out / "emotion_gain_auc.png")
-    return d
-
-
-def two_settings(out):
-    m = final_metrics().set_index("model")
-    g = gains()
-    rows = []
-    for setting, a, b, pair in ((STD, "M4v6_R1", "M5v6_R1", "LightGBM + emotion vs LightGBM (Standard)"),
-                                (RT, "M4v6", "M5v6", "LightGBM + emotion vs LightGBM (Real-time)")):
-        r = one(g, "final_twin_gains_all_metrics.csv", pair=pair, metric="auc")
-        for code in (a, b):
-            rows.append({"setting": SETTING[setting], "model": code, "name": DISPLAY[code], "emotion": bool(m.loc[code, "emotion"]),
-                         "test_auc": m.loc[code, "auc"], "label": f"{m.loc[code, 'auc']:.4f}", "pair_gain": r["gain"],
-                         "gain_label": gain_txt(r["gain"]), "p_holm": r["p_holm"], "significant": bool(r["significant_holm"])})
-    d = ps.write_csv(pd.DataFrame(rows), out / "two_settings.csv")
-    fig = ps.figure("Emotion adds more when same-day clicks are not available",
-                    "Final-test AUC of LightGBM with and without emotion. With same-day clicks, recent clicks already carry most of the signal.")
-    ax = fig.add_axes([0.08, 0.2, 0.89, 0.6])
-    ps.tidy(ax)
-    w = 0.36
-    for k, setting in enumerate(d["setting"].unique()):
-        t = d[d["setting"] == setting].reset_index(drop=True)
-        for j, (_, r) in enumerate(t.iterrows()):
-            x = k + (j - 0.5) * w
-            ax.bar(x, r["test_auc"], width=w * 0.95, color=ORANGE if r["emotion"] else BLUE)
-            ax.text(x, r["test_auc"] + 0.002, r["label"], ha="center", va="bottom", fontsize=17, weight="bold")
-        sig = bool(t["significant"].iloc[0])
-        note = f"gain {t['gain_label'].iloc[0]}\n" + (holm_txt(t["p_holm"].iloc[0]) if sig else f"{NS} ({holm_txt(t['p_holm'].iloc[0])})")
-        ax.text(k, float(t["test_auc"].max()) + 0.011, note, ha="center", va="bottom", fontsize=17, color=INK if sig else MUTED,
-                weight="bold" if sig else "normal")
-    ax.set_xticks([0, 1], [s.replace(" (", "\n(") for s in d["setting"].unique()], fontsize=17)
-    ax.set_ylim(0.6, 0.75)
-    ax.set_ylabel(AUC_AXIS.split(":")[0] + " on the final test day")
-    ax.legend(handles=[Patch(color=BLUE, label="LightGBM ranker (without emotion)"), Patch(color=ORANGE, label="LightGBM + emotion")],
-              loc="upper left", frameon=False)
-    ps.save(fig, out / "two_settings.png")
-    return d
-
-
+# ======================================================================= 6_supporting_evidence (emotion_validation and not_topic too)
 def two_settings_all_metrics(out):
     g = gains()
     rows = []
@@ -828,109 +570,22 @@ def not_topic(out):
     return d
 
 
-def list_quality(out):
-    m = tab("final_all_metrics.csv").set_index("model")
-    g = gains()
-    pairs = [("Meaning", "M2_sbert", "M3_sbert_emotion", "Meaning + emotion vs Meaning match"),
-             ("LightGBM", "M4v6_R1", "M5v6_R1", "LightGBM + emotion vs LightGBM (Standard)"),
-             ("Neural", "M6_nrms", "M7b_nrms_emotion_gated", "Neural + emotion vs Neural"),
-             ("Combined", "B0_R1", "B1_R1_same_weight", "Combined + emotion vs Combined (Standard, same weight)")]
-    rows = []
-    for metric, title, fmt in (("cat_div@10", "Categories in the top 10", "{:.2f}"), ("emo_div@10", "Emotions in the top 10", "{:.2f}"),
-                               ("coverage@10", "Catalogue coverage (% of articles)", "{:.1f}%")):
-        for fam, a, b, pair in pairs:
-            r = one(g, "final_twin_gains_all_metrics.csv", pair=pair, metric=metric)
-            for code, emo in ((a, False), (b, True)):
-                v = float(m.loc[code, metric]) * (100 if metric == "coverage@10" else 1)
-                rows.append({"metric": metric, "panel": title, "family": fam, "model": code, "name": DISPLAY[code], "emotion": emo, "value": v,
-                             "label": fmt.format(v), "gain": r["gain"] * (100 if metric == "coverage@10" else 1),
-                             "tested": bool(r["tested"]), "significant": bool(r["significant_holm"])})
-    d = ps.write_csv(pd.DataFrame(rows), out / "list_quality.csv")
-    fig = ps.figure("Emotion changes the variety of the top 10 by about 1% or less",
-                    "Standard setting, final test day: distinct categories and emotions per top 10, and share of test articles reaching any top 10.")
-    for k, (metric, panel) in enumerate(d[["metric", "panel"]].drop_duplicates().itertuples(index=False)):
-        ax = fig.add_axes([0.06 + k * 0.325, 0.2, 0.27, 0.6])
-        ps.tidy(ax)
-        t = d[d["metric"] == metric]
-        fams = list(dict.fromkeys(t["family"]))
-        w = 0.38
-        for j, emo in enumerate((False, True)):
-            s = t[t["emotion"] == emo].set_index("family").loc[fams]
-            x = np.arange(len(fams)) + (j - 0.5) * w
-            ax.bar(x, s["value"], width=w * 0.95, color=ORANGE if emo else BLUE)
-            for xx, (_, r) in zip(x, s.iterrows()):
-                ax.text(xx, r["value"] * 1.01, r["label"], ha="center", va="bottom", fontsize=14, weight="bold", rotation=90)
-        ax.set_xticks(np.arange(len(fams)), fams, fontsize=14)
-        ax.set_ylim(0, float(t["value"].max()) * 1.38)
-        ax.set_title(panel, fontsize=16, weight="bold", loc="left", pad=10)
-    fig.legend(handles=[Patch(color=BLUE, label="without emotion"), Patch(color=ORANGE, label="with emotion")], loc="upper right",
-               bbox_to_anchor=(0.98, 0.9), ncol=2, frameon=False)
-    ps.save(fig, out / "list_quality.png")
-    return d
-
-
-def overview(out):
-    panels = ["3_results/all_models_auc.png", "3_results/emotion_gain_auc.png", "3_results/all_metrics_heatmap.png",
-              "3_results/two_settings.png", "4_analysis/gain_by_consistency.png", "4_analysis/gain_by_category.png"]
-    missing = [p for p in panels if not (out / p).exists()]
-    if missing:
-        raise Missing("charts not built: " + ", ".join(missing))
-    d = ps.write_csv(pd.DataFrame({"position": range(1, 7), "chart": panels}), out / "overview.csv")
-    fig = plt.figure(figsize=(16, 9), facecolor="white")
-    fig.text(0.5, 0.985, "Emotion-aware news ranking: main results", ha="center", va="top", fontsize=24, weight="bold")
-    for i, p in enumerate(d["chart"]):
-        ax = fig.add_axes([0.005 + (i % 3) * 0.332, 0.475 - (i // 3) * 0.465, 0.325, 0.44])
-        ax.imshow(plt.imread(out / p))
-        ax.axis("off")
-    ps.save(fig, out / "overview.png")
-    return d
-
-
-CHARTS = [("1_method", "pipeline", "How it works", pipeline), ("1_method", "time_split", "How it works", time_split),
-          ("1_method", "model_pairs", "Models", model_pairs), ("2_data", "dataset_overview", "Problem", dataset_overview),
-          ("2_data", "neutral_fix", "Problem", neutral_fix), ("2_data", "emotion_validation", "How it works", emotion_validation),
-          ("2_data", "emotion_match_signal", "Problem", emotion_match_signal),
-          ("3_results", "two_settings_all_metrics", "Same-day check", two_settings_all_metrics),
-          ("3_results", "same_day_check", "Same-day check", same_day_check), ("3_results", "fold_evidence", "Result 1", fold_evidence),
-          ("3_results", "controls", "Backup", controls),
-          ("4_analysis", "gain_by_consistency", "Result 2", gain_by_consistency), ("4_analysis", "gain_by_category", "Result 2", gain_by_category),
-          ("4_analysis", "not_topic", "Result 2", not_topic), ("4_analysis", "list_quality", "Result 2", list_quality)]
-# Superseded by the week-9 set (scripts/08_week9_figures.py, D110) and moved to archive/figures/week9_superseded/: all_models_auc,
-# all_models_ndcg10, all_metrics_heatmap, emotion_gain_all_metrics, emotion_gain_auc, two_settings, overview, and (D119)
-# all_models_auc_every_run, whose "final models" group predates the week-9 pairs (their functions are kept so the archived charts can be
-# rebuilt with --out).
-REPORT = {"pipeline": "Methodology: system design", "time_split": "Methodology: evaluation design", "model_pairs": "Methodology: models",
-          "dataset_overview": "Data: dataset description", "neutral_fix": "Methodology: emotion labelling",
-          "emotion_validation": "Methodology: emotion labelling (validity)", "emotion_match_signal": "Data analysis: is there an emotion signal?",
-          "all_models_auc": "Results: main model comparison", "all_models_ndcg10": "Results: main model comparison (second metric)", "all_models_auc_every_run": "Results or appendix: every model run",
-          "all_metrics_heatmap": "Results: other ranking metrics", "emotion_gain_all_metrics": "Results: other ranking metrics",
-          "emotion_gain_auc": "Results: main finding (emotion vs twin)", "two_settings": "Results: the two settings",
-          "two_settings_all_metrics": "Results / discussion: the two settings", "same_day_check": "Discussion: why real-time scores higher",
-          "fold_evidence": "Results: robustness", "controls": "Results: validity checks", "gain_by_consistency": "Discussion: who benefits",
-          "gain_by_category": "Discussion: where emotion helps", "not_topic": "Discussion: emotion is not just topic",
-          "list_quality": "Discussion: list quality (diversity, coverage)", "overview": "Summary / poster"}
-SOURCES = {"pipeline": "method; src/config.py (history length)", "time_split": "final_dataset_overview.csv",
-           "model_pairs": "names only (src/plot_style.py)", "dataset_overview": "final_dataset_overview.csv",
-           "neutral_fix": "story_emotion_mix.csv (checked against emotion_weighted_vs_combined.json, emotion_label_variants_grid.csv, emotion_v2_choice.json)",
-           "emotion_validation": "semeval2007_validation.csv", "emotion_match_signal": "emotion_signal_v2.csv",
-           "all_models_auc_every_run": "final_all_metrics.csv, summary.csv", "two_settings_all_metrics": "final_twin_gains_all_metrics.csv",
-           "controls": "final_all_metrics.csv, v7_dev_shuffled_controls.csv, summary.csv",
-           "all_models_auc": "final_all_metrics.csv, summary.csv", "all_models_ndcg10": "final_all_metrics.csv, summary.csv",
-           "all_metrics_heatmap": "final_all_metrics.csv", "emotion_gain_all_metrics": "final_twin_gains_all_metrics.csv",
-           "emotion_gain_auc": "final_twin_gains_all_metrics.csv", "two_settings": "final_all_metrics.csv, final_twin_gains_all_metrics.csv",
-           "same_day_check": "final_all_metrics.csv, v7_single_feature_auc.csv, summary.csv",
-           "fold_evidence": "v7_fold_evidence.csv, v7_fold_means.csv", "gain_by_consistency": "v7_subgroups.csv",
-           "gain_by_category": "v7_subgroups.csv", "not_topic": "behaviour_e5_within_category_auc.csv, behaviour_e5_m3_gain_within_category.csv",
-           "list_quality": "final_all_metrics.csv, final_twin_gains_all_metrics.csv", "overview": "the six chart PNGs"}
+CHARTS = [("1_method", "pipeline", pipeline), ("1_method", "time_split", time_split), ("1_method", "model_pairs", model_pairs),
+          ("2_data", "dataset_overview", dataset_overview), ("2_data", "neutral_fix", neutral_fix),
+          ("2_data", "emotion_match_signal", emotion_match_signal),
+          ("4_analysis", "gain_by_consistency", gain_by_consistency), ("4_analysis", "gain_by_category", gain_by_category),
+          (SUPPORT, "emotion_validation", emotion_validation), (SUPPORT, "two_settings_all_metrics", two_settings_all_metrics),
+          (SUPPORT, "same_day_check", same_day_check), (SUPPORT, "fold_evidence", fold_evidence), (SUPPORT, "controls", controls),
+          (SUPPORT, "not_topic", not_topic)]
+# The charts superseded by the week-9 set (D110, D119) and list_quality (earlier models, replaced by diversity_final, D114) are in
+# archive/figures/; their code was removed in the reorganisation (docs/history/path_changes.md names the last commit that has it).
 
 
 def check_labels(name, d):
     """Every label string equals the formatted value in the same CSV row."""
-    rules = {"emotion_gain_auc": ("gain", gain_txt), "emotion_gain_all_metrics": ("gain", gain_txt), "gain_by_consistency": ("gain", gain_txt),
-             "gain_by_category": ("gain", gain_txt), "fold_evidence": ("gain", gain_txt), "all_models_auc": ("test_auc", auc_txt), "all_models_ndcg10": ("test_ndcg10", auc_txt),
-             "same_day_check": ("auc", auc_txt), "two_settings": ("test_auc", lambda v: f"{v:.4f}"),
-             "emotion_validation": ("spearman", lambda v: f"{v:.2f}"), "emotion_match_signal": ("dz", lambda v: f"{v:.2f}"),
-             "all_models_auc_every_run": ("test_auc", auc_txt), "two_settings_all_metrics": ("gain", gain_txt),
+    rules = {"gain_by_consistency": ("gain", gain_txt), "gain_by_category": ("gain", gain_txt), "fold_evidence": ("gain", gain_txt),
+             "same_day_check": ("auc", auc_txt), "emotion_validation": ("spearman", lambda v: f"{v:.2f}"),
+             "emotion_match_signal": ("dz", lambda v: f"{v:.2f}"), "two_settings_all_metrics": ("gain", gain_txt),
              "neutral_fix": ("pct", lambda v: f"{v:.0f}%")}
     if name == "controls":
         assert all(f"{v:.{3 if p == 'A' else 4}f}" == lab for v, p, lab in zip(d["auc"], d["panel"], d["label"])), "controls: label differs"
@@ -939,145 +594,20 @@ def check_labels(name, d):
         assert (d[col].map(f) == d["label"]).all(), f"{name}: a label differs from its CSV value"
 
 
-def takeaways(data):
-    t = {"pipeline": "Articles get emotion scores, readers get an emotion profile, and their match is added to the content score.",
-         "model_pairs": "Each emotion model is compared with a twin that is identical except for emotion.",
-         "overview": "One-page summary of the six main charts."}
-    if (d := data.get("time_split")) is not None:
-        t["time_split"] = f"Train on {d['impressions'][0]:,} impressions, tune on {d['impressions'][1]:,}, test once on {d['impressions'][2]:,}."
-    if (d := data.get("dataset_overview")) is not None:
-        t["dataset_overview"] = f"{int(d['articles_total'].iloc[0]):,} articles; the test day alone has {d[(d['name'] == 'Test') & (d['measure'] == 'impressions')]['label'].iloc[0]} impressions."
-    if (d := data.get("neutral_fix")) is not None:
-        neu = d[d["emotion"] == "neutral"]["label"].tolist()
-        t["neutral_fix"] = f"The old rule called {neu[0]} of articles neutral; the fixed rule calls {neu[1]} neutral, so joy, sadness and surprise become visible."
-    if (d := data.get("emotion_validation")) is not None:
-        go = d[d["source"].str.startswith("GoEmotions")].set_index("emotion")["spearman"]
-        t["emotion_validation"] = (f"Our scores agree with human ratings (Spearman {go.min():.2f} to {go.max():.2f}, highest for valence), "
-                                   "higher than the NRC word lists on every emotion.")
-    if (d := data.get("emotion_match_signal")) is not None:
-        p = d[d["feature"] == "cong_pct_cos_personal"].set_index("part")["label"]
-        t["emotion_match_signal"] = (f"Before any model: clicked articles match the reader's emotion profile better than skipped ones "
-                                     f"(personal match dz {p.iloc[0]} training, {p.iloc[1]} validation).")
-    if (d := data.get("all_models_auc")) is not None:
-        best = d.loc[d["test_auc"].idxmax()]
-        t["all_models_auc"] = f"All final models beat random; the best in the standard setting is {best['name']} at {best['label']}."
-    if (d := data.get("all_models_ndcg10")) is not None:
-        best = d.loc[d["test_ndcg10"].idxmax()]
-        fam = d[d["family"] != "Baselines"].groupby("family")
-        g = [s[s["emotion"]]["test_ndcg10"].max() - s[~s["emotion"]]["test_ndcg10"].iloc[0] for _, s in fam]
-        t["all_models_ndcg10"] = (f"The second metric, nDCG@10 (order of the top 10): the families rank as with AUC; best is {best['name']} "
-                                  f"at {best['label']}; the best emotion model adds {min(g):+.3f} to {max(g):+.3f} per family.")
-    if (d := data.get("all_models_auc_every_run")) is not None:
-        t["all_models_auc_every_run"] = (f"All {len(d)} runs scored on the test day, including earlier versions and controls, each labelled "
-                                         "with its setting and code.")
-    if (d := data.get("two_settings_all_metrics")) is not None:
-        rt = d[d["setting"] == SETTING[RT]]
-        neg = rt[(rt["gain"] < 0) & rt["significant"]]["metric_name"].tolist()
-        std = d[d["setting"] == SETTING[STD]]
-        first = ("Standard: every metric gains significantly. " if bool(((std["gain"] > 0) & std["significant"]).all())
-                 else "Standard: mostly positive. ")
-        t["two_settings_all_metrics"] = first + "Real-time: AUC is flat and emotion significantly lowers " + ", ".join(neg) + "."
-    if (d := data.get("controls")) is not None:
-        a = d[(d["panel"] == "A") & (d["kind"] == "clicks shuffled")]["auc"]
-        t["controls"] = (f"With clicks shuffled every ranker scores {a.min():.3f}-{a.max():.3f} (chance); shuffled emotion scores like real "
-                         "emotion in the earlier neural + emotion version (the final one passed this check on validation).")
-    if "all_metrics_heatmap" in data:
-        t["all_metrics_heatmap"] = "MRR, nDCG, precision, recall and hit rate order the model families the same way as AUC."
-    if (d := data.get("emotion_gain_all_metrics")) is not None:
-        sig = d.groupby("pair_name")["significant"].sum()
-        full = [p for p, k in sig.items() if k == len(RANK8)]
-        t["emotion_gain_all_metrics"] = ("Standard setting: every gain is positive; significant on all eight metrics for "
-                                         + (", ".join(full) if full else "no pair")
-                                         + ", mostly not significant beyond AUC for the meaning and neural models.")
-    if (d := data.get("emotion_gain_auc")) is not None:
-        t["emotion_gain_auc"] = "Emotion adds " + ", ".join(f"{l} ({n.lower()})" for n, l in zip(d["name"], d["label"])) + "."
-    if (d := data.get("two_settings")) is not None:
-        t["two_settings"] = f"Emotion adds {d['gain_label'][0]} in the standard setting and {d['gain_label'][2]} (not significant) in real time."
-    if (d := data.get("same_day_check")) is not None:
-        t["same_day_check"] = (f"LightGBM scores {d['label'][1]} with same-day clicks and {d['label'][0]} without; the click rate alone "
-                               f"falls from {d['label'][2]} to {d['label'][3]}.")
-    if (d := data.get("fold_evidence")) is not None:
-        t["fold_evidence"] = "In the standard setting the gain is positive on all four folds; in real time it stays near the noise."
-    if (d := data.get("gain_by_consistency")) is not None:
-        t["gain_by_consistency"] = f"Positive for all readers, largest for the most consistent ({d['label'].iloc[-1]} vs {d['label'].iloc[0]})."
-    if (d := data.get("gain_by_category")) is not None:
-        t["gain_by_category"] = f"Largest when the click is {d['group'].iloc[0]} ({d['label'].iloc[0]}); music clicks lose ({d.set_index('group').loc['music', 'label']})."
-    if (d := data.get("not_topic")) is not None:
-        t["not_topic"] = f"Inside one category the emotion match still beats chance (AUC {d['label'][0]} vs {d['label'][1]}): it is not just topic."
-    if (d := data.get("list_quality")) is not None:
-        c = d[(d["metric"] == "cat_div@10") & d["emotion"]]
-        fall = c[(c["gain"] < 0) & c["significant"]]["family"].tolist()
-        t["list_quality"] = ("Emotion changes the variety of the top 10 by about 1% or less"
-                             + (f"; category variety falls slightly but significantly for {', '.join(fall)}." if fall else ".")
-                             + " Uses the earlier emotion versions of the meaning (M3) and neural (M7b) models.")
-    return t
-
-
-WEEK10_NOTE = ['## Week-10 additions (secondary analyses)', '', '`4_analysis/list_quality.png` above used EARLIER emotion models (M3, M7b); for the thesis it is replaced by `week10/diversity_final.png` (final models, D114). Week-10 figures and takeaways: `week10/README.md`; copies of the task B and C figures are in `4_analysis/` as new files (congruence_curve, congruence_within_impression, congruence_controls, mood_repair, diversity_final, coverage_final). The main figures in `3_results/` are unchanged.', '']
-
-
-def readme(out, data, skipped):
-    tk = takeaways(data)
-    lines = ["# Final charts", "",
-             "Built by `python scripts/07_final_figures.py` from saved tables only (no training, no dev scoring). Every PNG outside",
-             "`3_results/` has a CSV next to it with the plotted numbers and the exact label text. Sources are in `results/tables/`. Older charts are in",
-             "`archive/figures/` (D99). Names and colours: `src/plot_style.py`. Main results use the standard setting (pre-declared",
-             "primary); the real-time setting appears only where the two settings are compared. \"Final test\" = 15 Nov (dev).",
-             "\"Slide\" = where the chart fits a talk; \"Report section\" = where it fits the written report (D102-D104).", "",
-             "| Chart | Slide | Report section | Takeaway | Source |", "|---|---|---|---|---|"]
-    for folder, name, slide, _ in CHARTS:
-        if name in data:
-            path = f"{folder}/{name}.png" if folder else f"{name}.png"
-            lines.append(f"| `{path}` | {slide} | {REPORT[name]} | {tk.get(name, '')} | {SOURCES[name]} |")
-    old = (out / "README.md").read_text(encoding="utf-8") if (out / "README.md").exists() else ""
-    if "<!-- week9:start -->" in old:                       # written by scripts/08_week9_figures.py; kept above the other charts
-        block = "<!-- week9:start -->" + old.split("<!-- week9:start -->", 1)[1].split("<!-- week9:end -->", 1)[0] + "<!-- week9:end -->"
-        i = lines.index("| Chart | Slide | Report section | Takeaway | Source |")
-        lines[i:i] = block.split("\n") + ["", "## Other final charts", ""]
-    if skipped:
-        lines += ["", "## Not built", ""] + [f"- `{n}`: missing {why}" for n, why in skipped]
-    lines += [""] + WEEK10_NOTE[:-1]                         # week 10 (D114): list_quality is replaced for the thesis
-    lines += ["## EDA (kept as it is)", "",
-              "`EDA/` holds the exploratory charts, written by other scripts and not by this one (D102):", "",
-              "| Chart | Report section | Written by |", "|---|---|---|",
-              "| `EDA/01_part_sizes.png` ... `EDA/06_integrity.png`, `EDA/eda_overview.png`, `EDA/eda_stats.json` | Data: exploratory analysis | `scripts/01_04_eda.py` |",
-              "| `EDA/emotion_cross_source_spearman.png` | Methodology: emotion sources agree | `scripts/02_05_diagnostics.py` |",
-              "| `EDA/m5_feature_importance.png` | Appendix only: the EARLIER week-4 LightGBM + emotion (M5), not a final model | `scripts/05_03_feature_importance.py` |"]
-    lines += ["", "## Names used in charts", "", "| Display name | Code |", "|---|---|"]
-    seen = {}
-    for code, name in DISPLAY.items():
-        seen.setdefault(name, []).append(CODE[code])
-    lines += [f"| {n} | {', '.join(dict.fromkeys(c))} |" for n, c in seen.items()]
-    lines += ["| Standard setting (previous days only) | R1 |", "| Real-time setting (with same-day clicks) | R2 |", "",
-              "## Metrics in simple words", "",
-              "- **AUC**: the chance that a clicked article is ranked above a non-clicked one in the same list; 0.50 = random, 1 = perfect.",
-              "- **MRR**: 1 divided by the position of the clicked article (1 = first place), averaged over clicks.",
-              "- **nDCG@5 / nDCG@10**: how good the order of the top 5 / top 10 is, giving more credit to clicks near the top (0 to 1).",
-              "- **Precision@5**: share of the top 5 that the user clicked.",
-              "- **Recall@10**: share of the user's clicks that appear in the top 10.",
-              "- **Hit rate@5 / @10**: share of lists with at least one click in the top 5 / top 10.",
-              "- **Category / emotion diversity@10**: number of different news categories / emotion labels in the top 10.",
-              "- **Catalogue coverage@10**: share of all test-day candidate articles that reach at least one top 10.",
-              "- **Gain**: emotion model minus its twin without emotion. **Holm p**: p-value corrected for testing many gains at once;",
-              "  above 0.05 = not significant. **CI**: 95% confidence interval.", ""]
-    (out / "README.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
-
-
 def main(out=FIGURES):
     data, skipped = {}, []
-    for folder, name, _, fn in CHARTS:
-        d_out = out / folder if folder else out
+    for folder, name, fn in CHARTS:
+        d_out = out / folder
         d_out.mkdir(parents=True, exist_ok=True)
         try:
-            d = fn(out) if name == "overview" else fn(d_out)
+            d = fn(d_out)
         except Missing as e:
             skipped.append((name, str(e)))
             print(f"skipped {name}: missing {e}")
             continue
         check_labels(name, d)
         data[name] = d
-        print("wrote", f"{folder}/{name}.png" if folder else f"{name}.png")
-    readme(out, data, skipped)
+        print("wrote", f"{folder}/{name}.png")
     return data, skipped
 
 

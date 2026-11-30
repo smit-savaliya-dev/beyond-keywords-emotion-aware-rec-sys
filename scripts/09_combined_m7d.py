@@ -9,7 +9,7 @@ Modes:
   python scripts/09_combined_m7d.py --test     the ONE test-day read (15 Nov), allowed only after the freeze entry D111 is committed;
                                                writes combined_m7d_test.csv, the B1d score files, one new row in all_versions_full.csv
                                                and results/frozen/B1d_test_read.json (a second --test run refuses)
-  python scripts/09_combined_m7d.py --figure   the figure and README from the two saved CSVs only
+  python scripts/09_combined_m7d.py --figure   the figure (results/figures/3_results/combined_m7d_comparison.png) from the saved CSVs only
 """
 import argparse
 import importlib
@@ -30,7 +30,7 @@ from src.stats import clustered_paired_test, holm
 
 METRICS = ["auc", "mrr", "ndcg@5", "ndcg@10", "p@5", "r@10", "hr@5", "hr@10"]
 GRID = [round(x, 1) for x in np.arange(0, 1.01, 0.1)]
-WEEK10 = FIGURES / "week10"
+OUT = FIGURES / "3_results"                       # the chart; its numbers go to results/figure_data/3_results/
 MARKER = FROZEN_DIR / "B1d_test_read.json"
 FREEZE_ID = "D111"
 LABEL = "secondary result, computed after the main results"
@@ -196,8 +196,8 @@ def figure():
     p["name"] = p["model"].map(NAMES)
     p["label"] = p["value"].map(lambda x: f"{x:.4f}")
     p["gain_label"] = [("" if np.isnan(g) else f"{g:+.4f}" + ("" if s else f" ({ps.NS})")) for g, s in zip(p["gain"], p["significant_holm"])]
-    WEEK10.mkdir(parents=True, exist_ok=True)
-    p = ps.write_csv(p, WEEK10 / "combined_m7d_comparison.csv")
+    OUT.mkdir(parents=True, exist_ok=True)
+    p = ps.write_csv(p, OUT / "combined_m7d_comparison.csv")
     tm = t[(t["comparison"] == "main") & (t["metric"] == "auc")].iloc[0]
     better_old = t[(t["comparison"] == "new vs main-results version") & (t["metric"] == "auc")].iloc[0]
     verdict = ("beats" if tm["significant_holm"] and tm["gain"] > 0 else "does not clearly beat")
@@ -249,10 +249,10 @@ def figure():
                ["Combined ranker (without emotion)", "Combined + emotion, in the main results (earlier neural + emotion)",
                 "Combined + emotion with the final neural + emotion (new)", ps.NS + " (Holm)"],
                loc="upper left", bbox_to_anchor=(0.03, 0.915), ncol=2, frameon=False, fontsize=13.5)
-    ps.save(fig, WEEK10 / "combined_m7d_comparison.png")
+    ps.save(fig, OUT / "combined_m7d_comparison.png")
     for code in ("B1_R1_same_weight", "B1d_R1_same_weight"):
         assert (p[p["model"] == code]["value"].map(lambda x: f"{x:.4f}") == p[p["model"] == code]["label"]).all()
-    print("wrote", WEEK10 / "combined_m7d_comparison.png")
+    print("wrote", OUT / "combined_m7d_comparison.png")
 
 
 if __name__ == "__main__":

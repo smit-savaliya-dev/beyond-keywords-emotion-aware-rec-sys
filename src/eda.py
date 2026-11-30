@@ -1,7 +1,7 @@
 """EDA figures for MIND-small: six individual captioned PNGs plus one combined overview.
 
 Inputs: news, behaviours and impressions of the fit part, and data_summary.json (dev is never read).
-Outputs: PNGs and eda_stats.json in results/figures/EDA/.
+Outputs: PNGs in results/figures/5_eda/ and eda_stats.json in results/figure_data/5_eda/.
 """
 import json
 import textwrap
@@ -182,8 +182,9 @@ def make_overview(ctx, out_path):
     plt.close(fig)
 
 
-def run(processed, out_dir, log=print):
-    """Make every EDA figure and eda_stats.json from the processed tables."""
+def run(processed, out_dir, data_dir=None, log=print):
+    """Make every EDA figure (out_dir) and eda_stats.json (data_dir, default out_dir) from the processed tables."""
+    data_dir = out_dir if data_dir is None else data_dir
     news, beh, imps, summary = load(processed)
     ctx = {"news": news, "beh": beh, "summary": summary, "counts": per_impression_counts(imps)}
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -192,5 +193,6 @@ def run(processed, out_dir, log=print):
         log(f"{title}\n  -> {path.name}\n  {caption}\n")
     make_overview(ctx, out_dir / "eda_overview.png")
     stats = {k: v for k, v in summary.items() if k not in ("raw_sha256", "run_info")}
-    (out_dir / "eda_stats.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
+    data_dir.mkdir(parents=True, exist_ok=True)
+    (data_dir / "eda_stats.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
     log(f"[done] 6 PNGs + eda_overview.png in {out_dir}")

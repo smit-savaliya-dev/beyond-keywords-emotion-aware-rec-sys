@@ -6,9 +6,21 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.config import FIGURES, FROZEN_DIR, ROOT, TABLES
+from src.config import FIGURE_DATA, FIGURES, FROZEN_DIR, ROOT, SUPPORT, TABLES
 
-WEEK10 = FIGURES / "week10"
+WHERE = {"combined_m7d_comparison": "3_results", "congruence_curve": "4_analysis", "congruence_within_impression": "4_analysis",
+         "mood_repair": "4_analysis", "diversity_final": "4_analysis", "coverage_final": "4_analysis",
+         "gain_by_segment_all_pairs": "4_analysis", "congruence_controls": SUPPORT, "congruence_profile_comparison": SUPPORT}
+
+
+def chart(name):
+    return FIGURES / WHERE[name] / f"{name}.png"
+
+
+def chart_data(name):
+    """The plotted numbers live in results/figure_data/, never next to the PNG."""
+    assert not (FIGURES / WHERE[name] / f"{name}.csv").exists()
+    return FIGURE_DATA / WHERE[name] / f"{name}.csv"
 
 
 # ------------------------------------------------------------------------------------------------------------------------- task A
@@ -44,10 +56,10 @@ def test_all_versions_has_one_new_b1d_row():
 
 
 def test_combined_m7d_figure_labels_equal_their_csv():
-    d = pd.read_csv(WEEK10 / "combined_m7d_comparison.csv", dtype={"label": str, "gain_label": str}, keep_default_na=False)
+    d = pd.read_csv(chart_data("combined_m7d_comparison"), dtype={"label": str, "gain_label": str}, keep_default_na=False)
     assert (d["value"].astype(float).map(lambda x: f"{x:.4f}") == d["label"]).all()
     assert not d["name"].str.contains(r"\bM\d|B\d|_R1").any()
-    assert (WEEK10 / "combined_m7d_comparison.png").stat().st_size > 10_000
+    assert chart("combined_m7d_comparison").stat().st_size > 10_000
 
 
 # ------------------------------------------------------------------------------------------------------------------------- task B
@@ -74,10 +86,10 @@ def test_congruence_shuffled_control_sits_at_chance():
 
 def test_congruence_figure_labels_equal_their_csv():
     for name in ("congruence_curve", "congruence_controls", "mood_repair"):
-        d = pd.read_csv(WEEK10 / f"{name}.csv", dtype={"label": str})
+        d = pd.read_csv(chart_data(name), dtype={"label": str})
         assert (d["ctr"].map(lambda x: f"{100 * x:.1f}%") == d["label"]).all(), name
-        assert (FIGURES / "4_analysis" / f"{name}.png").exists()
-    d = pd.read_csv(WEEK10 / "congruence_within_impression.csv", dtype={"label": str})
+        assert chart(name).exists()
+    d = pd.read_csv(chart_data("congruence_within_impression"), dtype={"label": str})
     assert (d["share"].map(lambda x: f"{100 * x:.1f}%") == d["label"]).all()
 
 
@@ -100,13 +112,13 @@ def test_diversity_reads_no_click_label():
 
 
 def test_diversity_figure_labels_equal_their_csv():
-    d = pd.read_csv(WEEK10 / "diversity_final.csv", dtype={"label": str}, keep_default_na=False)
+    d = pd.read_csv(chart_data("diversity_final"), dtype={"label": str}, keep_default_na=False)
     assert (d["value"].astype(float).map(lambda x: f"{x:.3f}") == d["label"]).all()
-    c = pd.read_csv(WEEK10 / "coverage_final.csv", dtype={"label": str}, keep_default_na=False)
+    c = pd.read_csv(chart_data("coverage_final"), dtype={"label": str}, keep_default_na=False)
     assert (c["coverage"].astype(float).map(lambda x: f"{100 * x:.1f}%") == c["label"]).all()
     assert not c["name"].str.contains(r"\bM\d|B\d|_R1").any()
     for name in ("diversity_final", "coverage_final"):
-        assert (FIGURES / "4_analysis" / f"{name}.png").read_bytes() == (WEEK10 / f"{name}.png").read_bytes()
+        assert chart(name).stat().st_size > 10_000
 
 
 def test_congruence_m7d_profile_robustness_is_new_files_only():
@@ -118,7 +130,7 @@ def test_congruence_m7d_profile_robustness_is_new_files_only():
     w = pd.read_csv(TABLES / "congruence_vs_contrast_m7d_profile_within_impression.csv")
     sh = w[w["group"].str.startswith("shuffled")]
     assert ((sh["share"] - 0.5).abs() < 0.02).all() and ((sh["auc"] - 0.5).abs() < 0.005).all()
-    d = pd.read_csv(WEEK10 / "congruence_profile_comparison.csv", dtype={"label": str})
+    d = pd.read_csv(chart_data("congruence_profile_comparison"), dtype={"label": str})
     fmt = {"ratio": lambda x: f"{x:.2f}x", "pct": lambda x: f"{100 * x:.1f}%", "auc": lambda x: f"{x:.3f}", "pts": lambda x: f"{100 * x:+.1f} pts"}
     assert all(fmt[k](v) == lab for k, v, lab in zip(d["kind"], d["value"], d["label"]))
     assert d["profile"].nunique() == 2 and set(d["part"]) == {"fit", "valid"}
@@ -139,5 +151,5 @@ def test_segments_all_pairs_are_validation_only_and_labels_match():
     t = pd.read_csv(TABLES / "segments_all_pairs_valid.csv")
     assert set(t["part"]) == {"valid"} and set(t["approach"]) == {"Meaning", "LightGBM", "Neural"}
     assert (t["p_holm"] >= t["p"] - 1e-12).all()
-    d = pd.read_csv(FIGURES / "4_analysis" / "gain_by_segment_all_pairs.csv", dtype={"label": str})
+    d = pd.read_csv(chart_data("gain_by_segment_all_pairs"), dtype={"label": str})
     assert (d["gain"].map(lambda x: f"{x:+.3f}") == d["label"]).all()

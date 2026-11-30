@@ -15,10 +15,9 @@ reader), Holm over all metrics x pairs per part, dz, and the difference in % of 
 
 Reads:  results/scores/<model>__{valid,dev}.parquet; data/processed behaviors (histories), news (category), news_emotion_labels_variants (v2b),
         news_emotion_features_v2 (go_pct). Writes: results/tables/diversity_final_{valid,test}.csv, diversity_final_per_model.csv;
-        results/figures/week10/{diversity_final,coverage_final}.png (+ CSV) and copies in results/figures/4_analysis/.
+        results/figures/4_analysis/{diversity_final,coverage_final}.png (plotted numbers: results/figure_data/4_analysis/, .csv).
 Run:    python scripts/11_diversity_final.py [--figures]
 """
-import shutil
 import sys
 import textwrap
 
@@ -48,7 +47,7 @@ MEASURES = {"emo_distinct": "Distinct emotions in the top 10", "emo_entropy": "E
             "coverage": "Catalogue coverage (share of candidate articles in any top 10)"}
 NARROW_SIGN = {"emo_distinct": -1, "emo_entropy": -1, "narrowing": +1, "emo_distance": -1}   # direction of a change that narrows
 N_BOOT = 1000
-WEEK10, ANALYSIS = FIGURES / "week10", FIGURES / "4_analysis"
+ANALYSIS = FIGURES / "4_analysis"
 
 
 def frame(part):
@@ -227,14 +226,12 @@ def pair_verdicts(out):
 
 # ------------------------------------------------------------------------------------------------------------------------ figures
 def save(fig, name):
-    ps.save(fig, WEEK10 / f"{name}.png")
-    for ext in (".png", ".csv"):
-        shutil.copyfile(WEEK10 / f"{name}{ext}", ANALYSIS / f"{name}{ext}")
+    ps.save(fig, ANALYSIS / f"{name}.png")
     print("wrote", name)
 
 
 def figures():
-    WEEK10.mkdir(parents=True, exist_ok=True)
+    ANALYSIS.mkdir(parents=True, exist_ok=True)
     v = pd.read_csv(TABLES / "diversity_final_valid.csv")
     t = pd.read_csv(TABLES / "diversity_final_test.csv")
     mods = pd.read_csv(TABLES / "diversity_final_per_model.csv")
@@ -252,7 +249,7 @@ def figures():
     p["label"] = p["value"].map(lambda x: f"{x:.3f}")
     p["diff_label"] = [("" if not e else f"{d:+.3f} ({pc:+.1f}%)" + ("" if s else f"\n{ps.NS}"))
                        for e, d, pc, s in zip(p["emotion"], p["diff"], p["pct_of_twin"], p["significant_holm"])]
-    p = ps.write_csv(p, WEEK10 / "diversity_final.csv")
+    p = ps.write_csv(p, ANALYSIS / "diversity_final.csv")
     verdicts = v.drop_duplicates("approach").set_index("approach")["pair_verdict"]
     tv = t.drop_duplicates("approach").set_index("approach")["pair_verdict"]
     n_narrow = int((verdicts == "narrows").sum())
@@ -304,7 +301,7 @@ def figures():
     c["diff_label"] = [("" if not e else f"{100 * cv.loc[a, 'diff']:+.1f} pts" + ("" if cv.loc[a, "significant_holm"] else f" ({ps.NS})"))
                        for a, e in zip(c["approach"], c["emotion"])]
     c = ps.write_csv(c[["part", "approach", "model", "name", "emotion", "coverage", "coverage_ci_low", "coverage_ci_high", "label", "diff_label"]],
-                     WEEK10 / "coverage_final.csv")
+                     ANALYSIS / "coverage_final.csv")
     up = int(((cv["diff"] > 0) & cv["significant_holm"]).sum())
     down = int(((cv["diff"] < 0) & cv["significant_holm"]).sum())
     fig = ps.figure("Emotion models never reach a smaller share of the catalogue" if down == 0 and up < 4 else

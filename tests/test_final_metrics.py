@@ -78,15 +78,10 @@ def test_final_figures_write_every_file(tmp_path):
     mod = importlib.import_module("07_final_figures")
     data, skipped = mod.main(tmp_path)
     assert skipped == []
-    for folder, name, _, _ in mod.CHARTS:
-        base = tmp_path / folder / name if folder else tmp_path / name
+    for folder, name, _ in mod.CHARTS:
+        base = tmp_path / folder / name
         assert base.with_suffix(".png").stat().st_size > 10_000
-        if folder == "3_results":
-            assert not base.with_suffix(".csv").exists()
-        else:
-            assert not pd.read_csv(base.with_suffix(".csv")).empty
-    text = (tmp_path / "README.md").read_text(encoding="utf-8")
-    assert "Names used in charts" in text and all(f"{n}.png" in text for _, n, _, _ in mod.CHARTS)
+        assert not pd.read_csv(base.with_suffix(".csv")).empty      # a temporary --out keeps the CSV next to the chart
 
 
 def test_week9_metrics_auc_equals_the_final_results_tables():
@@ -114,21 +109,16 @@ def test_week9_figures_write_every_file_with_names_not_codes(tmp_path):
     mod = importlib.import_module("08_week9_figures")
     created = mod.main(tmp_path)
     assert len(created) == 12                                      # the overview is retired (D117)
-    assert not (tmp_path / "00_week9_overview.png").exists() and not (tmp_path / "week9" / "00_week9_overview.png").exists()
+    assert not (tmp_path / "week9").exists() and not (tmp_path / "README.md").exists()
     for folder, name, takeaway, _ in created:
-        base = (tmp_path / folder / name) if folder else (tmp_path / name)
+        base = tmp_path / folder / name
         assert base.with_suffix(".png").stat().st_size > 10_000 and takeaway
-        assert base.with_suffix(".csv").exists() == (folder != "3_results")
+        assert base.with_suffix(".csv").exists()
         d = mod.DATA[name]
         assert not d.empty
         for col in ("display_name", "model", "label"):
             if col in d:
                 assert not d[col].astype(str).str.contains(r"\bM\d|v6|_R1|nrms_", regex=True).any(), (name, col)
-        assert (tmp_path / "week9" / f"{name}.png").exists()
-    assert not list((tmp_path / "week9").glob("*.csv"))
-    text = (tmp_path / "week9" / "README.md").read_text(encoding="utf-8")
-    assert "## Names used" in text and "## Metric glossary" in text and "M7d_nrms_emotion_fusion" in text
-    assert "<!-- week9:start -->" in (tmp_path / "README.md").read_text(encoding="utf-8")
 
 
 def test_one_display_name_never_means_two_models():
