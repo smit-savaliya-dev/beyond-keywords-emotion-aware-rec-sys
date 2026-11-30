@@ -6,7 +6,6 @@ Writes: results/tables/v6_final_*.csv; archive/figures/v6_improve/*.png and over
 Not a pipeline step: it reads saved dev result files. Run: python scripts/07_06_final_report.py
 """
 import json
-import shutil
 
 import numpy as np
 import pandas as pd
@@ -131,14 +130,7 @@ def main():
             agg.index.tolist(), agg["mean"].tolist(), "AUC (valid)", low=agg["min"].tolist(), high=agg["max"].tolist(), fmt="{:.4f}",
             colors=[bc.BLUE if i == "M6" else (bc.GREY if i == "M7ctrl" else bc.ORANGE) for i in agg.index], zero=False, base=0.6,
             lim=(0.6, float(agg["max"].max()) + 0.01))
-    # regenerated headline comparison (old version archived first)
-    arch = ARCHIVE_FIGS / "archive_v5"
-    arch.mkdir(exist_ok=True)
-    for f in [*BEHAVIOUR_FIGS.glob("*.png"), *(ARCHIVE_FIGS / "presentation").glob("*.png"), *(ARCHIVE_FIGS / "results").glob("*.png")]:
-        dest = arch / f.parent.name / f.name
-        dest.parent.mkdir(exist_ok=True)
-        if not dest.exists():
-            shutil.copy2(f, dest)
+    # regenerated headline comparison
     order = [("M2_sbert", "M2"), ("M3_sbert_emotion", "M3"), ("M3b_plus", "M3b+"), ("M4_lightgbm", "M4"), ("M5_lightgbm_emotion", "M5"),
              ("M4v6", "M4v6"), ("M5v6", "M5v6"), ("M6_nrms", "M6\nNRMS"), (m7, "M7"), ("M7ctrl_nrms_permuted", "M7ctrl"), ("B0", "B0\nblend"), ("B1", "B1\nblend")]
     v, lo, hi = [], [], []
@@ -154,8 +146,6 @@ def main():
             lim=(0.5, max(hi) + 0.02))
     best6 = ["fair_twin.png", "rolling_folds.png", "nrms_bars.png", "feature_ladder.png", "audit_overlap.png", "twin_gain_by_consistency.png"]
     bc.contact_sheet([OUT / n for n in best6], OUT / "overview_v6.png", "Beyond Keywords, week 8: does emotion beat a fair twin?", cols=3)
-    import subprocess, sys
-    subprocess.run([sys.executable, str(RESULTS.parent / "scripts" / "06_12_overview.py")], check=False)
 
 
 if __name__ == "__main__":
