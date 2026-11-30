@@ -82,5 +82,5 @@ emotion validation scores bit for bit (`results/tables/rerank_equivalence_valid.
 
 ## Dashboard
 
-The project has no Streamlit dashboard (the AURA demo platform is a separate repository, linked from the README). The interactive part is
+The project has no Streamlit dashboard. The interactive part is
 the terminal demo: `python scripts/demo.py table | impression <id> | headline <id> | rerank-example [id]` (`docs/guides/demo_script.md`).

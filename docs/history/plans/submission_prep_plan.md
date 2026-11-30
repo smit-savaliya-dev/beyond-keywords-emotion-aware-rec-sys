@@ -16,7 +16,7 @@ after). Decisions: D128 onwards.
 | Duplicated functions (syntax-tree hash) | 2 pairs, all the same one-line reader of a saved per-impression file (`06_01`, `06_09`, `07_06`, `08_02`) |
 | Commented-out code, TODO / FIXME | none; 503 comments, mostly decision references; 1 stale comment (`behaviour_charts.py` names a removed script) |
 | Pickled project classes | none: model checkpoints hold state dicts only, so moving modules cannot break loading |
-| Dashboard | the project has no Streamlit app (the AURA demo platform is a separate repository); no `dashboard/` folder is created |
+| Dashboard | the project has no Streamlit app; no `dashboard/` folder is created |
 
 ## 2. Operations
 

@@ -21,7 +21,7 @@ PDF before submission.)
 | NRMS reproduction | About 0.66 AUC (static word embeddings) / about 0.69 (language-model embeddings) | Not reached: M6 validation 0.6407 (inside the pre-declared gate), test day 0.6082 | GloVe could not be downloaded (mpnet input embeddings instead), MIND-small, training on fit days only; see `docs/results/nrms_reproduction_note.md` | D80, D86 |
 | Business metrics | Precision, recall and hit rate at K | Done: P@5, R@10, HR@5, HR@10 for every final model and every pair | - | D109 |
 | Counterfactual explanation | "What if the article's emotion were different" | Not done: future work. Error-analysis examples show where emotion helped and hurt (`docs/results/error_analysis_final.md`) | Time | - |
-| Demonstrator | A working demo application | Not built in this repository (the README links a separate platform, AURA). `scripts/demo.py` shows the ranking for one impression from saved files | Time; the thesis is about the offline evaluation | - |
+| Demonstrator | A working demo application | Not built in this repository; `scripts/demo.py` shows the ranking for one impression from saved files | Time; the thesis is about the offline evaluation | - |
 
 ## Kept as planned
 | CA2 commitment | Where it is |

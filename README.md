@@ -2,8 +2,7 @@
 
 **Does the emotional tone of what a reader has recently clicked help rank what they click next, beyond matching the content?**
 
-MSc Data Analytics Research Practicum, National College of Ireland. Data: MIND-small (Microsoft News). Demo platform built on this work:
-[AURA](https://github.com/smit-savaliya-dev/aura-ai-powered-emotion-aware-ad-recommender-platform).
+MSc Data Analytics Research Practicum, National College of Ireland. Data: MIND-small (Microsoft News).
 
 ## In short
 
