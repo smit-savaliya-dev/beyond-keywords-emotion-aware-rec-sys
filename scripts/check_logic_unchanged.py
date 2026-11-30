@@ -4,7 +4,7 @@
   python scripts/check_logic_unchanged.py --check   # compare today's files with the base commit (old names mapped to new)
 
 Docstrings and comments are ignored. Renames, deleted files and the few reviewed exceptions are listed in
-results/archive/tidy_renames.json.
+archive/records/tidy_renames.json.
 """
 import argparse
 import json
@@ -15,8 +15,8 @@ import _bootstrap  # noqa: F401
 from src.config import RESULTS, ROOT
 from src.logic_check import differences, digest, normalised_statements
 
-BASELINE = RESULTS / "archive" / "tidy_ast_baseline.json"
-RENAMES = RESULTS / "archive" / "tidy_renames.json"
+BASELINE = RESULTS.parent / "archive" / "records" / "tidy_ast_baseline.json"
+RENAMES = RESULTS.parent / "archive" / "records" / "tidy_renames.json"
 
 
 def git(*args):

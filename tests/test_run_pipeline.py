@@ -47,7 +47,7 @@ def test_outputs_of_a_step_are_inputs_of_later_steps_only():
 
 
 def test_no_step_outputs_an_archived_file():
-    archived = {p.name for p in (ROOT / "results" / "archive" / "figures").glob("*")}
+    archived = {p.name for p in (ROOT / "archive" / "figures" / "v1_signal").glob("*")}
     for s in load_steps():
         assert not archived & {Path(p).name for p in s.outputs}, s.name
 

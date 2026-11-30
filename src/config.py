@@ -230,10 +230,10 @@ PERCENTILE_MAX_DZ_CHANGE = 0.02  # D40: larger max |dz change| goes to open_ques
 
 # Results snapshot (tool: scripts/snapshot_results.py). Copies are git-ignored; the manifest is tracked.
 SNAPSHOT_COPY = ROOT / "data" / "snapshots" / "pre_cleanup"
-SNAPSHOT_MANIFEST = RESULTS / "archive" / "pre_cleanup_snapshot.json"
+SNAPSHOT_MANIFEST = ROOT / "archive" / "records" / "pre_cleanup_snapshot.json"
 
 # Archived hand-label sheet: its ids stay excluded from the v2 examples file, so that file does not change.
-ARCHIVED_SHEET = RESULTS / "archive" / "annotation" / "manual_sample.csv"
+ARCHIVED_SHEET = ROOT / "archive" / "annotation" / "manual_sample.csv"
 
 # External validation: SemEval-2007 Task 14 Affective Text (D45-D48).
 SEMEVAL_DIR = EXTERNAL / "semeval2007"
