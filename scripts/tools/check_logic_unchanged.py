@@ -1,7 +1,7 @@
 """Prove the tidy-up changed no logic: every .py file has the same normalised syntax tree as at the base commit.
 
-  python scripts/check_logic_unchanged.py --take    # once, on a clean tree: record the base commit and a hash per file
-  python scripts/check_logic_unchanged.py --check   # compare today's files with the base commit (old names mapped to new)
+  python scripts/tools/check_logic_unchanged.py --take    # once, on a clean tree: record the base commit and a hash per file
+  python scripts/tools/check_logic_unchanged.py --check   # compare today's files with the base commit (old names mapped to new)
 
 Docstrings and comments are ignored. Renames, deleted files and the few reviewed exceptions are listed in
 archive/records/tidy_renames.json.

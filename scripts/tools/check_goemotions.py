@@ -2,7 +2,7 @@
 
 Reads:  the GoEmotions dataset (internet, needs the datasets package) and the classifier.
 Writes: results/tables/emotion_in_domain.json (accuracy and macro-F1 of the six-class mapping). Not a pipeline step.
-Run:    python scripts/check_goemotions.py
+Run:    python scripts/tools/check_goemotions.py
 """
 import json
 

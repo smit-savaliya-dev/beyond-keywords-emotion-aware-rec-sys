@@ -1,7 +1,7 @@
 """Correctness check of D50: saved transformers-based embeddings vs the sentence-transformers package, on random items, both text variants.
 Optional tool, not a pipeline step (needs the model and, for speed, the GPU). No labels involved.
 
-  python scripts/check_sbert_encoder.py
+  python scripts/tools/check_sbert_encoder.py
 """
 import json
 
