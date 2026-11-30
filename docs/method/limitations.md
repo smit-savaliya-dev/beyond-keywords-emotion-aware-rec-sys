@@ -41,4 +41,6 @@ usual evaluation mistakes, with our evidence, are in [evaluation_checklist.md](.
 | Congruence vs contrast is observational (readers choose among what they were shown) | It shows association, not cause | D113 |
 | The within-list "more similar" share has a chance level slightly above 50% (shuffled clicks about 51%) | The shuffled control, not 50%, is the reference | D113 |
 | Diversity is measured on the shown candidate lists, not on the whole catalogue | Narrowing in a live system could differ | D114-D115 |
+| Subgroup p-values (`group_gains`) come from a per-impression paired t-test, not clustered by user (their 95% CIs are) | The p-values of the exploratory segment tables are slightly optimistic; read the CIs | `docs/checks/code_review.md`, D130 |
+| Precision@5 divides by 5 even for the 7.4% of validation lists with fewer than 5 candidates | Absolute P@5 is a little lower than a per-list cap would give; twin gains are unaffected (same lists) | `docs/checks/code_review.md` |
 | Compute: GPU steps and multi-hour tuning are not rerun in the clean-clone check | Those parts rely on saved run files, frozen settings and hashes | `docs/checks/reproducibility_check.md` |
