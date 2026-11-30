@@ -34,13 +34,13 @@ Emotion gain = emotion model minus its twin on the same test-day lists; 95% CI c
 
 **More:** every model version: [docs/results/final_results_table.md](docs/results/final_results_table.md) and `results/tables/all_versions_full.csv`;
 charts: [results/figures/](results/figures/README.md) (final set; older charts in `archive/figures/`); what changed from the proposal:
-[docs/method/changes_from_ca2.md](docs/method/changes_from_ca2.md); [limitations](docs/method/limitations.md); [ethics](docs/method/ethics.md); decisions D01-D126:
+[docs/method/changes_from_ca2.md](docs/method/changes_from_ca2.md); [limitations](docs/method/limitations.md); [ethics](docs/method/ethics.md); decisions D01-D127:
 [docs/decisions.md](docs/decisions.md).
 
 ## Use the re-ranker
 `src/emotion_rerank.py` adds an emotion signal to any ranker's candidate list (numpy only; copy the file if you like). It is the exact
 recipe of our Meaning + emotion and Neural + emotion models (identical scores on all 30,270 validation impressions,
-`results/tables/rerank_equivalence_valid.json`). Guide, settings and when not to use it: [docs/reranker.md](docs/reranker.md).
+`results/tables/rerank_equivalence_valid.json`). Guide, settings and when not to use it: [docs/guides/reranker.md](docs/guides/reranker.md).
 ```python
 from src.emotion_rerank import emotion_rerank, PRESETS
 r = emotion_rerank(base_scores, candidate_emotions, history_emotions, corpus_mean=catalogue_mean, weight=0.2)   # weight capped at 0.3
@@ -48,7 +48,7 @@ r.order, r.rank_change, r.emotion_contribution
 ```
 `python scripts/demo.py rerank-example` shows a 5-article example.
 
-**Evaluating your own recommender?** [docs/evaluation_checklist.md](docs/evaluation_checklist.md) turns our method into eight checks
+**Evaluating your own recommender?** [docs/guides/evaluation_checklist.md](docs/guides/evaluation_checklist.md) turns our method into eight checks
 (twins, time folds, same-day leakage, item-ID features, shuffled controls, freeze-then-test, statistics, reporting every variant), each
 with our evidence and a minimum version for small projects.
 
@@ -56,7 +56,7 @@ with our evidence and a minimum version for small projects.
 | Folder | What |
 |---|---|
 | `src/` | all logic (`config.py` holds every constant) |
-| `scripts/` | numbered scripts in run order (`01` data ... `14` error analysis), `run_pipeline.py`, `show_results.py`, `demo.py`; helpers in `scripts/tools/` |
+| `scripts/` | numbered scripts in run order (`01` data ... `15` re-ranker check), `run_pipeline.py`, `show_results.py`, `demo.py`; helpers in `scripts/tools/` |
 | `tests/` | the test suite (no data, GPU or internet needed) |
 | `config/` | frozen emotion specifications |
 | `docs/` | `START_HERE.md`, `CODE_WALKTHROUGH.md`, `decisions.md`; `results/`, `method/`, `guides/`, `checks/`, `history/` |
@@ -216,7 +216,8 @@ its scores are not comparable with standard offline MIND results.
 9. **Week 10**: `python scripts/09_combined_m7d.py` (valid) and `--figure` (the `--test` step was run once after its freeze, D111-D112),
    `python scripts/10_congruence_contrast.py` (fit and valid only; `--profile m7d` for the robustness check),
    `python scripts/11_diversity_final.py`. Findings: `docs/results/week10_findings.md`.
-   Final checks on fit and validation only: `12_congruence_measures_ca2.py`, `13_segments_all_pairs.py`, `14_error_analysis_m7d.py`.
+   Final checks on fit and validation only: `12_congruence_measures_ca2.py`, `13_segments_all_pairs.py`, `14_error_analysis_m7d.py`,
+   `15_rerank_equivalence.py` (the reusable re-ranker against the saved M3b+ and M7d validation scores).
    **Every chart again, from saved tables only** (seconds to minutes, nothing is retrained or scored): `07_final_figures.py`,
    `08_week9_figures.py`, `09_combined_m7d.py --figure`, `10_congruence_contrast.py --figures`, `10_congruence_contrast.py --profile m7d
    --figures`, `11_diversity_final.py --figures`, `13_segments_all_pairs.py --figure`; PNGs go to `results/figures/`, their numbers to

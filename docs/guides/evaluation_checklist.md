@@ -20,7 +20,7 @@ each) and the same seeds. (3) Choose the pair on validation only, by a rule writ
 +0.0023 (Combined), all Holm-significant. The week-4 LightGBM scores 0.6739 on the test day, above the final LightGBM twin (0.6645), but
 on validation it was lower (0.6745 vs 0.6762), so the pre-declared validation rule (D109) correctly did not pick it; choosing it after
 seeing the test day would have been selection on the test set. Its own emotion twin also lost on the test day (-0.0030, D71). Before the
-week-8 audit the twins were NOT equal: Meaning match had 4 settings tried and Meaning + emotion 44 (`docs/audit_v6.md`, section e).
+week-8 audit the twins were NOT equal: Meaning match had 4 settings tried and Meaning + emotion 44 (`docs/history/plans/audit_v6.md`, section e).
 
 **Code.** `scripts/08_04_week9_metrics.py` (choice on validation, gains); `scripts/07_02_trees_v6.py` and `src/ltr_v6.search_space` (same
 Optuna budget for both twins); `src/stats.clustered_paired_test`.
@@ -203,7 +203,7 @@ Mark anything chosen after looking as exploratory.
 | 6,099 distinct values on 6,144 items | `docs/decisions.md` D69 |
 | 70.8% / 19.4% of candidate rows seen in training | `archive/tables/audit_v6_overlap.csv` |
 | 18.4% of contribution from raw item emotion columns | `archive/tables/audit_v6_m5_importance_split.csv` (`contrib_share` 0.1836) |
-| 4 vs 44 settings tried | `docs/audit_v6.md` section e (validation runs logged 20 vs 180: `archive/tables/audit_v6_tuning_parity.csv`) |
+| 4 vs 44 settings tried | `docs/history/plans/audit_v6.md` section e (validation runs logged 20 vs 180: `archive/tables/audit_v6_tuning_parity.csv`) |
 | Fold gains +0.0129, +0.0052, +0.0049, +0.0050 and +0.0036, +0.0011, -0.0006, +0.0007 | `results/tables/v7_fold_evidence.csv` |
 | Twin seed noise SD 0.0021 | `results/tables/v7_fold_means.csv` (M4v6_R1 `seed_sd`) |
 | LightGBM 0.711 / 0.665 | `results/tables/final_metrics_all_models.csv` (M4v6, M4v6_R1) |

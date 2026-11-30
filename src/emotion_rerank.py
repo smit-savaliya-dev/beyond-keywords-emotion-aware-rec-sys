@@ -13,7 +13,7 @@ impression: scripts/15_rerank_equivalence.py, tests/test_emotion_rerank.py; D124
 When to use it: content-based or neural rankers, little fresh click data, readers whose reading is emotionally consistent. When not to, or
 test first: real-time systems that already use same-day clicks (our gain there was +0.0007 AUC, not significant), advertising (an
 emotional mismatch may work better), and categories where it hurt (finance and sports for the meaning and neural pairs on validation;
-music for the LightGBM pair on the test day). Guide: docs/reranker.md.
+music for the LightGBM pair on the test day). Guide: docs/guides/reranker.md.
 
 Empty history: the profile is the catalogue average, so every match is 0 and the base order is kept (as in our models).
 Stand-alone: numpy only, no project paths, no file I/O, no global state; copy this file into another project if needed.

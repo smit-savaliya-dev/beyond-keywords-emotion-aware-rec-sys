@@ -25,7 +25,7 @@ python -m pytest -q                          # tests (about 5 minutes)
 ```
 Put MIND-small in `data/raw/train/` and `data/raw/dev/`, and the NRC lexicons in `data/external/nrc/` (never commit them).
 Step `01_05_download_semeval` downloads SemEval-2007 into `data/external/semeval2007/` (git-ignored, needs `curl`).
-The week 7-10 scripts (`06_*` to `14_*`) are run by hand in order; see the README.
+The week 7-10 scripts (`06_*` to `15_*`) are run by hand in order; see the README.
 
 ## Where things live
 | Path | What |
@@ -36,7 +36,7 @@ The week 7-10 scripts (`06_*` to `14_*`) are run by hand in order; see the READM
 | `results/figures/` | **every final chart** (PNG) in six folders: `1_method`, `2_data`, `3_results`, `4_analysis`, `5_eda`, `6_supporting_evidence`; index in its [README](../results/figures/README.md) |
 | `results/figure_data/` | the numbers behind each chart, same folders and names as `results/figures/` |
 | `results/frozen/` | frozen model settings |
-| `scripts/` | numbered steps in run order (`01_*` data ... `14_*` error analysis) and `run_pipeline.py`, `show_results.py`, `demo.py`; helpers in `scripts/tools/`; index in its [README](../scripts/README.md) |
+| `scripts/` | numbered steps in run order (`01_*` data ... `15_*` re-ranker check) and `run_pipeline.py`, `show_results.py`, `demo.py`; helpers in `scripts/tools/`; index in its [README](../scripts/README.md) |
 | `src/` | all logic; `src/config.py` holds every constant and path; index in its [README](../src/README.md) |
 | `tests/` | one test file per module (small fakes only), checks of the final tables, figures and folder layout |
 | `config/` | frozen emotion specifications (hash-locked by a test) |
@@ -52,9 +52,9 @@ The week 7-10 scripts (`06_*` to `14_*`) are run by hand in order; see the READM
 3. **Method** (`docs/method/`): [changes_from_ca2.md](method/changes_from_ca2.md) (what changed from the proposal and why),
    [methodology_notes.md](method/methodology_notes.md), [limitations.md](method/limitations.md), [ethics.md](method/ethics.md).
 4. **Guides** (`docs/guides/`): [figures_guide.md](guides/figures_guide.md) (the 10 presentation figures), [demo_script.md](guides/demo_script.md).
-   For other projects: [evaluation_checklist.md](evaluation_checklist.md) (eight checks with our evidence) and [reranker.md](reranker.md)
+   For other projects: [evaluation_checklist.md](guides/evaluation_checklist.md) (eight checks with our evidence) and [reranker.md](guides/reranker.md)
    (the reusable emotion re-ranker).
-5. [decisions.md](decisions.md): every decision, with alternatives and evidence (D01-D126).
+5. [decisions.md](decisions.md): every decision, with alternatives and evidence (D01-D127).
 6. **Checks** (`docs/checks/`): [reproducibility_check.md](checks/reproducibility_check.md), [final_audit_report.md](checks/final_audit_report.md).
 7. **History** (`docs/history/`): [progress.md](history/progress.md), [open_questions.md](history/open_questions.md), the plans
    (`history/plans/`: experiments plans v5-v8, clean-up plans with old-to-new script names, audit v6), the weekly reports (`history/reports/`),

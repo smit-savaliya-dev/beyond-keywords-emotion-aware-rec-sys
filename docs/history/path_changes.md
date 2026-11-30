@@ -176,3 +176,11 @@ charts still in `archive/figures/`, 5 identical to the removed week-6 slides, 4 
 - `scripts/06_12_overview.py`
 - `scripts/06_present_charts.py`
 - `tests/test_present_charts.py`
+
+## After the merge of `reuse-pack` (D127)
+
+| Old | New |
+|---|---|
+| `docs/reranker.md` | `docs/guides/reranker.md` |
+| `docs/evaluation_checklist.md` | `docs/guides/evaluation_checklist.md` |
+| `docs/plans/reuse_pack_plan.md` | `docs/history/plans/reuse_pack_plan.md` |

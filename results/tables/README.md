@@ -23,6 +23,7 @@ Every table here is read by code, a test or a document. File names start with th
 | `congruence_measures_ca2.csv` | Dominant-emotion match and per-class affinity as click signals (fit, valid) | `12_congruence_measures_ca2` |
 | `segments_all_pairs_valid.csv` | Emotion gain by segment for the three model pairs (valid, exploratory) | `13_segments_all_pairs` |
 | `error_analysis_m7d_valid.csv` | Error-analysis examples for M7d vs M6 (valid) | `14_error_analysis_m7d` |
+| `rerank_equivalence_valid.json` | The reusable re-ranker against the saved M3b+ and M7d validation scores (D125) | `15_rerank_equivalence` |
 | `v8_*` | Plan v8: the neural + emotion variants M7d / M7e / M7f, seeds, alpha grid, selection | `09_01_nrms_v8` |
 | `v7_*` | Plan v7: the two settings (standard / real-time), folds, Rule 8, subgroups, test-day families, error analysis | `08_01`, `08_02` |
 | `v6_*` | Plan v6 (week 8): rolling folds, tree and NRMS selection, blends, twin analysis | `07_02` - `07_06` |

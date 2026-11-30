@@ -38,7 +38,7 @@ consistent. **Test first, or do not use it:**
 | Catalogue coverage of the top 10 (validation) | not reduced: +0.0002 (Meaning, not significant), +0.0093 (Neural) | same |
 
 The gains are small (AUC effect sizes dz 0.024-0.051 for the four approaches, same file). The claim is "emotion beats its fairly tuned twin", not "emotion gives the best
-recommender"; see `docs/final_results_table.md`.
+recommender"; see `docs/results/final_results_table.md`.
 
 ## Recommended settings
 

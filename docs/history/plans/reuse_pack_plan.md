@@ -1,5 +1,8 @@
 # Plan: reusable emotion re-ranker and evaluation checklist (branch `reuse-pack`)
 
+Written for the layout before the reorganisation (D123). After both branches were merged, the outputs moved to `docs/guides/reranker.md`,
+`docs/guides/evaluation_checklist.md` and this file to `docs/history/plans/` (D127); the paths below are as planned.
+
 Two reusable outputs for people building recommender systems: (A) a stand-alone emotion re-ranking function that reproduces our Meaning
 + emotion (M3b+) and Neural + emotion (M7d) scores exactly, and (B) an evaluation checklist built from our own evidence. No model is
 retrained, the test day (15 Nov) is never read, and no existing code, result, table or figure changes. Decisions: D124 onwards (D123 is

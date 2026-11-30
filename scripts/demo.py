@@ -10,7 +10,7 @@
 
 Reads:  results/tables/final_metrics_all_models.csv; data/processed behaviors / impressions (valid only), news, news_emotion_features_v2,
         news_emotion_labels_variants; results/scores/{M6_nrms,M7d_nrms_emotion_fusion,M2_sbert,M3b_plus}__valid.parquet. Writes nothing.
-Examples: docs/demo_script.md.
+Examples: docs/guides/demo_script.md.
 """
 import sys
 

@@ -54,7 +54,7 @@ All logic lives here; scripts are thin wrappers. Every module has a docstring (i
 | `baselines.py` | M0 popularity (smoothed CTR) and M1 TF-IDF (history profile cosine). |
 | `sbert.py` | M2 Sentence-BERT: resumable corpus encoding and history-profile cosine scores. |
 | `fusion.py` | M3 late fusion: emotion score variants, per-impression min-max and the checks of D54. |
-| `emotion_rerank.py` | **Reusable** emotion re-ranker for one candidate list (numpy only, no project paths): `build_profile`, `personal_match`, `emotion_rerank`, `PRESETS` for M3b+ and M7d; reproduces both exactly on validation (D124-D125). Guide: `docs/reranker.md`. |
+| `emotion_rerank.py` | **Reusable** emotion re-ranker for one candidate list (numpy only, no project paths): `build_profile`, `personal_match`, `emotion_rerank`, `PRESETS` for M3b+ and M7d; reproduces both exactly on validation (D124-D125). Guide: `docs/guides/reranker.md`. |
 | `lightgbm_ranker.py` | M4 and M5: LightGBM ranker features, the time-safe popularity feature, negative sampling and training (D63-D67). |
 | `nrms.py` | NRMS (Wu et al., 2019) for M6, and its emotion variants for M7 (plan v6, stages 3 and 4). |
 | `nrms_runs.py` | Data preparation, training (checkpointed, resumable, AMP) and scoring for NRMS M6 and M7 (plan v6). |

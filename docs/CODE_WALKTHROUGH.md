@@ -14,11 +14,11 @@
 ## Folder map
 | Folder | Contents |
 |---|---|
-| `src/` | All logic (42 modules). `config.py` holds every constant; `pipeline.py` is the step runner. |
+| `src/` | All logic (43 modules; `emotion_rerank.py` is the stand-alone, reusable re-ranker). `config.py` holds every constant; `pipeline.py` is the step runner. |
 | `scripts/` | Thin scripts, named `<stage>_<number>_<what>.py` (run order below), plus `run_pipeline.py`, `show_results.py` and `demo.py`; helper tools in `scripts/tools/`. |
 | `tests/` | One test file per module, with small fakes (no internet, GPU or real data), plus checks of the final tables, figures and folder layout. |
 | `config/` | Frozen emotion specifications `emotion_spec_v1.json` to `v5.json` (hash-locked by a test). |
-| `docs/` | `START_HERE.md`, this file, `decisions.md` (D01-D123, every choice and its evidence); `results/` (final results table, week-10 findings, error analysis, NRMS note), `method/` (methodology notes, changes from CA2, limitations, ethics), `guides/` (figures guide, demo script), `checks/` (reproducibility check, final audit), `history/` (progress log, plans v5-v8, weekly reports, path changes). |
+| `docs/` | `START_HERE.md`, this file, `decisions.md` (D01-D127, every choice and its evidence); `results/` (final results table, week-10 findings, error analysis, NRMS note), `method/` (methodology notes, changes from CA2, limitations, ethics), `guides/` (figures guide, demo script), `checks/` (reproducibility check, final audit), `history/` (progress log, plans v5-v8, weekly reports, path changes). |
 | `results/tables/` | Every result table. Final: `final_metrics_all_models.csv`, `final_emotion_gains_all_metrics.csv`; `summary.csv` (model metrics per part), `runs_log.csv` (every run). |
 | `results/figures/` | Every final chart, PNG only: `1_method/`, `2_data/`, `3_results/` (week-9 main set `01`-`11`), `4_analysis/`, `5_eda/`, `6_supporting_evidence/` (controls, folds, validation, robustness). Index: `results/figures/README.md`. |
 | `results/figure_data/` | The numbers behind each chart, same folders and names. |
@@ -74,7 +74,8 @@ Step ids are the script names without `.py`. "By hand" = not a pipeline step, be
 - `09_combined_m7d` Combined + emotion with M7d (secondary result). `10_congruence_contrast` congruence vs contrast on fit and valid
   (`--profile m7d` for the robustness check). `11_diversity_final` diversity and coverage of the final models.
 - `12_congruence_measures_ca2` the CA2 congruence measures (fit, valid). `13_segments_all_pairs` the gain by segment for three pairs (valid).
-  `14_error_analysis_m7d` error examples for M7d vs M6 (valid).
+  `14_error_analysis_m7d` error examples for M7d vs M6 (valid). `15_rerank_equivalence` the reusable re-ranker reproduces M3b+ and M7d
+  on every validation impression (`docs/guides/reranker.md`).
 - `show_results.py` prints the summary from saved tables; `demo.py` is the live demo (`docs/guides/demo_script.md`).
 - `scripts/tools/`: `snapshot_results`, `check_logic_unchanged` (proof tools), `check_goemotions`, `check_sbert_encoder` (optional checks).
 
