@@ -184,3 +184,95 @@ charts still in `archive/figures/`, 5 identical to the removed week-6 slides, 4 
 | `docs/reranker.md` | `docs/guides/reranker.md` |
 | `docs/evaluation_checklist.md` | `docs/guides/evaluation_checklist.md` |
 | `docs/plans/reuse_pack_plan.md` | `docs/history/plans/reuse_pack_plan.md` |
+
+## Source code in folders (D129)
+
+Imports changed from `src.<module>` to `src.<folder>.<module>` (e.g. `src.fusion` -> `src.ranking.fusion`).
+
+| Old | New |
+|---|---|
+| `src/agreement.py` | `src/emotion/agreement.py` |
+| `src/baselines.py` | `src/models/baselines.py` |
+| `src/behaviour.py` | `src/ranking/behaviour.py` |
+| `src/behaviour_charts.py` | `src/utils/behaviour_charts.py` |
+| `src/behaviour_runs.py` | `src/ranking/behaviour_runs.py` |
+| `src/click_signal.py` | `src/evaluation/click_signal.py` |
+| `src/congruence.py` | `src/ranking/congruence.py` |
+| `src/data.py` | `src/data/mind.py` |
+| `src/diagnostics.py` | `src/emotion/diagnostics.py` |
+| `src/eda.py` | `src/data/eda.py` |
+| `src/emotion.py` | `src/emotion/goemotions.py` |
+| `src/emotion_features.py` | `src/emotion/emotion_features.py` |
+| `src/emotion_rerank.py` | `src/ranking/emotion_rerank.py` |
+| `src/emotion_spec.py` | `src/emotion/emotion_spec.py` |
+| `src/emotion_v2.py` | `src/emotion/emotion_v2.py` |
+| `src/evaluate.py` | `src/evaluation/evaluate.py` |
+| `src/final_eval.py` | `src/evaluation/final_eval.py` |
+| `src/fusion.py` | `src/ranking/fusion.py` |
+| `src/label_thresholds.py` | `src/emotion/label_thresholds.py` |
+| `src/lexicon.py` | `src/emotion/lexicon.py` |
+| `src/lightgbm_ranker.py` | `src/models/lightgbm_ranker.py` |
+| `src/logic_check.py` | `src/utils/logic_check.py` |
+| `src/ltr_v6.py` | `src/models/ltr_v6.py` |
+| `src/metrics.py` | `src/evaluation/metrics.py` |
+| `src/nrms.py` | `src/models/nrms.py` |
+| `src/nrms_runs.py` | `src/models/nrms_runs.py` |
+| `src/pipeline.py` | `src/utils/pipeline.py` |
+| `src/plot_style.py` | `src/utils/plot_style.py` |
+| `src/provenance.py` | `src/utils/provenance.py` |
+| `src/recency.py` | `src/ranking/recency.py` |
+| `src/results_charts.py` | `src/utils/results_charts.py` |
+| `src/results_tables.py` | `src/evaluation/results_tables.py` |
+| `src/run_registry.py` | `src/utils/run_registry.py` |
+| `src/same_day.py` | `src/models/same_day.py` |
+| `src/sbert.py` | `src/models/sbert.py` |
+| `src/semeval.py` | `src/emotion/semeval.py` |
+| `src/snapshot.py` | `src/utils/snapshot.py` |
+| `src/stats.py` | `src/evaluation/stats.py` |
+| `src/story_charts.py` | `src/utils/story_charts.py` |
+| `src/subgroups.py` | `src/evaluation/subgroups.py` |
+| `src/terminal_summary.py` | `src/utils/terminal_summary.py` |
+| `src/where_it_helps.py` | `src/evaluation/where_it_helps.py` |
+
+## Tests in unit/ and integration/ (D129)
+
+| Old | New |
+|---|---|
+| `tests/test_demo.py` | `tests/integration/test_demo.py` |
+| `tests/test_final_metrics.py` | `tests/integration/test_final_metrics.py` |
+| `tests/test_layout.py` | `tests/integration/test_layout.py` |
+| `tests/test_run_pipeline.py` | `tests/integration/test_run_pipeline.py` |
+| `tests/test_week10.py` | `tests/integration/test_week10.py` |
+| `tests/test_agreement.py` | `tests/unit/test_agreement.py` |
+| `tests/test_behaviour.py` | `tests/unit/test_behaviour.py` |
+| `tests/test_behaviour_charts.py` | `tests/unit/test_behaviour_charts.py` |
+| `tests/test_click_signal.py` | `tests/unit/test_click_signal.py` |
+| `tests/test_congruence.py` | `tests/unit/test_congruence.py` |
+| `tests/test_data.py` | `tests/unit/test_data.py` |
+| `tests/test_diagnostics.py` | `tests/unit/test_diagnostics.py` |
+| `tests/test_emotion.py` | `tests/unit/test_emotion.py` |
+| `tests/test_emotion_features.py` | `tests/unit/test_emotion_features.py` |
+| `tests/test_emotion_rerank.py` | `tests/unit/test_emotion_rerank.py` |
+| `tests/test_emotion_spec.py` | `tests/unit/test_emotion_spec.py` |
+| `tests/test_emotion_v2.py` | `tests/unit/test_emotion_v2.py` |
+| `tests/test_evaluate.py` | `tests/unit/test_evaluate.py` |
+| `tests/test_fusion.py` | `tests/unit/test_fusion.py` |
+| `tests/test_label_thresholds.py` | `tests/unit/test_label_thresholds.py` |
+| `tests/test_lexicon.py` | `tests/unit/test_lexicon.py` |
+| `tests/test_lightgbm_ranker.py` | `tests/unit/test_lightgbm_ranker.py` |
+| `tests/test_logic_check.py` | `tests/unit/test_logic_check.py` |
+| `tests/test_ltr_v6.py` | `tests/unit/test_ltr_v6.py` |
+| `tests/test_metrics.py` | `tests/unit/test_metrics.py` |
+| `tests/test_nrms.py` | `tests/unit/test_nrms.py` |
+| `tests/test_pipeline.py` | `tests/unit/test_pipeline.py` |
+| `tests/test_recency.py` | `tests/unit/test_recency.py` |
+| `tests/test_same_day.py` | `tests/unit/test_same_day.py` |
+| `tests/test_sbert.py` | `tests/unit/test_sbert.py` |
+| `tests/test_semeval.py` | `tests/unit/test_semeval.py` |
+| `tests/test_snapshot.py` | `tests/unit/test_snapshot.py` |
+| `tests/test_stats_run_registry_baselines.py` | `tests/unit/test_stats_run_registry_baselines.py` |
+| `tests/test_story_charts.py` | `tests/unit/test_story_charts.py` |
+| `tests/test_subgroups.py` | `tests/unit/test_subgroups.py` |
+| `tests/test_terminal_summary.py` | `tests/unit/test_terminal_summary.py` |
+| `tests/test_where_it_helps.py` | `tests/unit/test_where_it_helps.py` |
+| `tests/test_emotion_rerank.py` | `tests/unit/test_emotion_rerank.py` (rules) and `tests/integration/test_rerank_equivalence.py` (presets, equivalence) |

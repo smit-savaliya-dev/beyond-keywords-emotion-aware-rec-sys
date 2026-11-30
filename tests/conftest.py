@@ -28,7 +28,7 @@ def fake_raw(tmp_path):
 
 @pytest.fixture
 def fake_processed(tmp_path_factory, fake_raw):
-    from src.data import build_all, save_all
+    from src.data.mind import build_all, save_all
     out = tmp_path_factory.mktemp("processed")
     news, beh, imps, summary = build_all(fake_raw)
     save_all(news, beh, imps, summary, out)

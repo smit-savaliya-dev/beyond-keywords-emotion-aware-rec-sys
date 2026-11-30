@@ -18,12 +18,12 @@ import pandas as pd
 
 import _bootstrap  # noqa: F401
 from src.config import M4_FEATURES, PROCESSED, SEED, TABLES
-from src.evaluate import evaluate, load_truth, save_results
-from src.lightgbm_ranker import build_features, file_sha, fit_or_load, train_ranker
-from src.ltr_v6 import FOLDS, search_space, train_fixed, within_impression
-from src.run_registry import append_run, check_final_dev, frozen_marker, save_frozen
-from src.same_day import PD_COLS, PD_NORM, all_prev_day_features
-from src.subgroups import fast_metrics
+from src.evaluation.evaluate import evaluate, load_truth, save_results
+from src.models.lightgbm_ranker import build_features, file_sha, fit_or_load, train_ranker
+from src.models.ltr_v6 import FOLDS, search_space, train_fixed, within_impression
+from src.utils.run_registry import append_run, check_final_dev, frozen_marker, save_frozen
+from src.models.same_day import PD_COLS, PD_NORM, all_prev_day_features
+from src.evaluation.subgroups import fast_metrics
 
 v6 = importlib.import_module("07_02_trees_v6")
 
@@ -168,7 +168,7 @@ def mean_rounds(name):
 
 def controls():
     """D92: labels permuted within impressions on F4 train, fixed rounds (the model's mean best iteration), scored on F4 with true labels."""
-    from src.click_signal import permute_within_groups
+    from src.evaluation.click_signal import permute_within_groups
     sel = json.loads((TABLES / "v7_selection.json").read_text(encoding="utf-8"))["chosen"]
     rows = []
     for name, feats in (("M4v6_R1", MODELS["M4v6_R1"]), (sel, MODELS[sel]), ("M4v6", R2["M4v6"]), ("M5v6_F2", R2["M5v6_F2"])):

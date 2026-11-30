@@ -14,17 +14,17 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src import behaviour_charts as bc
-from src.behaviour import assign_tertile, history_consistency, time_slot, window_profiles
-from src.behaviour_runs import emotion_score, load_context
+from src.utils import behaviour_charts as bc
+from src.ranking.behaviour import assign_tertile, history_consistency, time_slot, window_profiles
+from src.ranking.behaviour_runs import emotion_score, load_context
 from src.config import ARCHIVE_FIGS, BEHAVIOUR_SPEC_VERSION, PROCESSED, RESULTS, ROOT, TABLES
-from src.emotion_spec import load_spec
-from src.evaluate import evaluate, save_results, load_per_impression as per
-from src.ltr_v6 import FOLDS, persona_model
-from src.run_registry import append_run, load_rows
-from src.stats import holm, paired_test
-from src.subgroups import fast_metrics, group_gains, paired_family, shuffled_labels, user_bootstrap_ci
-from src.where_it_helps import clicked_category, history_bin, top_categories
+from src.emotion.emotion_spec import load_spec
+from src.evaluation.evaluate import evaluate, save_results, load_per_impression as per
+from src.models.ltr_v6 import FOLDS, persona_model
+from src.utils.run_registry import append_run, load_rows
+from src.evaluation.stats import holm, paired_test
+from src.evaluation.subgroups import fast_metrics, group_gains, paired_family, shuffled_labels, user_bootstrap_ci
+from src.evaluation.where_it_helps import clicked_category, history_bin, top_categories
 
 blends_v6 = importlib.import_module("07_04_blends")
 OUT = ARCHIVE_FIGS / "v7_final"
@@ -418,7 +418,7 @@ def single_feature_auc():
 def seen_vs_new(ctx_dev):
     """POST-HOC EXPLORATORY (added after the R1 fold results, not used for the headline): emotion gain over the twin among candidates already
     shown before their day (pd_exposure_log > 0, label-free) vs candidates new that day, per impression (restricted AUC), valid and dev."""
-    from src.subgroups import restricted_metrics
+    from src.evaluation.subgroups import restricted_metrics
     pd_all = pd.read_parquet(PROCESSED / "ltr_v7_pd_all.parquet", columns=["imp_key", "news_id", "pd_exposure_log"]).set_index(["imp_key", "news_id"])
     s = sel()
     rows = []

@@ -10,7 +10,7 @@ PDF before submission.)
 ## CA2 commitment by commitment
 | CA2 commitment | Planned | Done | Reason for any difference | Decisions |
 |---|---|---|---|---|
-| Emotion classes | 6 classes (anger, fear, joy, sadness, surprise, neutral) | 6 classes kept for **reporting** (v2b labels, `src/emotion.py`); models use soft scores on 8 GoEmotions emotions (`go_pct_*`), mapped to the 6 classes where a class view is needed | A hard label called 76-81% of articles neutral and throws information away; soft scores keep it | D08, D25, D38, D47 |
+| Emotion classes | 6 classes (anger, fear, joy, sadness, surprise, neutral) | 6 classes kept for **reporting** (v2b labels, `src/emotion/goemotions.py`); models use soft scores on 8 GoEmotions emotions (`go_pct_*`), mapped to the 6 classes where a class view is needed | A hard label called 76-81% of articles neutral and throws information away; soft scores keep it | D08, D25, D38, D47 |
 | Reader profile | Recency profile of the last 50 clicks; corpus profile for new users | Done: last 50 known history clicks; cold start = corpus-mean profile. Final weights: M3b+ equal weights (decay 1.0), M7d recency decay 0.9 | The equal-weight window was 0.0004 better on validation for M3b+ (pre-declared rule) | D11, D77, D107 |
 | Fusion formula | score = alpha x content + (1 - alpha) x emotion, alpha in 0-1 | Done: alpha x minmax(content) + (1 - alpha) x minmax(emotion) within each impression, alpha grid 0-1 on validation. M3 alpha 0.8; M3b+ 0.8; M7d 0.75 / 0.80 / 0.80 per seed | - | D53, D58, D77, D107 |
 | Congruence measures | Cosine, dominant-emotion match, KL, per-class affinity | Cosine (main), KL (variant and exploratory), valence distance (variant); dominant match and per-class affinity evaluated afterwards as single signals on fit and validation (see "Dominant match and per-class affinity" below) | Soft-probability design (no hard label as a model feature) | D11-D14, D120 |
@@ -28,7 +28,7 @@ PDF before submission.)
 |---|---|
 | Twin pairs: every emotion model has a twin without emotion | `docs/results/final_results_table.md`, D109 |
 | AUC primary; MRR, nDCG@5, nDCG@10, P@5, R@10, HR@5, HR@10 | `results/tables/final_metrics_all_models.csv` |
-| Paired tests, Holm, effect size (dz) | `results/tables/final_emotion_gains_all_metrics.csv`, `src/stats.py` |
+| Paired tests, Holm, effect size (dz) | `results/tables/final_emotion_gains_all_metrics.csv`, `src/evaluation/stats.py` |
 | fit / valid / test split, test once per model | `results/tables/runs_log.csv` (one test-day run per model), D19 |
 | Popularity (M0), TF-IDF (M1), Sentence-BERT (M2) baselines | D21-D23, D50-D51, D57 |
 

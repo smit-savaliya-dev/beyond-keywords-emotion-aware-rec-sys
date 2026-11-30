@@ -12,7 +12,7 @@ import pandas as pd
 
 import _bootstrap  # noqa: F401
 from src.config import M0_NAME, M1_NAME, M2_NAME, M3_NAME, RESULTS, TABLES
-from src.results_tables import compare_pairs, merge_part
+from src.evaluation.results_tables import compare_pairs, merge_part
 
 PAIRS = {"valid": [(M1_NAME, M2_NAME), (M2_NAME, M3_NAME)],
          "dev": [(M2_NAME, M3_NAME), (M0_NAME, M3_NAME), (M1_NAME, M3_NAME), (M0_NAME, M2_NAME), (M1_NAME, M2_NAME)]}

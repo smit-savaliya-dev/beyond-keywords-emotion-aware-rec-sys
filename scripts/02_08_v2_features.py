@@ -14,10 +14,10 @@ import pandas as pd
 
 import _bootstrap  # noqa: F401
 from src.config import ARCHIVED_SHEET, PROCESSED, TABLES, SEED, V2_EXAMPLES_PER_CLASS
-from src.emotion_features import go_features, go_percentiles, go_vad, merge_features
-from src.emotion_v2 import class_shares, combine_share, example_rows, intensity_table, threshold_labels
-from src.lexicon import combine_lexicon_fields, field_lexicon_features, lexicon_counts, load_emolex, load_vad
-from src.provenance import run_info
+from src.emotion.emotion_features import go_features, go_percentiles, go_vad, merge_features
+from src.emotion.emotion_v2 import class_shares, combine_share, example_rows, intensity_table, threshold_labels
+from src.emotion.lexicon import combine_lexicon_fields, field_lexicon_features, lexicon_counts, load_emolex, load_vad
+from src.utils.provenance import run_info
 
 
 def main():

@@ -13,7 +13,7 @@ import sys
 
 import _bootstrap  # noqa: F401
 from src.config import RESULTS, ROOT
-from src.logic_check import differences, digest, normalised_statements
+from src.utils.logic_check import differences, digest, normalised_statements
 
 BASELINE = RESULTS.parent / "archive" / "records" / "tidy_ast_baseline.json"
 RENAMES = RESULTS.parent / "archive" / "records" / "tidy_renames.json"

@@ -22,14 +22,14 @@ import pandas as pd
 import torch
 
 import _bootstrap  # noqa: F401
-from src.behaviour import personal_match, window_profiles
+from src.ranking.behaviour import personal_match, window_profiles
 from src.config import RESULTS, SEED, TABLES
-from src.evaluate import evaluate, save_results
-from src.fusion import fuse, minmax_within
-from src.nrms import NRMS
-from src.nrms_runs import RUN_DIR, Tables, news_tables, part_data, personal_match_stats, score_part, train_run
-from src.run_registry import append_run, check_final_dev, frozen_marker, save_frozen
-from src.subgroups import fast_metrics
+from src.evaluation.evaluate import evaluate, save_results
+from src.ranking.fusion import fuse, minmax_within
+from src.models.nrms import NRMS
+from src.models.nrms_runs import RUN_DIR, Tables, news_tables, part_data, personal_match_stats, score_part, train_run
+from src.utils.run_registry import append_run, check_final_dev, frozen_marker, save_frozen
+from src.evaluation.subgroups import fast_metrics
 
 SEEDS = [42, 43, 44]
 MODES = {"M7e": "e", "M7f": "f"}

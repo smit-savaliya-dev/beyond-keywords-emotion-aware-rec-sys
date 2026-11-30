@@ -12,8 +12,8 @@ import pandas as pd
 
 import _bootstrap  # noqa: F401
 from src.config import PROCESSED, TABLES, THRESHOLDS_PCT, THRESHOLDS_RAW
-from src.provenance import run_info
-from src.label_thresholds import PCT_GROUP, threshold_corpus_shares
+from src.utils.provenance import run_info
+from src.emotion.label_thresholds import PCT_GROUP, threshold_corpus_shares
 
 
 def main():

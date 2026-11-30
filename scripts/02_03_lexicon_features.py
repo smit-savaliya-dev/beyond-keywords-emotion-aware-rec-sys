@@ -14,10 +14,10 @@ import pandas as pd
 
 import _bootstrap  # noqa: F401
 from src.config import ABSTRACT_WEIGHT, NRC_EMOTIONS, PROCESSED, TABLES, TITLE_WEIGHT, TOKEN_PATTERN
-from src.emotion_features import go_vad, title_share
-from src.lexicon import (LEXICON_COLUMNS, combine_lexicon_fields, field_lexicon_features, lexicon_counts,
-                         load_emolex, load_vad, top_matched_words)
-from src.provenance import run_info
+from src.emotion.emotion_features import go_vad, title_share
+from src.emotion.lexicon import (LEXICON_COLUMNS, combine_lexicon_fields, field_lexicon_features, lexicon_counts, load_emolex, load_vad,
+                                 top_matched_words)
+from src.utils.provenance import run_info
 
 
 def field_coverage(feats, mask):

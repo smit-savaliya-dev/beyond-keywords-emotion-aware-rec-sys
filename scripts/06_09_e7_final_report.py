@@ -14,17 +14,17 @@ import pandas as pd
 from scipy import stats as st
 
 import _bootstrap  # noqa: F401
-from src import behaviour_charts as bc
-from src.behaviour import assign_tertile, drift_scores, history_consistency, window_profiles
-from src.behaviour_runs import load_context, metrics
+from src.utils import behaviour_charts as bc
+from src.ranking.behaviour import assign_tertile, drift_scores, history_consistency, window_profiles
+from src.ranking.behaviour_runs import load_context, metrics
 from src.config import (BEHAVIOUR_FIGS, BEHAVIOUR_SPEC_VERSION, M2_NAME, M3_NAME, M3BP_NAME, M4_NAME, M5_NAME, M5B_NAME, PROCESSED, RESULTS,
                         SEED, TABLES)
-from src.evaluate import load_per_impression as per
-from src.emotion_spec import load_spec
-from src.results_tables import compare_pairs
-from src.subgroups import group_gains, paired_family, shuffled_labels
-from src.where_it_helps import HISTORY_BINS, clicked_category, history_bin, top_categories
-from src.run_registry import load_rows
+from src.evaluation.evaluate import load_per_impression as per
+from src.emotion.emotion_spec import load_spec
+from src.evaluation.results_tables import compare_pairs
+from src.evaluation.subgroups import group_gains, paired_family, shuffled_labels
+from src.evaluation.where_it_helps import HISTORY_BINS, clicked_category, history_bin, top_categories
+from src.utils.run_registry import load_rows
 
 LABELS = {M2_NAME: "M2 Sentence-BERT", M3_NAME: "M3 = M2 + emotion", M3BP_NAME: "M3b+ (emotion, 50 items, no decay)", M4_NAME: "M4 LightGBM",
           M5_NAME: "M5 = M4 + emotion", M5B_NAME: "M5b (LightGBM + emotion, V3)"}

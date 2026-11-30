@@ -17,14 +17,14 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.click_signal import (MaskedValues, holm_family, load_part_context, permute_within_groups, signal_table,
-                              within_group_diffs)
+from src.evaluation.click_signal import (MaskedValues, holm_family, load_part_context, permute_within_groups, signal_table,
+                                         within_group_diffs)
 from src.config import CONTEXT_WINDOWS, PROCESSED, RECENCY_WINDOWS, TABLES, SEED, SIGNAL_ALPHA, SIGNAL_TOP_CATEGORIES
-from src.congruence import window_congruence
-from src.emotion_features import GO_EMOTIONS
-from src.provenance import run_info
-from src.recency import earlier_click_lists, load_log, repeated_candidates, time_matched_partner, within_slope
-from src.stats import dz_difference, holm
+from src.ranking.congruence import window_congruence
+from src.emotion.emotion_features import GO_EMOTIONS
+from src.utils.provenance import run_info
+from src.ranking.recency import earlier_click_lists, load_log, repeated_candidates, time_matched_partner, within_slope
+from src.evaluation.stats import dz_difference, holm
 
 USER = "_userspecific"
 LONG = CONTEXT_WINDOWS["long_50"]

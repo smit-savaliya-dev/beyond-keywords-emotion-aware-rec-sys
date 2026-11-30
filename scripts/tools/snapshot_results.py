@@ -12,7 +12,7 @@ import sys
 
 import _bootstrap  # noqa: F401
 from src.config import FIGURES, FROZEN_DIR, PROCESSED, RESULTS, ROOT, SNAPSHOT_COPY, SNAPSHOT_MANIFEST, TABLES
-from src.snapshot import compare, compare_hashes, hash_files, take
+from src.utils.snapshot import compare, compare_hashes, hash_files, take
 
 ROOTS = [("tables", TABLES), ("frozen", FROZEN_DIR), ("processed", PROCESSED)]
 HASH_ROOTS = [("scores", RESULTS / "scores"), ("per_impression", RESULTS / "per_impression"),

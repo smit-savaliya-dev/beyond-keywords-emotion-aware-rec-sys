@@ -13,8 +13,8 @@ import pandas as pd
 
 import _bootstrap  # noqa: F401
 from src.config import CROSS_SOURCE_PAIRS, DIAGNOSTICS, LOW_MASS_THRESHOLD, NRC_EMOTIONS, PROCESSED, TABLES, VAD_DIMS
-from src.diagnostics import correlation_block, feature_distributions, pair_correlations, plot_correlation_block
-from src.emotion_features import GO_EMOTIONS
+from src.emotion.diagnostics import correlation_block, feature_distributions, pair_correlations, plot_correlation_block
+from src.emotion.emotion_features import GO_EMOTIONS
 
 
 def main():

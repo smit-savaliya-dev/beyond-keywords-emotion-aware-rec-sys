@@ -12,8 +12,8 @@ from pathlib import Path
 
 import _bootstrap  # noqa: F401
 from src.config import LTR_FEATURE_FILE, PROCESSED, TABLES
-from src.lightgbm_ranker import build_features, check_saved_scores
-from src.provenance import run_info
+from src.models.lightgbm_ranker import build_features, check_saved_scores
+from src.utils.provenance import run_info
 
 
 def main():

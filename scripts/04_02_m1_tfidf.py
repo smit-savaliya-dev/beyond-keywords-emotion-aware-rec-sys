@@ -17,12 +17,11 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.baselines import cosine_scores, fit_tfidf, load_part, profile_weights, train_news_ids
-from src.config import (LEAKAGE_AUC_WARN, M1_GRID, M1_NAME, PROCESSED, TABLES, SELECTION_METRIC, TFIDF_MIN_DF,
-                        TFIDF_STOP_WORDS)
-from src.congruence import history_index_lists
-from src.evaluate import evaluate, save_results
-from src.run_registry import append_run, check_final_dev, frozen_marker, pick_best, save_frozen
+from src.models.baselines import cosine_scores, fit_tfidf, load_part, profile_weights, train_news_ids
+from src.config import LEAKAGE_AUC_WARN, M1_GRID, M1_NAME, PROCESSED, TABLES, SELECTION_METRIC, TFIDF_MIN_DF, TFIDF_STOP_WORDS
+from src.ranking.congruence import history_index_lists
+from src.evaluation.evaluate import evaluate, save_results
+from src.utils.run_registry import append_run, check_final_dev, frozen_marker, pick_best, save_frozen
 
 
 def run_configs(part, processed, configs):

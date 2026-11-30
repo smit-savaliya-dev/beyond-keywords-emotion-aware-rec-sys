@@ -17,10 +17,12 @@ import sys
 import time
 
 import _bootstrap  # noqa: F401
-from src.config import (ARCHIVED_SHEET, DIAGNOSTICS, EDA_DATA, EMOLEX_PATH, FROZEN_DIR, M0_NAME, M1_NAME, LTR_FEATURE_FILE, M2_GRID, M2_NAME, M3_NAME, M4_NAME, M4_SAME_NAME, M5_ALL_NAME, M5_CONG_NAME, M5_FAIR_NAME, M5_ITEM_NAME, M5_NAME, M5_PERM_NAME, PROCESSED, RAW, RESULT_CHARTS, RESULTS, RESULTS_FIGS, ROOT,
-                        SEMEVAL_DIR, SEMEVAL_SPLITS, STORY_CHARTS, STORY_DIR, TABLES, VAD_PATH)
-from src.semeval import split_files
-from src.pipeline import Pipeline, Step, StepFailed, held_gpu_steps, rebuild_steps
+from src.config import (ARCHIVED_SHEET, DIAGNOSTICS, EDA_DATA, EMOLEX_PATH, FROZEN_DIR, M0_NAME, M1_NAME, LTR_FEATURE_FILE, M2_GRID,
+                        M2_NAME, M3_NAME, M4_NAME, M4_SAME_NAME, M5_ALL_NAME, M5_CONG_NAME, M5_FAIR_NAME, M5_ITEM_NAME, M5_NAME,
+                        M5_PERM_NAME, PROCESSED, RAW, RESULT_CHARTS, RESULTS, RESULTS_FIGS, ROOT, SEMEVAL_DIR, SEMEVAL_SPLITS, STORY_CHARTS,
+                        STORY_DIR, TABLES, VAD_PATH)
+from src.emotion.semeval import split_files
+from src.utils.pipeline import Pipeline, Step, StepFailed, held_gpu_steps, rebuild_steps
 
 S = ROOT / "scripts"
 P, T = PROCESSED, TABLES
@@ -34,7 +36,7 @@ EDA_FIGS = ["01_part_sizes", "02_candidates_per_impression", "03_clicks_per_impr
 def build_steps(skip_official_check):
     """The ordered list of pipeline steps with their inputs, outputs and flags."""
     extra = ["--skip-official-check"] if skip_official_check else []
-    code_and_tests = sorted([*(ROOT / "src").glob("*.py"), *(ROOT / "tests").glob("*.py"), ROOT / "pytest.ini"])
+    code_and_tests = sorted([*(ROOT / "src").rglob("*.py"), *(ROOT / "tests").rglob("*.py"), ROOT / "pytest.ini"])
     return [
         Step("00_tests", ["-m", "pytest", "-q"], inputs=code_and_tests, adoptable=False),
         Step("01_01_download_mind", [S / "01_01_download_mind.py"], outputs=RAW_FILES, create_only=True),

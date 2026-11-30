@@ -15,15 +15,16 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.behaviour import residual_vectors
-from src.behaviour_runs import emotion_score, fused_scores, load_context
+from src.ranking.behaviour import residual_vectors
+from src.ranking.behaviour_runs import emotion_score, fused_scores, load_context
 from src.config import LTR_FEATURE_FILE, M4_FEATURES, PROCESSED, SEED, TABLES
-from src.emotion import GOEMOTIONS_LABELS
-from src.evaluate import evaluate, load_truth, save_results
-from src.lightgbm_ranker import build_features, file_sha, fit_or_load, train_ranker
-from src.ltr_v6 import FOLDS, NORM_COLS, emotion_columns, extra_features, fold_masks, persona_model, search_space, train_fixed, within_impression
-from src.run_registry import append_run, check_final_dev, frozen_marker, save_frozen
-from src.subgroups import fast_metrics
+from src.emotion.goemotions import GOEMOTIONS_LABELS
+from src.evaluation.evaluate import evaluate, load_truth, save_results
+from src.models.lightgbm_ranker import build_features, file_sha, fit_or_load, train_ranker
+from src.models.ltr_v6 import (FOLDS, NORM_COLS, emotion_columns, extra_features, fold_masks, persona_model, search_space, train_fixed,
+                               within_impression)
+from src.utils.run_registry import append_run, check_final_dev, frozen_marker, save_frozen
+from src.evaluation.subgroups import fast_metrics
 
 FRAME = PROCESSED / "ltr_v6_fitvalid.parquet"
 EXTRA = PROCESSED / "ltr_v6_extra.parquet"
@@ -190,7 +191,7 @@ def evaluate_model(name):
 
 
 def controls():
-    from src.click_signal import permute_within_groups
+    from src.evaluation.click_signal import permute_within_groups
     sha = file_sha(part_path("fit"), part_path("valid"))
     rows = []
     for name in MODELS:

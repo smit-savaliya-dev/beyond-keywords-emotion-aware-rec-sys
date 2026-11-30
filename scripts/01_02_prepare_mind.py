@@ -11,7 +11,7 @@ from pathlib import Path
 
 import _bootstrap  # noqa: F401
 from src.config import PROCESSED, RAW
-from src.data import build_all, check_official_counts, integrity_problems, save_all
+from src.data.mind import build_all, check_official_counts, integrity_problems, save_all
 
 
 def main():

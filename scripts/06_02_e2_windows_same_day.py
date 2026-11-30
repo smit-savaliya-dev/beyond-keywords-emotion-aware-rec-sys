@@ -11,16 +11,16 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src import behaviour_charts as bc
-from src.behaviour_runs import emotion_score, fused_scores, load_context, metrics, same_day
+from src.utils import behaviour_charts as bc
+from src.ranking.behaviour_runs import emotion_score, fused_scores, load_context, metrics, same_day
 from src.config import BEHAVIOUR_FIGS, BEHAVIOUR_SPEC_VERSION, M2_NAME, PROCESSED, SEED, TABLES
-from src.congruence import user_profiles
-from src.emotion_spec import load_spec
-from src.provenance import run_info
-from src.run_registry import load_frozen
-from src.sbert import load_embeddings, profile_cosine
-from src.stats import holm, paired_test
-from src.subgroups import paired_family, shuffled_labels
+from src.ranking.congruence import user_profiles
+from src.emotion.emotion_spec import load_spec
+from src.utils.provenance import run_info
+from src.utils.run_registry import load_frozen
+from src.models.sbert import load_embeddings, profile_cosine
+from src.evaluation.stats import holm, paired_test
+from src.evaluation.subgroups import paired_family, shuffled_labels
 
 
 def m2_window(ctx, emb, size, decay):

@@ -14,7 +14,7 @@ import pandas as pd
 
 import _bootstrap  # noqa: F401
 from src.config import M0_NAME, M1_NAME, METRIC_COLUMNS, PROCESSED, RESULTS, TABLES
-from src.stats import compare_models, paired_test
+from src.evaluation.stats import compare_models, paired_test
 
 
 def main():

@@ -13,9 +13,9 @@ import pandas as pd
 
 import _bootstrap  # noqa: F401
 from src.config import M2_GRID, PROCESSED, SBERT_BATCH_SIZE, SBERT_MAX_LENGTH, SBERT_MODEL, SBERT_REVISION
-from src.emotion import pick_device
-from src.provenance import run_info
-from src.sbert import embedding_paths, encode_corpus, load_encoder
+from src.emotion.goemotions import pick_device
+from src.utils.provenance import run_info
+from src.models.sbert import embedding_paths, encode_corpus, load_encoder
 
 
 def main():

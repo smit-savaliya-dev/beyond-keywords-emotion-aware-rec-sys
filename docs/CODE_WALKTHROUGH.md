@@ -14,9 +14,9 @@
 ## Folder map
 | Folder | Contents |
 |---|---|
-| `src/` | All logic (43 modules; `emotion_rerank.py` is the stand-alone, reusable re-ranker). `config.py` holds every constant; `pipeline.py` is the step runner. |
+| `src/` | All logic, 43 modules in `data/` (MIND preparation), `emotion/` (detection and labelling), `models/` (recommenders), `ranking/` (matching and fusion), `evaluation/` (metrics and statistics), `utils/` (shared utilities). `config.py` holds every constant; `utils/pipeline.py` is the step runner; `ranking/emotion_rerank.py` is the stand-alone, reusable re-ranker. |
 | `scripts/` | Thin scripts, named `<stage>_<number>_<what>.py` (run order below), plus `run_pipeline.py`, `show_results.py` and `demo.py`; helper tools in `scripts/tools/`. |
-| `tests/` | One test file per module, with small fakes (no internet, GPU or real data), plus checks of the final tables, figures and folder layout. |
+| `tests/` | `unit/`: one test file per module, with small fakes (no internet, GPU or real data). `integration/`: checks of the final tables, figures, docs links, folder layout and pipeline wiring. |
 | `config/` | Frozen emotion specifications `emotion_spec_v1.json` to `v5.json` (hash-locked by a test). |
 | `docs/` | `START_HERE.md`, this file, `decisions.md` (D01-D127, every choice and its evidence); `results/` (final results table, week-10 findings, error analysis, NRMS note), `method/` (methodology notes, changes from CA2, limitations, ethics), `guides/` (figures guide, demo script), `checks/` (reproducibility check, final audit), `history/` (progress log, plans v5-v8, weekly reports, path changes). |
 | `results/tables/` | Every result table. Final: `final_metrics_all_models.csv`, `final_emotion_gains_all_metrics.csv`; `summary.csv` (model metrics per part), `runs_log.csv` (every run). |
@@ -81,11 +81,11 @@ Step ids are the script names without `.py`. "By hand" = not a pipeline step, be
 
 ## Read these first (the six files that explain the pipeline)
 1. `src/config.py`: every constant and path, the splits and the frozen choices in one place.
-2. `src/evaluate.py` and `src/metrics.py`: the one evaluation path and the metric definitions every model goes through.
-3. `src/congruence.py` and `src/behaviour.py` (`window_profiles`, `personal_match`): the reader's emotional profile and the personal match.
-4. `src/same_day.py`: how behavioural features use previous days only (the standard setting), with its leakage tests.
+2. `src/evaluation/evaluate.py` and `src/evaluation/metrics.py`: the one evaluation path and the metric definitions every model goes through.
+3. `src/ranking/congruence.py` and `src/ranking/behaviour.py` (`window_profiles`, `personal_match`): the reader's emotional profile and the personal match.
+4. `src/models/same_day.py`: how behavioural features use previous days only (the standard setting), with its leakage tests.
 5. `scripts/09_01_nrms_v8.py` (`freeze_m7d`, `final_dev_m7d`): freeze on valid, then one test-day run.
-6. `src/stats.py` (`clustered_paired_test`, `holm`) with `scripts/08_04_week9_metrics.py`: how the gains, CIs and Holm p in the tables are made.
+6. `src/evaluation/stats.py` (`clustered_paired_test`, `holm`) with `scripts/08_04_week9_metrics.py`: how the gains, CIs and Holm p in the tables are made.
 
 Then `docs/decisions.md` for why each choice was made, with the data part it came from.
 

@@ -19,12 +19,13 @@ import pandas as pd
 import _bootstrap  # noqa: F401
 from src.config import (LEAKAGE_AUC_WARN, LTR_FEATURE_FILE, LTR_SEEDS, M4_NAME, M5_ALL_NAME, M5_FAIR_NAME, M5_NAME, PROCESSED, RESULTS,
                         SEED, SELECTION_METRIC, SIGNAL_ALPHA, TABLES)
-from src.evaluate import load_truth, save_results
-from src.run_registry import append_run, check_final_dev, frozen_marker, pick_best, save_frozen
-from src.lightgbm_ranker import (build_features, check_saved_scores, emotion_columns, file_sha, fit_or_load, grid_configs, load_model, model_features, model_path,
-                     save_model_copy, score_frame as score, shuffle_within_impressions)
-from src.provenance import run_info
-from src.stats import paired_test
+from src.evaluation.evaluate import load_truth, save_results
+from src.utils.run_registry import append_run, check_final_dev, frozen_marker, pick_best, save_frozen
+from src.models.lightgbm_ranker import (build_features, check_saved_scores, emotion_columns, file_sha, fit_or_load, grid_configs,
+                                        load_model, model_features, model_path, save_model_copy, score_frame as score,
+                                        shuffle_within_impressions)
+from src.utils.provenance import run_info
+from src.evaluation.stats import paired_test
 
 MODELS = [M4_NAME, M5_NAME, M5_ALL_NAME]
 

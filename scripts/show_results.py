@@ -8,7 +8,7 @@ import sys
 
 import _bootstrap  # noqa: F401
 from src.config import PROCESSED, TABLES
-from src.terminal_summary import build_summary, final_lines
+from src.utils.terminal_summary import build_summary, final_lines
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")

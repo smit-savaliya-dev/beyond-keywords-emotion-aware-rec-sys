@@ -6,7 +6,7 @@ Run:    python scripts/01_05_download_semeval.py
 """
 import _bootstrap  # noqa: F401
 from src.config import SEMEVAL_DIR, SEMEVAL_SPLITS
-from src.semeval import download_archive, load_semeval, split_files
+from src.emotion.semeval import download_archive, load_semeval, split_files
 
 
 def main():

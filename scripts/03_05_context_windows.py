@@ -17,13 +17,13 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.click_signal import MaskedValues, load_part_context, permute_within_groups, signal_table, within_group_diffs
-from src.config import (CONGRUENCE_ROLES as ROLES, CONTEXT_CONTROL, CONTEXT_CONTROL_MIN_HISTORY, CONTEXT_WINDOWS, PROCESSED,
-                        TABLES, SEED, SIGNAL_ALPHA)
-from src.congruence import window_congruence
-from src.emotion_features import GO_EMOTIONS
-from src.provenance import run_info
-from src.stats import dz_difference, holm
+from src.evaluation.click_signal import MaskedValues, load_part_context, permute_within_groups, signal_table, within_group_diffs
+from src.config import (CONGRUENCE_ROLES as ROLES, CONTEXT_CONTROL, CONTEXT_CONTROL_MIN_HISTORY, CONTEXT_WINDOWS, PROCESSED, TABLES, SEED,
+                        SIGNAL_ALPHA)
+from src.ranking.congruence import window_congruence
+from src.emotion.emotion_features import GO_EMOTIONS
+from src.utils.provenance import run_info
+from src.evaluation.stats import dz_difference, holm
 
 USER = "_userspecific"
 

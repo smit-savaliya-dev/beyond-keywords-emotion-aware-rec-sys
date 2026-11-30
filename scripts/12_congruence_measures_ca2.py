@@ -1,9 +1,9 @@
 """CA2 congruence measures not evaluated before: dominant-emotion match and per-class affinity, as single click signals (D120).
 
 Fit (9-13 Nov) and validation (14 Nov) only; the test day is never loaded. Same method as the existing signals (scripts/03_02_congruence.py,
-src/click_signal.py): per impression the clicked-minus-unclicked difference of the signal, one-sample t-test and dz, Holm across the signals
-of a part, a user-level t-test; plus the within-impression AUC of the signal alone (src.subgroups.fast_metrics, ties count one half as in the
-harness) and a shuffled-click control (clicks permuted within impressions, src.click_signal.permute_within_groups).
+src/evaluation/click_signal.py): per impression the clicked-minus-unclicked difference of the signal, one-sample t-test and dz, Holm across the signals
+of a part, a user-level t-test; plus the within-impression AUC of the signal alone (src.evaluation.subgroups.fast_metrics, ties count one half as in the
+harness) and a shuffled-click control (clicks permuted within impressions, src.evaluation.click_signal.permute_within_groups).
 
 Signals per candidate (reader = last 50 known history clicks; readers with an empty history are excluded and counted):
   dominant_match            1 if the article's v2b label equals the reader's dominant label (most frequent label of the history; ties alphabetical)
@@ -20,11 +20,11 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.behaviour import personal_match, window_profiles
-from src.behaviour_runs import load_context
-from src.click_signal import permute_within_groups, signal_table
+from src.ranking.behaviour import personal_match, window_profiles
+from src.ranking.behaviour_runs import load_context
+from src.evaluation.click_signal import permute_within_groups, signal_table
 from src.config import PROCESSED, SEED, TABLES
-from src.subgroups import fast_metrics
+from src.evaluation.subgroups import fast_metrics
 
 PARTS = ("fit", "valid")                         # never the test day
 WINDOW = 50

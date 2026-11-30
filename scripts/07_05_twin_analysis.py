@@ -11,15 +11,15 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src import behaviour_charts as bc
-from src.behaviour import assign_tertile, history_consistency, time_slot, window_profiles
-from src.behaviour_runs import load_context
+from src.utils import behaviour_charts as bc
+from src.ranking.behaviour import assign_tertile, history_consistency, time_slot, window_profiles
+from src.ranking.behaviour_runs import load_context
 from src.config import ARCHIVE_FIGS, BEHAVIOUR_SPEC_VERSION, FROZEN_DIR, PROCESSED, RESULTS, TABLES
-from src.emotion_spec import load_spec
-from src.ltr_v6 import persona_model
-from src.run_registry import load_rows
-from src.subgroups import group_gains
-from src.where_it_helps import HISTORY_BINS, clicked_category, history_bin, top_categories
+from src.emotion.emotion_spec import load_spec
+from src.models.ltr_v6 import persona_model
+from src.utils.run_registry import load_rows
+from src.evaluation.subgroups import group_gains
+from src.evaluation.where_it_helps import HISTORY_BINS, clicked_category, history_bin, top_categories
 
 OUT = ARCHIVE_FIGS / "v6_improve"
 NRMS = {"M7a": "M7a_nrms_emotion_item", "M7b": "M7b_nrms_emotion_gated", "M7c": "M7c_nrms_emotion_both"}

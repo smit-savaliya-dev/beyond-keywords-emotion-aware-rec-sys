@@ -14,12 +14,13 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.baselines import load_part
+from src.models.baselines import load_part
 from src.config import CONGRUENCE_MAX_HISTORY, M2_NAME, M3_NAME, PROCESSED, RESULTS, RQ5_HISTORY_SHOWN, TABLES
-from src.congruence import history_index_lists
-from src.run_registry import load_rows
-from src.provenance import run_info
-from src.where_it_helps import (HISTORY_BINS, breakdown, clicked_category, dominant_emotion, example_impressions, history_bin, top_categories)
+from src.ranking.congruence import history_index_lists
+from src.utils.run_registry import load_rows
+from src.utils.provenance import run_info
+from src.evaluation.where_it_helps import (HISTORY_BINS, breakdown, clicked_category, dominant_emotion, example_impressions, history_bin,
+                                           top_categories)
 
 
 def example_rows(keys, kind, per, truth, histories_of, titles):

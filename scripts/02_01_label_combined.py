@@ -14,9 +14,8 @@ import pandas as pd
 
 import _bootstrap  # noqa: F401
 from src.config import EMOTION_MAX_LENGTH, EMOTION_MODEL, PROCESSED
-from src.emotion import (SIX_CLASSES, build_emotion_table, collapse, label_corpus, load_classifier,
-                         pick_device, score_texts)
-from src.provenance import run_info
+from src.emotion.goemotions import SIX_CLASSES, build_emotion_table, collapse, label_corpus, load_classifier, pick_device, score_texts
+from src.utils.provenance import run_info
 
 
 def main():

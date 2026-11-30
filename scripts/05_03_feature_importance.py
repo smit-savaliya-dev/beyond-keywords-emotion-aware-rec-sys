@@ -12,10 +12,10 @@ import pandas as pd
 
 import _bootstrap  # noqa: F401
 from src.config import LTR_FEATURE_FILE, LTR_IMPORTANCE_IMPRESSIONS, M5_NAME, PROCESSED, RESULTS_FIGS, SEED, TABLES
-from src.run_registry import load_frozen
-from src.lightgbm_ranker import family_shares, importance_table, load_model, model_features
-from src.provenance import run_info
-from src.results_charts import importance_chart
+from src.utils.run_registry import load_frozen
+from src.models.lightgbm_ranker import family_shares, importance_table, load_model, model_features
+from src.utils.provenance import run_info
+from src.utils.results_charts import importance_chart
 
 
 def main():

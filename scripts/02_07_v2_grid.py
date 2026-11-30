@@ -12,13 +12,12 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.click_signal import load_part_context, permute_within_groups, signal_table
-from src.config import (PROCESSED, TABLES, SEED, SIGNAL_ALPHA, V2_CURRENT_VALID_DZ, V2_T_GRID, V2_TITLE_SHARES,
-                        V2_MAIN_MEASURE)
-from src.congruence import congruence_features
-from src.emotion_features import GO_EMOTIONS, go_features, go_percentiles
-from src.emotion_v2 import class_shares, combine_share, intensity_table, select_setting, threshold_labels
-from src.provenance import run_info
+from src.evaluation.click_signal import load_part_context, permute_within_groups, signal_table
+from src.config import PROCESSED, TABLES, SEED, SIGNAL_ALPHA, V2_CURRENT_VALID_DZ, V2_T_GRID, V2_TITLE_SHARES, V2_MAIN_MEASURE
+from src.ranking.congruence import congruence_features
+from src.emotion.emotion_features import GO_EMOTIONS, go_features, go_percentiles
+from src.emotion.emotion_v2 import class_shares, combine_share, intensity_table, select_setting, threshold_labels
+from src.utils.provenance import run_info
 
 NAME = "cong_pct_cos"
 

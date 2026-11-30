@@ -2,8 +2,8 @@
 
 Fit (9-13 Nov) and validation (14 Nov) only: the test day is never loaded (only the parts in PARTS are read, checked in load()).
 Similarity = the personal emotion match of the final emotion models: cosine(article, reader profile) - cosine(article, corpus mean), profile =
-plain mean of the reader's last 50 known history clicks (the frozen M3b+ window: size 50, decay 1.0); src.behaviour.window_profiles /
-personal_match, which are built on src.congruence.user_profiles / cosine_rows (no second version). Readers with an empty history are excluded
+plain mean of the reader's last 50 known history clicks (the frozen M3b+ window: size 50, decay 1.0); src.ranking.behaviour.window_profiles /
+personal_match, which are built on src.ranking.congruence.user_profiles / cosine_rows (no second version). Readers with an empty history are excluded
 and counted. Every cut-off (similarity deciles, popularity groups, negative / positive reader groups) is fixed on fit and applied to valid.
 
 Reads:  data/processed impressions (fit, valid), behaviors, news (category), news_emotion_features_v2 (go_pct vectors).
@@ -18,12 +18,12 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src import plot_style as ps
-from src.behaviour import personal_match, window_profiles
-from src.behaviour_runs import load_context
+from src.utils import plot_style as ps
+from src.ranking.behaviour import personal_match, window_profiles
+from src.ranking.behaviour_runs import load_context
 from src.config import FIGURES, GO_PCT_COLUMNS, PROCESSED, SEED, SUPPORT, TABLES
-from src.evaluate import evaluate
-from src.stats import clustered_paired_test
+from src.evaluation.evaluate import evaluate
+from src.evaluation.stats import clustered_paired_test
 
 PARTS = ("fit", "valid")                        # never the test day
 WINDOW = {"size": 50, "decay": 1.0}             # frozen M3b+ window
@@ -157,7 +157,7 @@ def share_test(w):
 
 
 def similarity_auc(d, labels=None):
-    """Within-impression AUC of the similarity alone, with src.evaluate (same tie-breaks as the main tables)."""
+    """Within-impression AUC of the similarity alone, with src.evaluation.evaluate (same tie-breaks as the main tables)."""
     truth = d[["imp_key", "news_id", "label", "position"]]
     if labels is not None:
         truth = truth.assign(label=labels)

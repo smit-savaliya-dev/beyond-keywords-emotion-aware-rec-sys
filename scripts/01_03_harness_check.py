@@ -12,7 +12,7 @@ import numpy as np
 
 import _bootstrap  # noqa: F401
 from src.config import PROCESSED, SEED
-from src.evaluate import evaluate, load_truth
+from src.evaluation.evaluate import evaluate, load_truth
 
 
 def fake_scores(truth, kind):

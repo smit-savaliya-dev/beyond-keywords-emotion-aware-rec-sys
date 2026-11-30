@@ -15,15 +15,15 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.behaviour import assign_tertile, history_consistency
-from src.behaviour_runs import emotion_score, fused_scores, load_context, metrics, same_day
+from src.ranking.behaviour import assign_tertile, history_consistency
+from src.ranking.behaviour_runs import emotion_score, fused_scores, load_context, metrics, same_day
 from src.config import BEHAVIOUR_SPEC_VERSION, M2_NAME, M3BP_NAME, SEED, TABLES
-from src.emotion_spec import load_spec
-from src.evaluate import evaluate, save_results
-from src.provenance import run_info
-from src.run_registry import append_run, check_final_dev, frozen_marker, load_frozen, save_frozen
-from src.stats import paired_test
-from src.subgroups import paired_family, shuffled_labels
+from src.emotion.emotion_spec import load_spec
+from src.evaluation.evaluate import evaluate, save_results
+from src.utils.provenance import run_info
+from src.utils.run_registry import append_run, check_final_dev, frozen_marker, load_frozen, save_frozen
+from src.evaluation.stats import paired_test
+from src.evaluation.subgroups import paired_family, shuffled_labels
 
 TERTILES = ["low", "mid", "high"]
 

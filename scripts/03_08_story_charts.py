@@ -12,10 +12,10 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src import story_charts as sc
+from src.utils import story_charts as sc
 from src.config import PROCESSED, TABLES, STORY_DIR, STORY_TOP_CATEGORIES
-from src.emotion import SIX_CLASSES
-from src.emotion_v2 import intensity_table
+from src.emotion.goemotions import SIX_CLASSES
+from src.emotion.emotion_v2 import intensity_table
 
 NAMES = {"go_pct_curiosity": "curiosity (pct)", "go_pct_desire": "desire (pct)", "go_pct_excitement": "excitement (pct)",
          "go_pct_joy": "joy (pct)", "go_pct_optimism": "optimism (pct)", "go_pct_nervousness": "nervousness (pct)",

@@ -2,7 +2,7 @@
 
 No model is trained and no model is newly scored on dev: the inputs are the saved score files in results/scores/. The only new score
 vectors are the two same-weight Combined + emotion blends, rebuilt from the saved component scores at the Combined twin's own
-valid-chosen weight (the fair comparison, D97). Metrics use src.metrics through src.final_eval, with the tie-breaks of src.evaluate,
+valid-chosen weight (the fair comparison, D97). Metrics use src.evaluation.metrics through src.evaluation.final_eval, with the tie-breaks of src.evaluation.evaluate,
 and are checked against the saved per-impression files.
 
 Reads:  results/scores/*__dev.parquet, results/per_impression/*__dev.parquet, results/tables/v6_blends_choice.json,
@@ -19,8 +19,8 @@ import pandas as pd
 
 import _bootstrap  # noqa: F401
 from src.config import PROCESSED, RESULTS, TABLES
-from src.evaluate import load_truth
-from src.final_eval import PER_IMP, RANKING, evaluate_with_lists, load_users, twin_gains
+from src.evaluation.evaluate import load_truth
+from src.evaluation.final_eval import PER_IMP, RANKING, evaluate_with_lists, load_users, twin_gains
 
 # code -> (display name, family, setting, with emotion)
 STD, RT = "Standard", "Real-time"

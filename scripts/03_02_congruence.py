@@ -3,7 +3,7 @@ or further away (dz < 0, mood repair)? Descriptive, no model.
 
 Profile = recency-weighted mean (decay 0.9, last 50) of the history item vectors; cold start = corpus mean. Each measure is also
 taken against a generic profile (corpus mean) and a random other user's profile: personal = raw - generic. Shared code:
-src.congruence.congruence_features.
+src.ranking.congruence.congruence_features.
 
 Reads:  impressions, behaviors, news, news_emotion_features.parquet, news_emotion_weighted.parquet.
 Writes: results/tables/congruence_signal_fit.csv, congruence_signal_by_category_fit.csv, and a meta file.
@@ -17,13 +17,13 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.click_signal import MaskedValues, holm_family, load_part_context, permute_within_groups, signal_table
-from src.config import (CONGRUENCE_DECAY, CONGRUENCE_EPS, CONGRUENCE_MAX_HISTORY, CONGRUENCE_MEASURES,
-                        PROCESSED, TABLES, SEED, SIGNAL_ALPHA, SIGNAL_TOP_CATEGORIES)
-from src.congruence import congruence_features
-from src.emotion import SIX_CLASSES
-from src.emotion_features import GO_EMOTIONS
-from src.provenance import run_info
+from src.evaluation.click_signal import MaskedValues, holm_family, load_part_context, permute_within_groups, signal_table
+from src.config import (CONGRUENCE_DECAY, CONGRUENCE_EPS, CONGRUENCE_MAX_HISTORY, CONGRUENCE_MEASURES, PROCESSED, TABLES, SEED,
+                        SIGNAL_ALPHA, SIGNAL_TOP_CATEGORIES)
+from src.ranking.congruence import congruence_features
+from src.emotion.goemotions import SIX_CLASSES
+from src.emotion.emotion_features import GO_EMOTIONS
+from src.utils.provenance import run_info
 
 VERSIONS = {"pct": "go_pct_* (8 emotions, percentile)", "six": "weighted 6-class distribution",
             "valence": "go_vad_valence (classifier-derived valence)"}

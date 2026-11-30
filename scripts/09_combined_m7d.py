@@ -22,11 +22,11 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src import plot_style as ps
+from src.utils import plot_style as ps
 from src.config import FIGURES, FROZEN_DIR, RESULTS, ROOT, TABLES
-from src.evaluate import evaluate, load_truth
-from src.final_eval import load_users
-from src.stats import clustered_paired_test, holm
+from src.evaluation.evaluate import evaluate, load_truth
+from src.evaluation.final_eval import load_users
+from src.evaluation.stats import clustered_paired_test, holm
 
 METRICS = ["auc", "mrr", "ndcg@5", "ndcg@10", "p@5", "r@10", "hr@5", "hr@10"]
 GRID = [round(x, 1) for x in np.arange(0, 1.01, 0.1)]

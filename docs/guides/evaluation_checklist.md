@@ -63,7 +63,7 @@ results quietly use them.
 alone scores 0.647 vs 0.557 on validation. Emotion adds +0.0051 AUC in the standard setting (significant) but +0.0007 in the real-time one
 (Holm p 0.069, not significant).
 
-**Code.** `src/same_day.py` (`prev_day_features`, `same_day_columns`); `scripts/08_01_regimes.py`.
+**Code.** `src/models/same_day.py` (`prev_day_features`, `same_day_columns`); `scripts/08_01_regimes.py`.
 
 **Minimum version.** List every feature that uses clicks or impressions.
 Rebuild them from previous days only and rerun.
@@ -125,7 +125,7 @@ commit and the result was committed in `d64b412`. The Combined blend with it was
 read 5 seconds later (`B1d_test_read.json`). The run log has one test-day row for each of 22 models. Honest note: the test day was looked
 at again in weeks 7-10 (still one run per model), so later numbers are a further look, not a clean first look.
 
-**Code.** `src/run_registry.py` (`save_frozen`, `frozen_marker`, `check_final_dev`, `append_run`).
+**Code.** `src/utils/run_registry.py` (`save_frozen`, `frozen_marker`, `check_final_dev`, `append_run`).
 
 **Minimum version.** Write the rule before you look.
 Freeze and commit the settings.
@@ -145,7 +145,7 @@ standard errors. (3) Correct with Holm over all metrics x pairs of a family. (4)
 AUC are dz 0.024-0.051 (small). Wilcoxon was dropped as the primary test: with labels shuffled within impressions it flagged 93 of 101
 features as significant, the t-test 0 of 101 (D09).
 
-**Code.** `src/stats.py` (`clustered_paired_test`, `paired_test`, `holm`); `src/click_signal.signal_test`.
+**Code.** `src/evaluation/stats.py` (`clustered_paired_test`, `paired_test`, `holm`); `src/click_signal.signal_test`.
 
 **Minimum version.** Compare per list, paired.
 Cluster by user and correct for the number of tests.

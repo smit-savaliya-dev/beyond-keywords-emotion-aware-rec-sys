@@ -12,14 +12,14 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src import behaviour_charts as bc
-from src.behaviour import assign_tertile, drift_scores, tertile_cuts
-from src.behaviour_runs import emotion_score, fused_scores, load_context, metrics
+from src.utils import behaviour_charts as bc
+from src.ranking.behaviour import assign_tertile, drift_scores, tertile_cuts
+from src.ranking.behaviour_runs import emotion_score, fused_scores, load_context, metrics
 from src.config import BEHAVIOUR_FIGS, BEHAVIOUR_SPEC_VERSION, SEED, TABLES
-from src.emotion_spec import load_spec
-from src.provenance import run_info
-from src.stats import holm
-from src.subgroups import group_gains, shuffled_labels, trend_tests
+from src.emotion.emotion_spec import load_spec
+from src.utils.provenance import run_info
+from src.evaluation.stats import holm
+from src.evaluation.subgroups import group_gains, shuffled_labels, trend_tests
 
 ORDER = ["low", "mid", "high", "under_10_items"]
 

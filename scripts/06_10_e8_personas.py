@@ -14,13 +14,13 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import adjusted_rand_score
 
 import _bootstrap  # noqa: F401
-from src import behaviour_charts as bc
-from src.behaviour import fit_personas, match_clusters, persona_names, window_profiles
-from src.behaviour_runs import load_context
+from src.utils import behaviour_charts as bc
+from src.ranking.behaviour import fit_personas, match_clusters, persona_names, window_profiles
+from src.ranking.behaviour_runs import load_context
 from src.config import BEHAVIOUR_FIGS, BEHAVIOUR_SPEC_VERSION, M2_NAME, M3_NAME, M3BP_NAME, RESULTS, SEED, TABLES
-from src.emotion_features import GO_EMOTIONS
-from src.emotion_spec import load_spec
-from src.subgroups import group_gains
+from src.emotion.emotion_features import GO_EMOTIONS
+from src.emotion.emotion_spec import load_spec
+from src.evaluation.subgroups import group_gains
 
 
 def user_vectors(ctx, min_items):

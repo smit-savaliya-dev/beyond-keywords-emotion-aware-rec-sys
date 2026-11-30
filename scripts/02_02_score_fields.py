@@ -16,13 +16,12 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.config import (ABSTRACT_BATCH_SIZE, ABSTRACT_MAX_LENGTH, ABSTRACT_WEIGHT, EMOTION_MODEL, GO_FEATURES,
-                        PROCESSED, TABLES, TITLE_BATCH_SIZE, TITLE_MAX_LENGTH, TITLE_WEIGHT)
-from src.emotion import (GOEMOTIONS_LABELS, SIX_CLASSES, build_emotion_table, label_corpus, load_classifier,
-                         pick_device, score_texts)
-from src.emotion_features import (combine_fields, field_texts, go_features, neutral_summary, title_share,
-                                  truncation_report)
-from src.provenance import run_info
+from src.config import (ABSTRACT_BATCH_SIZE, ABSTRACT_MAX_LENGTH, ABSTRACT_WEIGHT, EMOTION_MODEL, GO_FEATURES, PROCESSED, TABLES,
+                        TITLE_BATCH_SIZE, TITLE_MAX_LENGTH, TITLE_WEIGHT)
+from src.emotion.goemotions import (GOEMOTIONS_LABELS, SIX_CLASSES, build_emotion_table, label_corpus, load_classifier, pick_device,
+                                    score_texts)
+from src.emotion.emotion_features import combine_fields, field_texts, go_features, neutral_summary, title_share, truncation_report
+from src.utils.provenance import run_info
 
 
 def measure(news, model):

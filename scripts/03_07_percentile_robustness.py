@@ -15,13 +15,13 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.baselines import train_news_ids
-from src.click_signal import load_part_context, signal_table
+from src.models.baselines import train_news_ids
+from src.evaluation.click_signal import load_part_context, signal_table
 from src.config import PERCENTILE_MAX_DZ_CHANGE, PROCESSED, TABLES, SEED, SIGNAL_ALPHA, V2_MAIN_MEASURE
-from src.congruence import congruence_features
-from src.emotion_features import GO_EMOTIONS
-from src.emotion_v2 import ecdf_percentiles
-from src.provenance import run_info
+from src.ranking.congruence import congruence_features
+from src.emotion.emotion_features import GO_EMOTIONS
+from src.emotion.emotion_v2 import ecdf_percentiles
+from src.utils.provenance import run_info
 
 ROLES = ("", "_personal", "_otheruser", "_userspecific")
 

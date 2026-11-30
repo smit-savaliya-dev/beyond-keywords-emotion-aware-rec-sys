@@ -6,7 +6,7 @@ Reads:  results/tables/final_all_metrics.csv, final_twin_gains_all_metrics.csv, 
         emotion_v2_choice.json, story_emotion_mix.csv, semeval2007_validation.csv, emotion_signal_v2.csv,
         v7_dev_shuffled_controls.csv; src.config (history length).
 Writes: the PNGs of 1_method/, 2_data/, 4_analysis/ and 6_supporting_evidence/ listed in CHARTS (results/figures/), and the plotted
-        numbers and exact label text of each in results/figure_data/ (same folder and name, .csv). Names and colours: src/plot_style.py.
+        numbers and exact label text of each in results/figure_data/ (same folder and name, .csv). Names and colours: src/utils/plot_style.py.
         The other charts in those folders are written by 08_week9_figures, 09_combined_m7d, 10_*, 11_*, 13_* and the EDA scripts
         (index: results/figures/README.md).
 Run:    python scripts/07_final_figures.py [--out DIR]
@@ -21,10 +21,10 @@ import pandas as pd
 from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch
 
-from src import plot_style as ps
+from src.utils import plot_style as ps
 from src.config import CONGRUENCE_MAX_HISTORY, FIGURES, SUPPORT, TABLES
-from src.plot_style import (BLUE, CODE, DISPLAY, GAIN_AXIS, GREEN, GREY, INK, LIGHT, MUTED, NS, ORANGE, SETTING, SKY,
-                            VERMILION, auc_txt, gain_txt)
+from src.utils.plot_style import (BLUE, CODE, DISPLAY, GAIN_AXIS, GREEN, GREY, INK, LIGHT, MUTED, NS, ORANGE, SETTING, SKY, VERMILION,
+                                  auc_txt, gain_txt)
 
 STD, RT = "Standard", "Real-time"
 RANK8 = ["auc", "mrr", "ndcg@5", "ndcg@10", "p@5", "r@10", "hr@5", "hr@10"]

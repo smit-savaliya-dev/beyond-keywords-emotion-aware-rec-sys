@@ -9,7 +9,7 @@ environment active. Timings measured on the project laptop (2026-11-29). Rehears
 | 2 | `python scripts/demo.py headline N33828` | under 1 s | How an article gets emotion scores |
 | 3 | `python scripts/demo.py impression train-127311` | about 1 s | How Neural + emotion re-ranks one real list |
 | 4 | `python scripts/demo.py impression train-58857` | about 1 s | A second example, a reader with a short history |
-| 5 | `python -m pytest -q tests/test_metrics.py tests/test_same_day.py tests/test_demo.py` | about 5 s | The metrics and the no-leakage rules are tested |
+| 5 | `python -m pytest -q tests/unit/test_metrics.py tests/unit/test_same_day.py tests/integration/test_demo.py` | about 5 s | The metrics and the no-leakage rules are tested |
 | 6 | open `results/figures/3_results/03_auc.png` | - | The same result as a chart |
 
 Do not run the full test suite live (about 5 minutes) or any training or `--final-dev` command.

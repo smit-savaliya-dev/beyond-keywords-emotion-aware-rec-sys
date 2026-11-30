@@ -8,10 +8,11 @@ import json
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.config import M2_GRID, PROCESSED, SBERT_BATCH_SIZE, SBERT_CHECK_MIN_COSINE, SBERT_CHECK_N, SBERT_MODEL, SBERT_REVISION, SEED, TABLES
-from src.emotion import pick_device
-from src.provenance import run_info
-from src.sbert import compare_encoders, load_embeddings
+from src.config import (M2_GRID, PROCESSED, SBERT_BATCH_SIZE, SBERT_CHECK_MIN_COSINE, SBERT_CHECK_N, SBERT_MODEL, SBERT_REVISION, SEED,
+                        TABLES)
+from src.emotion.goemotions import pick_device
+from src.utils.provenance import run_info
+from src.models.sbert import compare_encoders, load_embeddings
 
 
 def main():

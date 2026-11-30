@@ -13,8 +13,8 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.behaviour import history_consistency, window_profiles
-from src.behaviour_runs import emotion_score, load_context
+from src.ranking.behaviour import history_consistency, window_profiles
+from src.ranking.behaviour_runs import emotion_score, load_context
 from src.config import GO_PCT_COLUMNS, PROCESSED, RESULTS, ROOT, TABLES
 
 TWIN, EMO = "M6_nrms", "M7d_nrms_emotion_fusion"

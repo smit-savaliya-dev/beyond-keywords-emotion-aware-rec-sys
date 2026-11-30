@@ -37,8 +37,8 @@ The week 7-10 scripts (`06_*` to `15_*`) are run by hand in order; see the READM
 | `results/figure_data/` | the numbers behind each chart, same folders and names as `results/figures/` |
 | `results/frozen/` | frozen model settings |
 | `scripts/` | numbered steps in run order (`01_*` data ... `15_*` re-ranker check) and `run_pipeline.py`, `show_results.py`, `demo.py`; helpers in `scripts/tools/`; index in its [README](../scripts/README.md) |
-| `src/` | all logic; `src/config.py` holds every constant and path; index in its [README](../src/README.md) |
-| `tests/` | one test file per module (small fakes only), checks of the final tables, figures and folder layout |
+| `src/` | all logic in `data/` (MIND preparation), `emotion/` (detection and labelling), `models/` (recommenders), `ranking/` (matching and fusion), `evaluation/` (metrics and statistics), `utils/` (shared utilities); `src/config.py` holds every setting, path and seed; index in its [README](../src/README.md) |
+| `tests/` | `unit/`: one file per module, small fakes only; `integration/`: the final tables, figures, docs links, folder layout and pipeline wiring |
 | `config/` | frozen emotion specifications (hash-locked by a test) |
 | `docs/` | this guide, the walkthrough and the decision log; `results/`, `method/`, `guides/`, `checks/`, `history/` (below) |
 | `archive/` | superseded charts and tables, the cancelled hand-labelling material and the clean-up proof records; index in its [README](../archive/README.md) |

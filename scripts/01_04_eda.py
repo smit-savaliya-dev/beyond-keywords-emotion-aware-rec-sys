@@ -6,7 +6,7 @@ Run:    python scripts/01_04_eda.py
 """
 import _bootstrap  # noqa: F401
 from src.config import DIAGNOSTICS, EDA_DATA, PROCESSED
-from src.eda import run
+from src.data.eda import run
 
 if __name__ == "__main__":
     run(PROCESSED, DIAGNOSTICS, EDA_DATA)

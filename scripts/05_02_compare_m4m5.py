@@ -11,11 +11,11 @@ import argparse
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.config import (M2_NAME, M3_NAME, M4_NAME, M4_SAME_NAME, M5_ALL_NAME, M5_CONG_NAME, M5_FAIR_NAME, M5_ITEM_NAME, M5_NAME, M5_PERM_NAME, PROCESSED,
-                        RESULTS, TABLES)
-from src.evaluate import load_truth
-from src.run_registry import load_rows
-from src.results_tables import compare_pairs, fresh_split, merge_part
+from src.config import (M2_NAME, M3_NAME, M4_NAME, M4_SAME_NAME, M5_ALL_NAME, M5_CONG_NAME, M5_FAIR_NAME, M5_ITEM_NAME, M5_NAME,
+                        M5_PERM_NAME, PROCESSED, RESULTS, TABLES)
+from src.evaluation.evaluate import load_truth
+from src.utils.run_registry import load_rows
+from src.evaluation.results_tables import compare_pairs, fresh_split, merge_part
 
 PAIRS = {"valid": [(M4_NAME, M5_NAME), (M3_NAME, M5_NAME), (M2_NAME, M4_NAME), (M5_NAME, M5_ALL_NAME), (M4_NAME, M5_FAIR_NAME), (M5_PERM_NAME, M5_NAME),
                    (M4_SAME_NAME, M5_NAME), (M4_SAME_NAME, M5_PERM_NAME), (M4_SAME_NAME, M5_CONG_NAME), (M4_SAME_NAME, M5_ITEM_NAME)],

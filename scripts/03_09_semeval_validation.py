@@ -14,10 +14,10 @@ import pandas as pd
 
 import _bootstrap  # noqa: F401
 from src.config import PROCESSED, SEMEVAL_CITATION, SEMEVAL_CUTOFF, SEMEVAL_DIR, TABLES
-from src.emotion_features import go_vad
-from src.lexicon import load_emolex, load_vad
-from src.provenance import run_info
-from src.semeval import headline_lexicon, load_semeval, rule_labels, run_validation
+from src.emotion.emotion_features import go_vad
+from src.emotion.lexicon import load_emolex, load_vad
+from src.utils.provenance import run_info
+from src.emotion.semeval import headline_lexicon, load_semeval, rule_labels, run_validation
 
 
 def main():

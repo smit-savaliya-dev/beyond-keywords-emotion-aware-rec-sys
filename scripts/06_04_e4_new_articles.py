@@ -13,15 +13,15 @@ import pandas as pd
 from scipy import stats as st
 
 import _bootstrap  # noqa: F401
-from src import behaviour_charts as bc
-from src.behaviour import exposure_bucket
-from src.behaviour_runs import exposure_table
-from src.click_signal import permute_within_groups
+from src.utils import behaviour_charts as bc
+from src.ranking.behaviour import exposure_bucket
+from src.ranking.behaviour_runs import exposure_table
+from src.evaluation.click_signal import permute_within_groups
 from src.config import BEHAVIOUR_FIGS, M0_NAME, M1_NAME, M2_NAME, M3_NAME, M4_NAME, M5_NAME, PROCESSED, RESULTS, SEED, TABLES
-from src.evaluate import load_truth
-from src.provenance import run_info
-from src.stats import holm
-from src.subgroups import group_gains, group_means, restricted_metrics, shuffled_labels
+from src.evaluation.evaluate import load_truth
+from src.utils.provenance import run_info
+from src.evaluation.stats import holm
+from src.evaluation.subgroups import group_gains, group_means, restricted_metrics, shuffled_labels
 
 MODELS = {M0_NAME: "M0 popularity", M1_NAME: "M1 TF-IDF", M2_NAME: "M2 Sentence-BERT", M3_NAME: "M3 = M2 + emotion",
           M4_NAME: "M4 LightGBM", M5_NAME: "M5 = M4 + emotion"}

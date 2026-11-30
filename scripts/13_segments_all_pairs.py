@@ -2,7 +2,7 @@
 
 Pairs: Meaning match vs Meaning + emotion (M2 vs M3b+), LightGBM vs LightGBM + emotion (M4v6_R1 vs M5v6_R1, its frozen candidate F3 on valid),
 Neural vs Neural + emotion (M6 vs M7d). Gain = per-impression AUC of the emotion model minus its twin, from the saved per-impression
-validation files (src.evaluate); per group: mean gain, 95% CI by user bootstrap, paired t-test p, dz (src.subgroups.group_gains); Holm within
+validation files (src.evaluation.evaluate); per group: mean gain, 95% CI by user bootstrap, paired t-test p, dz (src.evaluation.subgroups.group_gains); Holm within
 each pair x breakdown. Groups below 500 impressions are kept and flagged "small".
 
 Breakdowns (per impression): reader consistency tertile (cut-offs fixed on fit, behaviour_e1_meta.json), clicked category (top categories by
@@ -20,14 +20,14 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src import plot_style as ps
-from src.behaviour import assign_tertile, history_consistency, window_profiles
-from src.behaviour_runs import load_context
+from src.utils import plot_style as ps
+from src.ranking.behaviour import assign_tertile, history_consistency, window_profiles
+from src.ranking.behaviour_runs import load_context
 from src.config import FIGURES, PROCESSED, RESULTS, TABLES
-from src.run_registry import load_rows
-from src.stats import holm
-from src.subgroups import group_gains
-from src.where_it_helps import clicked_category, history_bin, top_categories
+from src.utils.run_registry import load_rows
+from src.evaluation.stats import holm
+from src.evaluation.subgroups import group_gains
+from src.evaluation.where_it_helps import clicked_category, history_bin, top_categories
 
 PAIRS = [("Meaning", "M2_sbert", "M3b_plus"), ("LightGBM", "M4v6_R1", "M5v6_R1_F3"), ("Neural", "M6_nrms", "M7d_nrms_emotion_fusion")]
 NAMES = {"Meaning": "Meaning + emotion vs Meaning match", "LightGBM": "LightGBM + emotion vs LightGBM", "Neural": "Neural + emotion vs Neural"}

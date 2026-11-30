@@ -11,15 +11,15 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src import behaviour_charts as bc
-from src.behaviour import residual_vectors
-from src.behaviour_runs import emotion_score, fused_scores, load_context, metrics
+from src.utils import behaviour_charts as bc
+from src.ranking.behaviour import residual_vectors
+from src.ranking.behaviour_runs import emotion_score, fused_scores, load_context, metrics
 from src.config import BEHAVIOUR_FIGS, BEHAVIOUR_SPEC_VERSION, LTR_FEATURE_FILE, M2_NAME, M3_NAME, PROCESSED, RESULTS, SEED, TABLES
-from src.congruence import cosine_rows, user_profiles
-from src.emotion_spec import load_spec
-from src.fusion import fuse, minmax_within
-from src.stats import holm, paired_test
-from src.subgroups import paired_family, shuffled_labels, user_bootstrap_ci, within_group_metrics
+from src.ranking.congruence import cosine_rows, user_profiles
+from src.emotion.emotion_spec import load_spec
+from src.ranking.fusion import fuse, minmax_within
+from src.evaluation.stats import holm, paired_test
+from src.evaluation.subgroups import paired_family, shuffled_labels, user_bootstrap_ci, within_group_metrics
 
 TOP = 10
 

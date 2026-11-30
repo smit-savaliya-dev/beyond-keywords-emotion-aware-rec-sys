@@ -38,7 +38,7 @@ charts: [results/figures/](results/figures/README.md) (final set; older charts i
 [docs/decisions.md](docs/decisions.md).
 
 ## Use the re-ranker
-`src/emotion_rerank.py` adds an emotion signal to any ranker's candidate list (numpy only; copy the file if you like). It is the exact
+`src/ranking/emotion_rerank.py` adds an emotion signal to any ranker's candidate list (numpy only; copy the file if you like). It is the exact
 recipe of our Meaning + emotion and Neural + emotion models (identical scores on all 30,270 validation impressions,
 `results/tables/rerank_equivalence_valid.json`). Guide, settings and when not to use it: [docs/guides/reranker.md](docs/guides/reranker.md).
 ```python
@@ -55,9 +55,9 @@ with our evidence and a minimum version for small projects.
 ## Folder map
 | Folder | What |
 |---|---|
-| `src/` | all logic (`config.py` holds every constant) |
+| `src/` | all logic: `data/` (MIND preparation), `emotion/` (detection and labelling), `models/` (recommenders), `ranking/` (matching and fusion), `evaluation/` (metrics and statistics), `utils/` (shared utilities); `config.py` holds every setting |
 | `scripts/` | numbered scripts in run order (`01` data ... `15` re-ranker check), `run_pipeline.py`, `show_results.py`, `demo.py`; helpers in `scripts/tools/` |
-| `tests/` | the test suite (no data, GPU or internet needed) |
+| `tests/` | `unit/` (one file per module, small fakes) and `integration/` (saved results, docs, pipeline wiring); no data, GPU or internet needed |
 | `config/` | frozen emotion specifications |
 | `docs/` | `START_HERE.md`, `CODE_WALKTHROUGH.md`, `decisions.md`; `results/`, `method/`, `guides/`, `checks/`, `history/` |
 | `results/tables/` | every result table (index in its README) |
@@ -187,7 +187,7 @@ Scripts `06_01` to `06_11` are run by hand in order; they read saved dev result 
 ## Regimes (plan v7)
 **R1 STANDARD (primary).** Every behavioural feature (item click-through, exposure, article age, the user's logged clicks) is computed from
 days before the scored day only, so a model never sees a click or impression from the day it ranks. This is the usual offline protocol and
-the setting in which the thesis claim is made (`src/same_day.py`, models `M4v6_R1`, `M5v6_R1`, `B0_R1`, `B1_R1`).
+the setting in which the thesis claim is made (`src/models/same_day.py`, models `M4v6_R1`, `M5v6_R1`, `B0_R1`, `B1_R1`).
 
 **R2 REAL-TIME (secondary).** Behavioural features may also use earlier clicks and impressions of the same day, as a live system would
 (models `M4v6`, `M5v6`, `B0`, `B1` of week 8). It is time-causal, but on the final test it uses earlier labels of the test day itself, so
@@ -227,7 +227,7 @@ its scores are not comparable with standard offline MIND results.
 
 ## Rules that protect the results
 - `fit` trains, `valid` (last day of train) tunes, `dev` is reported once. Never tune on dev.
-- Every model returns `imp_key, news_id, score` for all candidates and is scored through `src.evaluate`.
+- Every model returns `imp_key, news_id, score` for all candidates and is scored through `src.evaluation.evaluate`.
 - `position` in the impression table is log order. Never use it as a feature.
 - Click statistics only use earlier parts: valid is scored with fit statistics, dev with fit + valid.
 - Raw 28-label emotion scores are saved, so changing the 28 to 6 mapping never needs a re-run of the model.

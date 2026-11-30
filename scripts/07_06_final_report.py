@@ -12,13 +12,13 @@ import pandas as pd
 from scipy import stats as st
 
 import _bootstrap  # noqa: F401
-from src import behaviour_charts as bc
-from src.behaviour_runs import load_context
+from src.utils import behaviour_charts as bc
+from src.ranking.behaviour_runs import load_context
 from src.config import ARCHIVE_FIGS, BEHAVIOUR_FIGS, FROZEN_DIR, PROCESSED, RESULTS, TABLES
-from src.evaluate import load_per_impression as per
-from src.nrms_runs import RUN_DIR
-from src.stats import paired_test
-from src.subgroups import paired_family, shuffled_labels, fast_metrics
+from src.evaluation.evaluate import load_per_impression as per
+from src.models.nrms_runs import RUN_DIR
+from src.evaluation.stats import paired_test
+from src.evaluation.subgroups import paired_family, shuffled_labels, fast_metrics
 
 OUT = ARCHIVE_FIGS / "v6_improve"
 NRMS = {"M7a": "M7a_nrms_emotion_item", "M7b": "M7b_nrms_emotion_gated", "M7c": "M7c_nrms_emotion_both"}

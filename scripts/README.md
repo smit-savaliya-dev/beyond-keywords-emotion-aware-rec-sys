@@ -128,7 +128,7 @@ outside the pipeline; *tool* = helper. **Test day:** how the script touches the 
 | `12_congruence_measures_ca2.py` | CA2 congruence measures not evaluated before: dominant-emotion match and per-class affinity, as single click signals (D120). | by hand | never |
 | `13_segments_all_pairs.py` | Where does emotion help? Segment breakdown of the emotion gain for the three model pairs, on VALIDATION (14 Nov) only. Exploratory (D121). | by hand | never |
 | `14_error_analysis_m7d.py` | Error-analysis examples for the final neural pair: Neural + emotion (M7d) against Neural (M6), on VALIDATION (14 Nov) only (D122). | by hand | never |
-| `15_rerank_equivalence.py` | The reusable re-ranker (src/emotion_rerank.py) recomputes M3b+ and M7d on every VALIDATION impression and is compared with the saved scores and AUC (D125). | by hand | never |
+| `15_rerank_equivalence.py` | The reusable re-ranker (src/ranking/emotion_rerank.py) recomputes M3b+ and M7d on every VALIDATION impression and is compared with the saved scores and AUC (D125). | by hand | never |
 
 ## Tools
 

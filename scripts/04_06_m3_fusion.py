@@ -16,17 +16,17 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.baselines import load_part
-from src.click_signal import permute_within_groups
-from src.config import (GO_PCT_COLUMNS, M2_NAME, M3_K_OTHER, M3_NAME, M3_REPORT_ONLY, M3_VARIANTS, PROCESSED, RESULTS,
-                        SEED, SELECTION_METRIC, TABLES)
-from src.congruence import history_index_lists, other_user_cosine
-from src.emotion_features import GO_EMOTIONS
-from src.emotion_spec import load_spec
-from src.evaluate import attach_scores, evaluate, save_results
-from src.run_registry import append_run, check_final_dev, frozen_marker, load_frozen, pick_best, save_frozen
-from src.fusion import emotion_scores, fit_profile_pool, fuse, grid_configs, minmax_within, same_metrics, shuffled_control
-from src.provenance import run_info
+from src.models.baselines import load_part
+from src.evaluation.click_signal import permute_within_groups
+from src.config import (GO_PCT_COLUMNS, M2_NAME, M3_K_OTHER, M3_NAME, M3_REPORT_ONLY, M3_VARIANTS, PROCESSED, RESULTS, SEED,
+                        SELECTION_METRIC, TABLES)
+from src.ranking.congruence import history_index_lists, other_user_cosine
+from src.emotion.emotion_features import GO_EMOTIONS
+from src.emotion.emotion_spec import load_spec
+from src.evaluation.evaluate import attach_scores, evaluate, save_results
+from src.utils.run_registry import append_run, check_final_dev, frozen_marker, load_frozen, pick_best, save_frozen
+from src.ranking.fusion import emotion_scores, fit_profile_pool, fuse, grid_configs, minmax_within, same_metrics, shuffled_control
+from src.utils.provenance import run_info
 
 
 def load_inputs(part, processed, need_other):

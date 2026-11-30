@@ -9,7 +9,7 @@ import pandas as pd
 
 import _bootstrap  # noqa: F401
 from src.config import RESULTS, TABLES
-from src.results_tables import ladder_table
+from src.evaluation.results_tables import ladder_table
 
 
 def main():

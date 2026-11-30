@@ -15,17 +15,18 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.behaviour import exposure_bucket, history_consistency, personal_match, window_profiles
-from src.behaviour_runs import exposure_table, load_context
-from src.config import (BEHAVIOUR_SPEC_VERSION, LTR_FEATURE_FILE, LTR_GRID, LTR_IMPORTANCE_IMPRESSIONS, M4_FEATURES, M4_NAME, M5B_NAME, PROCESSED,
-                        RESULTS, SEED, TABLES)
-from src.emotion_spec import load_spec
-from src.evaluate import evaluate, load_truth, save_results
-from src.lightgbm_ranker import build_features, check_saved_scores, file_sha, fit_or_load, importance_table, load_model, save_model_copy
-from src.provenance import run_info
-from src.run_registry import append_run, check_final_dev, frozen_marker, load_frozen, save_frozen
-from src.click_signal import permute_within_groups
-from src.subgroups import paired_family
+from src.ranking.behaviour import exposure_bucket, history_consistency, personal_match, window_profiles
+from src.ranking.behaviour_runs import exposure_table, load_context
+from src.config import (BEHAVIOUR_SPEC_VERSION, LTR_FEATURE_FILE, LTR_GRID, LTR_IMPORTANCE_IMPRESSIONS, M4_FEATURES, M4_NAME, M5B_NAME,
+                        PROCESSED, RESULTS, SEED, TABLES)
+from src.emotion.emotion_spec import load_spec
+from src.evaluation.evaluate import evaluate, load_truth, save_results
+from src.models.lightgbm_ranker import (build_features, check_saved_scores, file_sha, fit_or_load, importance_table, load_model,
+                                        save_model_copy)
+from src.utils.provenance import run_info
+from src.utils.run_registry import append_run, check_final_dev, frozen_marker, load_frozen, save_frozen
+from src.evaluation.click_signal import permute_within_groups
+from src.evaluation.subgroups import paired_family
 
 NEW = ["consistency", "cong_short_personal", "exposure_bucket"]
 BUCKET_CODE = {"new": 0, "few": 1, "many": 2}
@@ -124,7 +125,7 @@ def tune(resume):
     _, sh_summary = evaluate(truth, valid[["imp_key", "news_id"]].assign(score=b_sh.predict(valid[features])))
     # permutation check: chosen seed-42 booster scored with its emotion columns permuted within impressions
     emo_cols = [f for f in features if f not in runs[ref_name][0]]
-    from src.lightgbm_ranker import shuffle_within_impressions
+    from src.models.lightgbm_ranker import shuffle_within_impressions
     valid_p = shuffle_within_impressions(valid, emo_cols, SEED)
     _, perm_summary = evaluate(truth, valid[["imp_key", "news_id"]].assign(score=chosen_boosters[0].predict(valid_p[features])))
     fam = pd.concat([fam, pd.DataFrame([{"comparison": "control: retrained on shuffled labels", "metric": "auc", "mean_b": float(sh_summary["auc"])},

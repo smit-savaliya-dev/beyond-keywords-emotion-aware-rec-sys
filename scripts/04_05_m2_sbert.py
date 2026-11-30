@@ -17,12 +17,12 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.baselines import load_part, profile_weights
+from src.models.baselines import load_part, profile_weights
 from src.config import LEAKAGE_AUC_WARN, M2_GRID, M2_NAME, PROCESSED, SBERT_MODEL, SBERT_REVISION, SELECTION_METRIC, TABLES
-from src.congruence import history_index_lists
-from src.evaluate import evaluate, save_results
-from src.run_registry import append_run, check_final_dev, frozen_marker, pick_best, save_frozen
-from src.sbert import load_embeddings, profile_cosine
+from src.ranking.congruence import history_index_lists
+from src.evaluation.evaluate import evaluate, save_results
+from src.utils.run_registry import append_run, check_final_dev, frozen_marker, pick_best, save_frozen
+from src.models.sbert import load_embeddings, profile_cosine
 
 
 def run_configs(part, processed, configs):

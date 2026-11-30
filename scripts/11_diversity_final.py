@@ -3,8 +3,8 @@
 Pairs (standard setting): Meaning match vs Meaning + emotion (M2 vs M3b+), LightGBM vs LightGBM + emotion (M4v6_R1 vs M5v6_R1, on valid its
 frozen candidate F3), Neural vs Neural + emotion (M6 vs M7d), Combined ranker vs Combined + emotion with the final neural + emotion (B0_R1 vs
 B1d at w 0.6, task A). Validation (14 Nov) is the main result; the test day (15 Nov) is a secondary, descriptive check from the SAVED test-day
-scores only. No click label of either day is read: the top 10 depends only on the scores and the tie-break order of src.evaluate (same seed,
-same impression order; checked against src.final_eval.evaluate_with_lists on valid), and every measure uses article features and the reader's
+scores only. No click label of either day is read: the top 10 depends only on the scores and the tie-break order of src.evaluation.evaluate (same seed,
+same impression order; checked against src.evaluation.final_eval.evaluate_with_lists on valid), and every measure uses article features and the reader's
 history.
 
 Per impression, each model's top 10: distinct dominant emotions and their entropy (v2b labels, as emo_div@10), distinct categories and their
@@ -26,12 +26,12 @@ import pandas as pd
 from scipy import sparse
 
 import _bootstrap  # noqa: F401
-from src import plot_style as ps
-from src.baselines import load_part
-from src.behaviour import unit_rows
+from src.utils import plot_style as ps
+from src.models.baselines import load_part
+from src.ranking.behaviour import unit_rows
 from src.config import FIGURES, GO_PCT_COLUMNS, PROCESSED, RESULTS, SEED, TABLES
-from src.congruence import history_index_lists
-from src.stats import clustered_paired_test, holm
+from src.ranking.congruence import history_index_lists
+from src.evaluation.stats import clustered_paired_test, holm
 
 TOP = 10
 NL_ = chr(10)
@@ -51,7 +51,7 @@ ANALYSIS = FIGURES / "4_analysis"
 
 
 def frame(part):
-    """Candidate rows WITHOUT click labels, in the impression order and row order of src.evaluate."""
+    """Candidate rows WITHOUT click labels, in the impression order and row order of src.evaluation.evaluate."""
     truth, groups, histories, users = load_part(part)
     d = pd.DataFrame({"imp_key": truth["imp_key"].astype(str).to_numpy(), "news_id": truth["news_id"].astype(str).to_numpy(),
                       "position": truth["position"].to_numpy(), "prof": groups})
@@ -76,7 +76,7 @@ def reader_dominant(histories, labels):
 
 
 def top10(d, scores, seed=SEED):
-    """Top 10 per impression in the tie-break order of src.evaluate: one Generator(seed), one rng.random(n) per impression in sorted
+    """Top 10 per impression in the tie-break order of src.evaluation.evaluate: one Generator(seed), one rng.random(n) per impression in sorted
     imp_key order; consecutive draws equal one long draw. -> boolean mask over the rows of d and the rank of each row."""
     rnd = np.random.default_rng(seed).random(len(d))
     imp = pd.factorize(d["imp_key"])[0]
@@ -194,14 +194,14 @@ def run_part(part):
 
 
 def check_top10(d, scores, news, lab, mine):
-    """The top 10 equals the one of src.final_eval.evaluate_with_lists (valid only; that function needs labels)."""
-    from src.evaluate import load_truth
-    from src.final_eval import evaluate_with_lists
+    """The top 10 equals the one of src.evaluation.final_eval.evaluate_with_lists (valid only; that function needs labels)."""
+    from src.evaluation.evaluate import load_truth
+    from src.evaluation.final_eval import evaluate_with_lists
     truth = load_truth("valid")
     ref, _ = evaluate_with_lists(truth, d[["imp_key", "news_id"]].assign(score=scores), news, lab)
     ref = ref.set_index("imp_key").loc[mine["imp_key"]]
-    assert np.array_equal(ref["emo_div@10"].to_numpy(), mine["emo_distinct"].to_numpy()), "top 10 differs from src.final_eval"
-    assert np.array_equal(ref["cat_div@10"].to_numpy(), mine["cat_distinct"].to_numpy()), "top 10 differs from src.final_eval"
+    assert np.array_equal(ref["emo_div@10"].to_numpy(), mine["emo_distinct"].to_numpy()), "top 10 differs from src.evaluation.final_eval"
+    assert np.array_equal(ref["cat_div@10"].to_numpy(), mine["cat_distinct"].to_numpy()), "top 10 differs from src.evaluation.final_eval"
 
 
 def measure_verdict(k, pct, sig):

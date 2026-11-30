@@ -15,14 +15,13 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.click_signal import load_part_context, permute_within_groups, signal_table
-from src.config import (CONGRUENCE_MEASURES, PROCESSED, TABLES, SEED, SIGNAL_ALPHA, SPEC_CONGRUENCE_CANDIDATES,
-                        SPEC_ITEM_CANDIDATES)
-from src.congruence import congruence_features
-from src.emotion import SIX_CLASSES
-from src.emotion_spec import replication_selection
-from src.emotion_features import GO_EMOTIONS
-from src.provenance import run_info
+from src.evaluation.click_signal import load_part_context, permute_within_groups, signal_table
+from src.config import CONGRUENCE_MEASURES, PROCESSED, TABLES, SEED, SIGNAL_ALPHA, SPEC_CONGRUENCE_CANDIDATES, SPEC_ITEM_CANDIDATES
+from src.ranking.congruence import congruence_features
+from src.emotion.goemotions import SIX_CLASSES
+from src.emotion.emotion_spec import replication_selection
+from src.emotion.emotion_features import GO_EMOTIONS
+from src.utils.provenance import run_info
 
 
 def main():

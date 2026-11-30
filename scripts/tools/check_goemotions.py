@@ -10,7 +10,7 @@ from sklearn.metrics import accuracy_score, classification_report, f1_score
 
 import _bootstrap  # noqa: F401
 from src.config import EMOTION_MAX_LENGTH, EMOTION_MODEL, RESULTS
-from src.emotion import SIX_CLASSES, collapse, load_classifier, pick_device, score_texts, single_label_gold
+from src.emotion.goemotions import SIX_CLASSES, collapse, load_classifier, pick_device, score_texts, single_label_gold
 
 
 def main():

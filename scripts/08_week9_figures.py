@@ -2,7 +2,7 @@
 
 Reads:  results/tables/final_metrics_all_models.csv, final_emotion_gains_all_metrics.csv (scripts/08_04_week9_metrics.py).
 Writes: results/figures/3_results/01_metrics_table ... 11_emotion_gain_auc and results/figures/1_method/12_metrics_explained (.png);
-        the plotted numbers of each in results/figure_data/ (same folder and name, .csv). Colours and names: src/plot_style.py
+        the plotted numbers of each in results/figure_data/ (same folder and name, .csv). Colours and names: src/utils/plot_style.py
         (FAMILY_SHADES). The week-9 copies, their README and the one-page overview were removed in the reorganisation (D117, D123).
 Run:    python scripts/08_week9_figures.py [--out DIR]
 """
@@ -17,9 +17,9 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.legend_handler import HandlerTuple
 from matplotlib.patches import FancyBboxPatch, Patch, Rectangle
 
-from src import plot_style as ps
+from src.utils import plot_style as ps
 from src.config import FIGURES, TABLES
-from src.metrics import impression_metrics
+from src.evaluation.metrics import impression_metrics
 
 INK, MUTED = ps.INK, ps.MUTED
 METRICS = ["auc", "mrr", "ndcg@5", "ndcg@10", "p@5", "r@10", "hr@5", "hr@10"]
@@ -452,7 +452,7 @@ def metrics_explained(out):
         rows.append({"metric": name, "key": k, "value": v[k], "label": lab, "explanation": text})
     d = pd.DataFrame(rows).assign(example_clicks="positions 2 and 7 of 10")
     tk = "A worked example (10 articles, clicks at positions 2 and 7) showing what AUC, MRR, nDCG@10, P@5, R@10 and HR@10 measure."
-    return write(fig, out, "1_method", "12_metrics_explained", d, tk, "computed with src/metrics.py on the example list")
+    return write(fig, out, "1_method", "12_metrics_explained", d, tk, "computed with src/evaluation/metrics.py on the example list")
 
 
 def main(out=FIGURES):

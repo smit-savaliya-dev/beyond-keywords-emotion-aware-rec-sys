@@ -11,9 +11,9 @@ from pathlib import Path
 
 import _bootstrap  # noqa: F401
 from src.config import EMOTION_MODEL, PROCESSED, SEMEVAL_CITATION, SEMEVAL_DIR, TITLE_BATCH_SIZE, TITLE_MAX_LENGTH
-from src.emotion import label_corpus, load_classifier, pick_device
-from src.provenance import run_info
-from src.semeval import load_semeval
+from src.emotion.goemotions import label_corpus, load_classifier, pick_device
+from src.utils.provenance import run_info
+from src.emotion.semeval import load_semeval
 
 
 def main():

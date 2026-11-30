@@ -15,10 +15,10 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.click_signal import ColumnValues, holm_family, load_part_impressions, permute_within_groups, signal_table
+from src.evaluation.click_signal import ColumnValues, holm_family, load_part_impressions, permute_within_groups, signal_table
 from src.config import PROCESSED, TABLES, SEED, SIGNAL_ALPHA, SIGNAL_CORE_FEATURES, SIGNAL_TOP_CATEGORIES
-from src.emotion_features import GO_EMOTIONS
-from src.provenance import run_info
+from src.emotion.emotion_features import GO_EMOTIONS
+from src.utils.provenance import run_info
 
 VARIANT_STEMS = [*GO_EMOTIONS, "neutral", "emotionality", "emotion_mass"]
 VARIANTS = {"weighted": "go_{}", "title": "go_title_{}", "abstract": "go_abs_{}"}

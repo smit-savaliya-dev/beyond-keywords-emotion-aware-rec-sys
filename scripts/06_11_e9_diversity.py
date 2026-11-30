@@ -10,12 +10,12 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src import behaviour_charts as bc
-from src.behaviour import top_k_distinct
-from src.behaviour_runs import load_context
+from src.utils import behaviour_charts as bc
+from src.ranking.behaviour import top_k_distinct
+from src.ranking.behaviour_runs import load_context
 from src.config import BEHAVIOUR_FIGS, BEHAVIOUR_SPEC_VERSION, M2_NAME, M3_NAME, M3BP_NAME, M4_NAME, M5B_NAME, PROCESSED, RESULTS, TABLES
-from src.emotion_spec import load_spec
-from src.stats import paired_test
+from src.emotion.emotion_spec import load_spec
+from src.evaluation.stats import paired_test
 
 MODELS = {M2_NAME: "M2 content only", M3_NAME: "M3 + emotion", M3BP_NAME: "M3b+ emotion", M4_NAME: "M4 LightGBM", M5B_NAME: "M5b LightGBM + emotion"}
 

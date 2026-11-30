@@ -5,7 +5,7 @@
                                                the personal emotion match, the Neural + emotion score (M7d) and the clicked article's rank
                                                before and after
   python scripts/demo.py headline <news_id>    one article: title, category, its saved emotion scores (8 emotions, percentile 0-1) and label
-  python scripts/demo.py rerank-example [imp]  the reusable re-ranker (src/emotion_rerank.py) on a 5-article toy list; with a VALIDATION
+  python scripts/demo.py rerank-example [imp]  the reusable re-ranker (src/ranking/emotion_rerank.py) on a 5-article toy list; with a VALIDATION
                                                impression key, also the Meaning + emotion preset on that list against the saved M3b+ scores
 
 Reads:  results/tables/final_metrics_all_models.csv; data/processed behaviors / impressions (valid only), news, news_emotion_features_v2,
@@ -18,10 +18,10 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.behaviour import personal_match, window_profiles
+from src.ranking.behaviour import personal_match, window_profiles
 from src.config import GO_PCT_COLUMNS, PROCESSED, RESULTS, TABLES
-from src.emotion_rerank import PRESETS, emotion_rerank
-from src.terminal_summary import final_lines
+from src.ranking.emotion_rerank import PRESETS, emotion_rerank
+from src.utils.terminal_summary import final_lines
 
 EMOTIONS = [c.replace("go_pct_", "") for c in GO_PCT_COLUMNS]
 TWIN, EMO = "M6_nrms", "M7d_nrms_emotion_fusion"

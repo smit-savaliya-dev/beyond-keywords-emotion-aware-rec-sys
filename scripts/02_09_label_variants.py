@@ -13,8 +13,8 @@ import pandas as pd
 
 import _bootstrap  # noqa: F401
 from src.config import LABEL_VARIANTS, PROCESSED, TABLES, V2_T_GRID
-from src.emotion_v2 import class_shares, intensity_table, threshold_labels
-from src.provenance import run_info
+from src.emotion.emotion_v2 import class_shares, intensity_table, threshold_labels
+from src.utils.provenance import run_info
 
 
 def main():

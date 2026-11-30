@@ -2,11 +2,11 @@
 
 No model is trained and no model is newly scored on dev: the inputs are the saved dev score files in results/scores/ (M7d's from its
 one approved run, D107). The only rebuilt score vector is Combined + emotion at the Combined twin's own valid-chosen blend weight
-(same recipe as scripts/08_03_final_metrics.py). Metrics come from src.evaluate.evaluate (src.metrics), and every per-impression
+(same recipe as scripts/08_03_final_metrics.py). Metrics come from src.evaluation.evaluate.evaluate (src.evaluation.metrics), and every per-impression
 value is checked against the saved per-impression file of the main evaluation.
 
 Gains: emotion model minus its twin on the same impressions. The gain is the difference of the two table means; its 95% CI and paired
-t-test p are clustered by user (src.stats.clustered_paired_test); Holm over all 4 pairs x 8 metrics (standard setting). The
+t-test p are clustered by user (src.evaluation.stats.clustered_paired_test); Holm over all 4 pairs x 8 metrics (standard setting). The
 real-time pair (figure 10 only) is tested separately with its own Holm family of 8.
 
 Reads:  results/tables/summary.csv (valid AUC of every version), final_all_metrics.csv (earlier same-weight blends), v7_blends_choice.json,
@@ -24,9 +24,9 @@ import pandas as pd
 
 import _bootstrap  # noqa: F401
 from src.config import RESULTS, TABLES
-from src.evaluate import evaluate, load_truth
-from src.final_eval import load_users
-from src.stats import clustered_paired_test, holm
+from src.evaluation.evaluate import evaluate, load_truth
+from src.evaluation.final_eval import load_users
+from src.evaluation.stats import clustered_paired_test, holm
 
 STD, RT = "Standard", "Real-time"
 METRICS = ["auc", "mrr", "ndcg@5", "ndcg@10", "p@5", "r@10", "hr@5", "hr@10"]

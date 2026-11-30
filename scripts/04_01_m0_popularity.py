@@ -13,10 +13,10 @@ from pathlib import Path
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.baselines import item_ctr, popularity_scores, unseen_share
+from src.models.baselines import item_ctr, popularity_scores, unseen_share
 from src.config import M0_NAME, M0_SMOOTHING_GRID, PROCESSED, TABLES, SELECTION_METRIC
-from src.evaluate import evaluate, load_truth, save_results
-from src.run_registry import append_run, check_final_dev, frozen_marker, load_rows, pick_best, save_frozen
+from src.evaluation.evaluate import evaluate, load_truth, save_results
+from src.utils.run_registry import append_run, check_final_dev, frozen_marker, load_rows, pick_best, save_frozen
 
 STATS_PARTS = {"valid": ["fit"], "dev": ["fit", "valid"]}  # click statistics only from earlier parts
 

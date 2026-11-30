@@ -12,8 +12,8 @@ import pandas as pd
 
 import _bootstrap  # noqa: F401
 from src.config import LOW_MASS_THRESHOLD, PROCESSED
-from src.emotion_features import GO_COLUMNS, go_percentiles, merge_features, variant_features
-from src.provenance import run_info, sha256_file
+from src.emotion.emotion_features import GO_COLUMNS, go_percentiles, merge_features, variant_features
+from src.utils.provenance import run_info, sha256_file
 
 INPUTS = ["news.parquet", "news_emotion_go_features.parquet", "news_emotion_raw28_title.parquet",
           "news_emotion_raw28_abstract.parquet", "news_emotion_raw28_weighted.parquet",

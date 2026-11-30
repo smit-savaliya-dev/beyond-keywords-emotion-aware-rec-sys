@@ -1,6 +1,6 @@
 # The emotion re-ranker: a guide for practitioners
 
-`src/emotion_rerank.py` is a small, stand-alone function (numpy only) that adds an emotion signal to any existing ranker. It is the exact
+`src/ranking/emotion_rerank.py` is a small, stand-alone function (numpy only) that adds an emotion signal to any existing ranker. It is the exact
 recipe of this project's Meaning + emotion (M3b+) and Neural + emotion (M7d) models, checked on every validation impression (D124-D125).
 
 ## What it does
@@ -82,7 +82,8 @@ weights) and `PRESETS["neural_plus_emotion"]` (three seed scores as a `(3, n)` a
 
 `python scripts/15_rerank_equivalence.py` recomputes both models on all 30,270 validation impressions (1,222,429 candidates): the largest
 score difference is 0.0 and every per-impression AUC is identical (mean 0.6503 for M3b+, 0.6468 for M7d;
-`results/tables/rerank_equivalence_valid.json`). `tests/test_emotion_rerank.py` repeats the check on 5,000 impressions and tests every rule above.
+`results/tables/rerank_equivalence_valid.json`). `tests/integration/test_rerank_equivalence.py` repeats the check on 5,000 impressions, and `tests/unit/test_emotion_rerank.py` tests
+every rule above.
 
 ## Licence and citation
 

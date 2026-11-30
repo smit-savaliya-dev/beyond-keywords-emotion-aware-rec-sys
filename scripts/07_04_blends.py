@@ -12,12 +12,12 @@ import numpy as np
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src import behaviour_charts as bc
-from src.behaviour_runs import emotion_score, load_context
+from src.utils import behaviour_charts as bc
+from src.ranking.behaviour_runs import emotion_score, load_context
 from src.config import ARCHIVE_FIGS, FROZEN_DIR, RESULTS, TABLES
-from src.evaluate import evaluate, save_results
-from src.run_registry import append_run
-from src.stats import paired_test
+from src.evaluation.evaluate import evaluate, save_results
+from src.utils.run_registry import append_run
+from src.evaluation.stats import paired_test
 
 GRID = [round(x, 1) for x in np.arange(0, 1.01, 0.1)]
 V_GRID = [0.0, 0.05, 0.1, 0.2, 0.3]

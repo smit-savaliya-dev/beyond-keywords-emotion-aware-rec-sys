@@ -16,9 +16,9 @@ import torch
 
 import _bootstrap  # noqa: F401
 from src.config import SEED, TABLES
-from src.evaluate import evaluate, save_results
-from src.nrms_runs import RUN_DIR, Tables, news_tables, part_data, score_part, train_run
-from src.run_registry import append_run, check_final_dev, frozen_marker, save_frozen
+from src.evaluation.evaluate import evaluate, save_results
+from src.models.nrms_runs import RUN_DIR, Tables, news_tables, part_data, score_part, train_run
+from src.utils.run_registry import append_run, check_final_dev, frozen_marker, save_frozen
 
 SEEDS = [42, 43, 44]
 MODES = {"M6": "none", "M7a": "a", "M7b": "b", "M7c": "c"}
@@ -102,7 +102,7 @@ def final_dev(models, ctrl_mode, reason):
     tokens, emb, emo, pct = news_tables()
     fit_items = np.unique(np.concatenate(part_data("fit").cands))
     perm = np.random.default_rng(SEED).permutation(len(tokens))
-    from src.nrms import NRMS
+    from src.models.nrms import NRMS
     for name in models:
         data = part_data("dev", perm=perm if name == "M7ctrl" else None)
         frozen = check_final_dev(NAMES[name], reason)
