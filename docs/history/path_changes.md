@@ -164,7 +164,8 @@ original below. Every chart's CSV moved from next to the PNG to `results/figure_
 
 ## Removed (no new place; still in git history at `cfb37f5`)
 
-Retired slide sets and the scripts that only built them, and byte-identical archive copies:
+Retired slide sets and the scripts that only built them, and `archive_v5` (39 copies kept before the week-8 redraw: 30 identical to
+charts still in `archive/figures/`, 5 identical to the removed week-6 slides, 4 earlier drafts):
 
 - `archive/figures/archive_v5` (39 files)
 - `archive/figures/present` (27 files)

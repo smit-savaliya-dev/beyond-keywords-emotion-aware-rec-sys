@@ -11,7 +11,7 @@ before and after). Charts are only moved, or rebuilt from saved tables and check
 | **A. Core** (the answer) | Final tables, final charts, frozen settings, the code that builds them, the reading guides | `final_*` tables, `3_results/`, `results/frozen/`, `src/`, pipeline, START_HERE, final_results_table, decisions |
 | **B. Support** (why the answer is right) | Checks and robustness charts, analysis tables, method and limits docs, tests, tools | shuffled-click controls, folds, not-topic, SemEval validation, congruence controls, reproducibility check |
 | **C. History** (for the record, out of the way) | Weekly reports, plans, progress log, superseded charts and tables, clean-up proofs | `docs/reports/`, plans v5-v8, `archive/` |
-| **D. Remove** (no one needs it) | Exact copies, retired slide sets and the code that only built them, dead chart code | `figures/week9/`, `figures/week10/`, `archive/figures/archive_v5/`, `05_presentation_charts.py` |
+| **D. Remove** (no one needs it) | Exact copies, retired slide sets and the code that only built them, dead chart code | `figures/week9/`, `figures/week10/`, `archive/figures/archive_v5/` (mostly copies), `05_presentation_charts.py` |
 
 ## 2. Operations
 

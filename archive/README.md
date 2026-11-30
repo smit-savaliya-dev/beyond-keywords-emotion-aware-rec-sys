@@ -27,4 +27,5 @@ Each chart in `v5_behaviour/` to `week9_superseded/` has a CSV with its plotted 
 
 Removed in the reorganisation (D123), still in git history (commit `cfb37f5`): the week-6 and week-7 slide sets (`figures/presentation/`,
 `figures/present/`) with the scripts that built them (`05_presentation_charts.py`, `06_present_charts.py`, `06_12_overview.py`), and
-`figures/archive_v5/` (byte-identical copies of other archived charts).
+`figures/archive_v5/` (39 copies kept before the week-8 redraw: 30 identical to charts still in `archive/figures/`, 5 identical to the
+removed week-6 slides, 4 earlier drafts of `1_model_scores`, `1_model_ladder`, `e7_final_comparison` and the week-7 overview).
