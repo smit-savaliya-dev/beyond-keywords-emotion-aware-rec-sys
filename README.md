@@ -28,25 +28,28 @@ Emotion gain = emotion model minus its twin on the same test-day lists; 95% CI c
 - Emotion raises AUC for every pair; of the 32 pair x metric gains tested (8 metrics), 29 are significant and positive and none is a significant loss.
 - With same-day clicks (real-time setting, secondary) emotion adds +0.0007 AUC (Holm p 0.069, not significant).
 - Readers click emotionally congruent news (2.4x click rate from the least to the most similar decile on validation), and emotion matching
-  narrows the top 10 only slightly (`docs/reports/week10_findings.md`).
+  narrows the top 10 only slightly (`docs/results/week10_findings.md`).
 - Effects are small (dz 0.02-0.05). The final LightGBM pair is below the week-6 LightGBM (0.6739) on the test day, so the claim is "emotion
-  beats its fairly tuned twin", not "emotion gives the best recommender" (`docs/final_results_table.md`, claims allowed / not allowed).
+  beats its fairly tuned twin", not "emotion gives the best recommender" (`docs/results/final_results_table.md`, claims allowed / not allowed).
 
-**More:** every model version: [docs/final_results_table.md](docs/final_results_table.md) and `results/tables/all_versions_full.csv`;
+**More:** every model version: [docs/results/final_results_table.md](docs/results/final_results_table.md) and `results/tables/all_versions_full.csv`;
 charts: [results/figures/](results/figures/README.md) (final set; older charts in `archive/figures/`); what changed from the proposal:
-[docs/changes_from_ca2.md](docs/changes_from_ca2.md); [limitations](docs/limitations.md); [ethics](docs/ethics.md); decisions D01-D118:
+[docs/method/changes_from_ca2.md](docs/method/changes_from_ca2.md); [limitations](docs/method/limitations.md); [ethics](docs/method/ethics.md); decisions D01-D123:
 [docs/decisions.md](docs/decisions.md).
 
 ## Folder map
 | Folder | What |
 |---|---|
 | `src/` | all logic (`config.py` holds every constant) |
-| `scripts/` | numbered scripts in run order (`01` data ... `11` diversity), `run_pipeline.py`, `show_results.py` |
+| `scripts/` | numbered scripts in run order (`01` data ... `14` error analysis), `run_pipeline.py`, `show_results.py`, `demo.py`; helpers in `scripts/tools/` |
 | `tests/` | the test suite (no data, GPU or internet needed) |
 | `config/` | frozen emotion specifications |
-| `docs/` | start here, walkthrough, results, decisions, plans, limitations, ethics, reports |
-| `results/tables/`, `results/figures/`, `results/frozen/` | result tables, the final chart set, frozen model settings |
-| `archive/` | older charts and tables |
+| `docs/` | `START_HERE.md`, `CODE_WALKTHROUGH.md`, `decisions.md`; `results/`, `method/`, `guides/`, `checks/`, `history/` |
+| `results/tables/` | every result table (index in its README) |
+| `results/figures/` | every final chart, PNG, in six folders: method, data, results, analysis, EDA, supporting evidence (index in its README) |
+| `results/figure_data/` | the numbers behind each chart, same folders and names |
+| `results/frozen/` | frozen model settings |
+| `archive/` | superseded charts and tables, cancelled hand-labelling material, clean-up proof records |
 | `data/` | raw and processed data (git-ignored; not redistributed) |
 
 ## Model names
@@ -58,7 +61,7 @@ charts: [results/figures/](results/figures/README.md) (final set; older charts i
 | LightGBM ranker / + emotion (real-time setting) | M4v6 / M5v6 | `07_02` |
 | Neural ranker (NRMS) / + emotion | M6_nrms / M7d_nrms_emotion_fusion | `07_03` / `09_01` |
 | Combined ranker / + emotion | B0_R1 / B1_R1 at B0_R1's blend weight | `08_02` (blends), `08_04` |
-| Earlier versions (shown as "earlier version") | M3_sbert_emotion, M7b_nrms_emotion_gated, M4/M5_lightgbm, M5b | see `docs/final_results_table.md` |
+| Earlier versions (shown as "earlier version") | M3_sbert_emotion, M7b_nrms_emotion_gated, M4/M5_lightgbm, M5b | see `docs/results/final_results_table.md` |
 
 ## The commands to know
 ```bash
@@ -145,26 +148,26 @@ For M4 and M5: `04_10_m4m5_lightgbm.py --final-dev --model M4_lightgbm`, the sam
 the saved dev results for the ladder chart. M5-all never runs on dev (D65).
 A second dev run needs `--rerun-dev "<reason>"`.
 
-**Optional:** `check_goemotions.py` (in-domain GoEmotions test, needs internet), `check_sbert_encoder.py` (our M2 embeddings vs the
+**Optional** (in `scripts/tools/`): `check_goemotions.py` (in-domain GoEmotions test, needs internet), `check_sbert_encoder.py` (our M2 embeddings vs the
 sentence-transformers package), `04_10_m4m5_lightgbm.py --tune --resume` (reuse finished runs after an interruption),
 `02_02_score_fields.py --measure / --smoke / --report`, `02_01_label_combined.py --smoke`.
 
-**Proof tools:** `snapshot_results.py --take / --check [--tag NAME]` proves a change did not alter results (tables within 1e-9, scores,
+**Proof tools** (in `scripts/tools/`): `snapshot_results.py --take / --check [--tag NAME]` proves a change did not alter results (tables within 1e-9, scores,
 boosters and figures byte for byte); `check_logic_unchanged.py --check` proves a presentation-only change left every file's syntax tree
-unchanged. Both were used for the tidy-up of `docs/cleanup_plan_v2.md` (old script names are translated there).
+unchanged. Both were used for the tidy-up of `docs/history/plans/cleanup_plan_v2.md` (old script names are translated there).
 
 ## Week 7: when does emotion help? (plan v5)
-Pre-declared in `docs/experiments_plan_v5.md`; findings in `docs/reports/week7_behaviour_findings.md`; charts in `archive/figures/v5_behaviour/`
-(`overview.png`). Scripts `06_01` to `06_12` are run by hand in order; they read saved dev result files, so they are not pipeline steps (D76).
+Pre-declared in `docs/history/plans/experiments_plan_v5.md`; findings in `docs/history/reports/week7_behaviour_findings.md`; charts in `archive/figures/v5_behaviour/`.
+Scripts `06_01` to `06_11` are run by hand in order; they read saved dev result files, so they are not pipeline steps (D76).
 `06_07_e7_m3b_plus.py` and `06_08_e7_m5b.py` have `--tune` (valid) and `--final-dev` (once).
 
 ## Weeks 8-10
-- **Week 8 (plan v6, `docs/experiments_plan_v6.md`)**: rolling-origin folds, LightGBM M4v6 / M5v6, NRMS M6 and M7a-c, blends B0 / B1
-  (`07_*` scripts; report `docs/reports/week8_improvement_findings.md`).
+- **Week 8 (plan v6, `docs/history/plans/experiments_plan_v6.md`)**: rolling-origin folds, LightGBM M4v6 / M5v6, NRMS M6 and M7a-c, blends B0 / B1
+  (`07_*` scripts; report `docs/history/reports/week8_improvement_findings.md`).
 - **Week 9 (plans v7-v8)**: the two settings (`08_01`, `08_02`), the final neural + emotion model M7d (`09_01`), and the final multi-metric
   evaluation with one pair per approach chosen on validation (`08_03`, `08_04`, `08_week9_figures`; D107-D110).
 - **Week 10**: Combined + emotion with M7d (secondary), congruence vs contrast, diversity with the final models (`09_combined_m7d`,
-  `10_congruence_contrast`, `11_diversity_final`; D111-D116; `docs/reports/week10_findings.md`).
+  `10_congruence_contrast`, `11_diversity_final`; D111-D116; `docs/results/week10_findings.md`).
 
 ## Regimes (plan v7)
 **R1 STANDARD (primary).** Every behavioural feature (item click-through, exposure, article age, the user's logged clicks) is computed from
@@ -178,7 +181,7 @@ its scores are not comparable with standard offline MIND results.
 ## How to reproduce
 1. **Environment** (Python 3.11): `python -m venv .venv`, activate it, then `pip install -r requirements-lock.txt` for the exact versions used
    (or `requirements.txt` for compatible newer ones; a clean clone with newer pandas/torch regenerated the checked tables identically,
-   see [docs/reproducibility_check.md](docs/reproducibility_check.md)). GPU: install the CUDA build of torch 2.11 (comment in the lock file).
+   see [docs/checks/reproducibility_check.md](docs/checks/reproducibility_check.md)). GPU: install the CUDA build of torch 2.11 (comment in the lock file).
 2. **Data** (not redistributed: MIND and the NRC lexicons have their own licences): put MIND-small `news.tsv` and `behaviors.tsv` in
    `data/raw/train/` and `data/raw/dev/` (or let step `01_01` download them), and the NRC files as in Setup.
 3. **Tests**: `python -m pytest -q` (no data, GPU or internet needed).
@@ -197,7 +200,12 @@ its scores are not comparable with standard offline MIND results.
    `python scripts/07_final_figures.py`. All read saved predictions only.
 9. **Week 10**: `python scripts/09_combined_m7d.py` (valid) and `--figure` (the `--test` step was run once after its freeze, D111-D112),
    `python scripts/10_congruence_contrast.py` (fit and valid only; `--profile m7d` for the robustness check),
-   `python scripts/11_diversity_final.py`. Findings: `docs/reports/week10_findings.md`.
+   `python scripts/11_diversity_final.py`. Findings: `docs/results/week10_findings.md`.
+   Final checks on fit and validation only: `12_congruence_measures_ca2.py`, `13_segments_all_pairs.py`, `14_error_analysis_m7d.py`.
+   **Every chart again, from saved tables only** (seconds to minutes, nothing is retrained or scored): `07_final_figures.py`,
+   `08_week9_figures.py`, `09_combined_m7d.py --figure`, `10_congruence_contrast.py --figures`, `10_congruence_contrast.py --profile m7d
+   --figures`, `11_diversity_final.py --figures`, `13_segments_all_pairs.py --figure`; PNGs go to `results/figures/`, their numbers to
+   `results/figure_data/`.
 10. **Dev runs** are never part of the pipeline: each model's `--final-dev` refuses to run unless its frozen settings are recorded in
    `docs/decisions.md` and it has no earlier dev run.
 

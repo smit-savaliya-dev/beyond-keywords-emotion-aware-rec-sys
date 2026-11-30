@@ -15,18 +15,18 @@ PDF before submission.)
 | Fusion formula | score = alpha x content + (1 - alpha) x emotion, alpha in 0-1 | Done: alpha x minmax(content) + (1 - alpha) x minmax(emotion) within each impression, alpha grid 0-1 on validation. M3 alpha 0.8; M3b+ 0.8; M7d 0.75 / 0.80 / 0.80 per seed | - | D53, D58, D77, D107 |
 | Congruence measures | Cosine, dominant-emotion match, KL, per-class affinity | Cosine (main), KL (variant and exploratory), valence distance (variant); dominant match and per-class affinity evaluated afterwards as single signals on fit and validation (see "Dominant match and per-class affinity" below) | Soft-probability design (no hard label as a model feature) | D11-D14, D120 |
 | Manual validation sample with Cohen's kappa | Hand-label a sample of MIND headlines, kappa vs the model | Replaced by SemEval-2007 Task 14 (1,250 human-rated headlines): kappa for label rules on trial, Spearman per emotion on test (GoEmotions valence 0.72; anger, fear, joy, sadness 0.46-0.60) | Hand labelling was cancelled; SemEval gives independent human ratings | D26, D45-D49 |
-| Lexicon as a second labeller | NRC lexicon labels next to GoEmotions | Done: NRC EmoLex and NRC VAD features as source B, checked on SemEval (NRC also passes, D49) and against GoEmotions (cross-source Spearman, `EDA/emotion_cross_source_spearman.png`) | - | D06, D07, D26, D29, D49 |
+| Lexicon as a second labeller | NRC lexicon labels next to GoEmotions | Done: NRC EmoLex and NRC VAD features as source B, checked on SemEval (NRC also passes, D49) and against GoEmotions (cross-source Spearman, `5_eda/emotion_cross_source_spearman.png`) | - | D06, D07, D26, D29, D49 |
 | Statistical tests | Paired t-test and Wilcoxon, Holm, effect sizes, seed variance | Paired t-test (user-clustered standard errors for the final tables), Holm, Cohen's dz; Wilcoxon kept as a robustness column only; 3 seeds per model and the twin's seed noise used in the selection rule | Wilcoxon gave 93 false positives out of 101 with shuffled labels here, so it is not the primary test | D09, D83, D86, D108-D109 |
 | Experiment tracking | MLflow | Not used. Every run is logged in `results/tables/runs_log.csv`, frozen settings with hashes in `results/frozen/`, decisions in `docs/decisions.md` (all in git) | Lighter, versioned with the code, and enforces one test-day run per model | D19, D72 |
-| NRMS reproduction | About 0.66 AUC (static word embeddings) / about 0.69 (language-model embeddings) | Not reached: M6 validation 0.6407 (inside the pre-declared gate), test day 0.6082 | GloVe could not be downloaded (mpnet input embeddings instead), MIND-small, training on fit days only; see `docs/nrms_reproduction_note.md` | D80, D86 |
+| NRMS reproduction | About 0.66 AUC (static word embeddings) / about 0.69 (language-model embeddings) | Not reached: M6 validation 0.6407 (inside the pre-declared gate), test day 0.6082 | GloVe could not be downloaded (mpnet input embeddings instead), MIND-small, training on fit days only; see `docs/results/nrms_reproduction_note.md` | D80, D86 |
 | Business metrics | Precision, recall and hit rate at K | Done: P@5, R@10, HR@5, HR@10 for every final model and every pair | - | D109 |
-| Counterfactual explanation | "What if the article's emotion were different" | Not done: future work. Error-analysis examples show where emotion helped and hurt (`docs/error_analysis_final.md`) | Time | - |
+| Counterfactual explanation | "What if the article's emotion were different" | Not done: future work. Error-analysis examples show where emotion helped and hurt (`docs/results/error_analysis_final.md`) | Time | - |
 | Demonstrator | A working demo application | Not built in this repository (the README links a separate platform, AURA). `scripts/demo.py` shows the ranking for one impression from saved files | Time; the thesis is about the offline evaluation | - |
 
 ## Kept as planned
 | CA2 commitment | Where it is |
 |---|---|
-| Twin pairs: every emotion model has a twin without emotion | `docs/final_results_table.md`, D109 |
+| Twin pairs: every emotion model has a twin without emotion | `docs/results/final_results_table.md`, D109 |
 | AUC primary; MRR, nDCG@5, nDCG@10, P@5, R@10, HR@5, HR@10 | `results/tables/final_metrics_all_models.csv` |
 | Paired tests, Holm, effect size (dz) | `results/tables/final_emotion_gains_all_metrics.csv`, `src/stats.py` |
 | fit / valid / test split, test once per model | `results/tables/runs_log.csv` (one test-day run per model), D19 |
@@ -60,14 +60,14 @@ the measure used by every emotion model; the two CA2 measures confirm the congru
 ## Planned but only partly done
 | CA2 commitment | Status | Note |
 |---|---|---|
-| Segmented and cold-start analysis | Done for the LightGBM pair only (`results/tables/v7_subgroups.csv`); item cold start is not testable on MIND | See `docs/limitations.md` |
+| Segmented and cold-start analysis | Done for the LightGBM pair only (`results/tables/v7_subgroups.csv`); item cold start is not testable on MIND | See `docs/method/limitations.md` |
 | Gain by article dominant emotion | Done for the first M3 vs M2 only (`results/tables/m3_where_it_helps_dev.csv`) | Not repeated for the final pairs |
-| Error analysis and explanation examples | Done for the LightGBM pair (`docs/error_analysis_final.md`) | Not for M3b+ or M7d |
+| Error analysis and explanation examples | Done for the LightGBM pair (`docs/results/error_analysis_final.md`) | Not for M3b+ or M7d |
 | NRMS reproduction | M6 reaches 0.6407 on validation (inside the pre-declared 0.63-0.66 gate) but 0.6082 on the test day, below published NRMS results | Reasons: mpnet instead of GloVe embeddings, MIND-small, training on fit days only, early stopping on one validation day |
 | Comparison with Akter et al. | Not done yet | To be written for the thesis discussion |
 
 ## Honesty notes
 - The test day was looked at again in weeks 7-10 (each model still has one test-day run); every later test-day number is labelled a
-  further look, and the rolling folds are the primary evidence for the tree models (D79, `docs/final_results_table.md`).
+  further look, and the rolling folds are the primary evidence for the tree models (D79, `docs/results/final_results_table.md`).
 - The shuffled-user control (D13) was added after seeing results, as a stricter check; both are reported, and the stricter user-specific
-  measure is the headline so personalisation is not overstated (Q01 in `docs/open_questions.md`).
+  measure is the headline so personalisation is not overstated (Q01 in `docs/history/open_questions.md`).

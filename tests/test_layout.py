@@ -1,8 +1,9 @@
-"""The project layout stays as documented: six chart folders with PNGs only, the numbers behind each chart in results/figure_data/, and
-one index (results/figures/README.md) that lists every chart."""
+"""The project layout stays as documented (D123): six chart folders with PNGs only, the numbers behind each chart in results/figure_data/,
+one index (results/figures/README.md) that lists every chart, the docs folders of START_HERE.md, and no broken link in any document."""
 import re
+import subprocess
 
-from src.config import FIGURE_DATA, FIGURES
+from src.config import FIGURE_DATA, FIGURES, ROOT
 
 FOLDERS = ["1_method", "2_data", "3_results", "4_analysis", "5_eda", "6_supporting_evidence"]
 
@@ -37,3 +38,25 @@ def test_readme_lists_every_chart_and_nothing_else():
         assert names == {p.stem for p in (FIGURES / folder).glob("*.png")}, folder
         listed |= names
     assert len(listed) == sum(1 for _ in FIGURES.rglob("*.png"))
+
+
+def test_every_relative_link_in_the_docs_resolves():
+    link = re.compile(r"\[[^\]\n]*\]\(([^)\s]+)\)")
+    files = subprocess.run(["git", "ls-files", "*.md"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    assert files
+    broken = []
+    for f in files:
+        p = ROOT / f
+        if not p.exists():
+            continue
+        for target in link.findall(p.read_text(encoding="utf-8")):
+            path = target.split("#")[0]
+            if path and not re.match(r"^[a-z]+:", target) and not (p.parent / path).exists():
+                broken.append(f"{f} -> {target}")
+    assert not broken, broken
+
+
+def test_docs_folders_hold_what_start_here_says():
+    docs = ROOT / "docs"
+    assert sorted(p.name for p in docs.iterdir() if p.is_dir()) == ["checks", "guides", "history", "method", "results"]
+    assert sorted(p.name for p in docs.iterdir() if p.is_file()) == ["CODE_WALKTHROUGH.md", "START_HERE.md", "decisions.md"]

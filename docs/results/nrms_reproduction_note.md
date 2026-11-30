@@ -1,7 +1,7 @@
 # NRMS reproduction note
 
 **Short version.** The neural ranker M6 (NRMS) reached **0.6407** validation AUC (14 Nov), inside the pre-declared reproduction gate of
-0.63-0.66 (`docs/experiments_plan_v6.md`), but **0.6082** on the test day (15 Nov). The CA2 proposal expected about **0.66** with static
+0.63-0.66 (`docs/history/plans/experiments_plan_v6.md`), but **0.6082** on the test day (15 Nov). The CA2 proposal expected about **0.66** with static
 word embeddings and about **0.69** with language-model embeddings. Neither target was reached on the test day. The emotion comparison is
 still fair, because M7d is built on the same three M6 checkpoints (its twin), but the neural pair is the weakest of the learned models.
 
@@ -36,7 +36,7 @@ about 0.03, the fixed content models (TF-IDF, Sentence-BERT) about 0.015-0.02, t
    validation shares 70.8% of its candidates with the training days, the test day only 19.4% (Q15), which hurts a model that learns item
    representations from clicked titles.
 5. **Three seeds, a fixed budget.** No hyper-parameter search beyond the declared settings (about 4-5 minutes per epoch on the available GPU,
-   `docs/experiments_plan_v6.md`).
+   `docs/history/plans/experiments_plan_v6.md`).
 
 ## What it means for the thesis
 - Report M6 as "a reproduced NRMS, below the published level", with the reasons above.

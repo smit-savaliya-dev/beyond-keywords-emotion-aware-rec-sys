@@ -248,7 +248,7 @@ SEMEVAL_REFERENCE_RULE = ("v2b", 0.05)          # kept when CIs overlap (D47)
 SEMEVAL_MIN_RHO = 0.2                           # spec confirmation (D48)
 SEMEVAL_MIN_MAIN_EMOTIONS = 3
 
-# Week-7 behaviour experiments (docs/experiments_plan_v5.md, D73-D76). Definitions live in the behaviour section of spec v5.
+# Week-7 behaviour experiments (docs/history/plans/experiments_plan_v5.md, D73-D76). Definitions live in the behaviour section of spec v5.
 BEHAVIOUR_SPEC_VERSION = 5
 BEHAVIOUR_FIGS = ARCHIVE_FIGS / "v5_behaviour"
 M3B_NAME = "M3b_adaptive_alpha"        # valid only (E1)

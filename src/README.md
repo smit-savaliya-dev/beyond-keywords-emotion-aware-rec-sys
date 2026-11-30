@@ -79,7 +79,7 @@ All logic lives here; scripts are thin wrappers. Every module has a docstring (i
 | Module | What |
 |---|---|
 | `plot_style.py` | One naming and colour scheme for every final chart (scripts/07_final_figures.py). |
-| `behaviour_charts.py` | Charts for the week-7 behaviour experiments, in the style of scripts/05_presentation_charts.py: white background, light gridlines, Okabe-Ito colours (no red or green), large fonts, a plain-language title and a one-line caption (what it shows, what to take away). |
+| `behaviour_charts.py` | Charts for the week-7 behaviour experiments, white background, light gridlines, Okabe-Ito colours (no red or green), large fonts, a plain-language title and a one-line caption (what it shows, what to take away). |
 | `results_charts.py` | The results charts for the supervisor, built from saved tables only, with captions computed from the same numbers. |
 | `story_charts.py` | The eight story charts on the data and emotion layer, in one academic style. |
 | `results_tables.py` | Summary tables built from saved per-impression results. |

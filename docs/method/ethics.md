@@ -14,11 +14,11 @@ papers on the ethics of emotion recognition and on the practical ethics of lexic
 ## Risks and what the results say about them
 | Risk | What the project found | Where |
 |---|---|---|
-| **Narrowing / filter bubbles**: matching emotions could show readers more of the same | Emotion models put slightly more of the reader's own dominant emotion in the top 10 (+0.6% to +3.1% of the twin's value) and lower emotional distance in the list; the number and entropy of distinct emotions change by less than 1%; catalogue coverage never falls | `docs/reports/week10_findings.md`, `4_analysis/diversity_final.png`, `coverage_final.png` (D114-D115) |
+| **Narrowing / filter bubbles**: matching emotions could show readers more of the same | Emotion models put slightly more of the reader's own dominant emotion in the top 10 (+0.6% to +3.1% of the twin's value) and lower emotional distance in the list; the number and entropy of distinct emotions change by less than 1%; catalogue coverage never falls | `docs/results/week10_findings.md`, `4_analysis/diversity_final.png`, `coverage_final.png` (D114-D115) |
 | **Mood loops**: readers of negative news could be pushed further into negative news | Readers with mostly negative histories click emotionally similar articles at least as often as positive readers (no sign of "mood repair"); an emotion-matching ranker would reinforce this pattern | `4_analysis/mood_repair.png` (D113, D116) |
-| **Manipulation in advertising**: emotion targeting can exploit vulnerable moments | The project does not test ads and makes no ad claim; any ad use would need consent, transparency and limits on targeting negative emotions | `docs/final_results_table.md` (claims not allowed) |
+| **Manipulation in advertising**: emotion targeting can exploit vulnerable moments | The project does not test ads and makes no ad claim; any ad use would need consent, transparency and limits on targeting negative emotions | `docs/results/final_results_table.md` (claims not allowed) |
 | **Model bias**: GoEmotions was trained on Reddit comments; lexicons encode their annotators' views | Emotion scores are validated on SemEval-2007 with moderate agreement; topic words in lexicons are not filtered (D07); scores are treated as noisy signals, never as facts about people | D07, D46-D49 |
-| **Over-claiming**: small statistical gains presented as large benefits | Effects are reported with confidence intervals, Holm correction and effect sizes, and a list of claims not allowed | `docs/final_results_table.md`, `docs/limitations.md` |
+| **Over-claiming**: small statistical gains presented as large benefits | Effects are reported with confidence intervals, Holm correction and effect sizes, and a list of claims not allowed | `docs/results/final_results_table.md`, `docs/method/limitations.md` |
 
 ## Data and licences
 - **MIND** (Microsoft News Dataset): used under its research licence; not redistributed (`data/` is git-ignored).

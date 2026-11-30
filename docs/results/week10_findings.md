@@ -1,7 +1,7 @@
 # Week-10 findings
 
 Three secondary analyses, built only from saved predictions and saved emotion / profile features (no training, no model rerun).
-Decisions: D111-D115 in `docs/decisions.md`. Figures: `results/figures/week10/` (see its README).
+Decisions: D111-D115 in `docs/decisions.md`. Figures: `results/figures/4_analysis/` (see its README).
 
 ## A. Combined + emotion with the final neural + emotion model
 

@@ -68,7 +68,6 @@ outside the pipeline; *tool* = helper. **Test day:** how the script touches the 
 | `05_03_feature_importance.py` | Where do the emotion features rank inside M5? LightGBM gain importance and mean /pred_contrib/ on seeded valid impressions (D68). | pipeline (fit / valid) | never |
 | `05_04_model_ladder.py` | Mean dev AUC with a 95% CI for every model that has run, from the saved per-impression results. | by hand | reads saved test-day results (selects nothing) |
 | `05_05_results_charts.py` | The results charts for the supervisor, from saved tables only. Reads no impression data. | pipeline (fit / valid) | never |
-| `05_presentation_charts.py` | Six simple presentation charts for slides, from saved tables only (no training, no impression data, no dev scoring). | by hand | reads saved test-day results (selects nothing) |
 
 ## 06 When does emotion help? (week 7, plan v5)
 
@@ -85,8 +84,6 @@ outside the pipeline; *tool* = helper. **Test day:** how the script touches the 
 | `06_09_e7_final_report.py` | E7 report (plan v5): paired tests of M3b+ and M5b against M2, M3, M4 and M5 on dev (Holm over the 8 pre-declared comparisons), all metrics, | by hand | reads saved test-day results (selects nothing) |
 | `06_10_e8_personas.py` | E8 (plan v5): emotional personas. k-means on users' long-term emotion profiles (fit users, k by silhouette), named by their top emotions, | by hand | reads saved test-day results (selects nothing) |
 | `06_11_e9_diversity.py` | E9 (plan v5): does emotion matching narrow what users see? Emotion diversity (distinct v2b labels) and category diversity (distinct | by hand | reads saved test-day results (selects nothing) |
-| `06_12_overview.py` | One-page contact sheet of the six most useful week-7 charts, for the professor (archive/figures/v5_behaviour/overview.png). | by hand | never |
-| `06_present_charts.py` | Presentation charts (archive/figures/present/), built only from saved result tables: no training, no dev scoring, no change to | by hand | reads saved test-day results (selects nothing) |
 
 ## 07 Fair comparison (week 8, plan v6)
 
@@ -114,7 +111,7 @@ outside the pipeline; *tool* = helper. **Test day:** how the script touches the 
 
 | Script | What | Kind | Test day |
 |---|---|---|---|
-| `09_01_nrms_v8.py` | Plan v8 (docs/experiments_plan_v8.md, D105): improving the neural ranker + emotion. Every choice on valid; dev is read only by | by hand | `--final-dev`: one test-day run per model, by hand, after freezing |
+| `09_01_nrms_v8.py` | Plan v8 (docs/history/plans/experiments_plan_v8.md, D105): improving the neural ranker + emotion. Every choice on valid; dev is read only by | by hand | `--final-dev`: one test-day run per model, by hand, after freezing |
 | `09_combined_m7d.py` | Week 10, task A (secondary result): Combined + emotion rebuilt with the final neural + emotion model (M7d). | by hand | `--test`: one read of saved test-day predictions, after a freeze commit |
 
 ## 10 Week 10 analyses
@@ -136,12 +133,14 @@ outside the pipeline; *tool* = helper. **Test day:** how the script touches the 
 
 | Script | What | Kind | Test day |
 |---|---|---|---|
-| `check_goemotions.py` | Optional in-domain check: the GoEmotions classifier plus the 28 -> 6 mapping on the GoEmotions test split. | tool | never |
-| `check_logic_unchanged.py` | Prove the tidy-up changed no logic: every .py file has the same normalised syntax tree as at the base commit. | tool | never |
-| `check_sbert_encoder.py` | Correctness check of D50: saved transformers-based embeddings vs the sentence-transformers package, on random items, both text variants. | tool | never |
+| `tools/check_goemotions.py` | Optional in-domain check: the GoEmotions classifier plus the 28 -> 6 mapping on the GoEmotions test split. | tool | never |
+| `tools/check_logic_unchanged.py` | Prove the tidy-up changed no logic: every .py file has the same normalised syntax tree as at the base commit. | tool | never |
+| `tools/check_sbert_encoder.py` | Correctness check of D50: saved transformers-based embeddings vs the sentence-transformers package, on random items, both text variants. | tool | never |
 | `demo.py` | Live demo for the presentation, from SAVED files only (no model is run, the test day is never read). Each command takes a few seconds. | tool | never |
 | `run_pipeline.py` | Whole pipeline in order, rerunning only what is out of date. Stops at the first failure. | tool | never (no test-day step is ever in the pipeline) |
 | `show_results.py` | Print a short summary of the results from saved tables. Reads no impression data, so dev is never loaded. | tool | never |
-| `snapshot_results.py` | Prove that a change did not alter results: --take stores a manifest and copies, --check compares (floats within 1e-9). | tool | never |
+| `tools/snapshot_results.py` | Prove that a change did not alter results: --take stores a manifest and copies, --check compares (floats within 1e-9). | tool | never |
 
-`_bootstrap.py` puts the repository root on the import path for every script.
+`_bootstrap.py` (and `tools/_bootstrap.py`) puts the repository root on the import path for every script.
+Scripts removed in the reorganisation (D123): `05_presentation_charts.py`, `06_present_charts.py`, `06_12_overview.py` (they only built
+retired slide sets; last version in commit `cfb37f5`).

@@ -6,7 +6,7 @@ category and two strongest emotions, the reader's profile summary (two strongest
 consistency), the personal match of the clicked article and its rank in the list, and where each model put the clicked article.
 
 Reads:  results/per_impression/{M6_nrms,M7d_nrms_emotion_fusion}__valid.parquet, results/scores/<same>__valid.parquet; data/processed (valid).
-Writes: results/tables/error_analysis_m7d_valid.csv; a new section at the end of docs/error_analysis_final.md (replaced on a rerun).
+Writes: results/tables/error_analysis_m7d_valid.csv; a new section at the end of docs/results/error_analysis_final.md (replaced on a rerun).
 Run:    python scripts/14_error_analysis_m7d.py
 """
 import numpy as np
@@ -101,7 +101,7 @@ Table: `results/tables/error_analysis_m7d_valid.csv` (`scripts/14_error_analysis
 
 def main():
     e, g = analyse()
-    path = ROOT / "docs" / "error_analysis_final.md"
+    path = ROOT / "docs" / "results" / "error_analysis_final.md"
     raw = path.read_bytes().decode("utf-8")
     eol = "\r\n" if "\r\n" in raw else "\n"
     text = raw.replace("\r\n", "\n")

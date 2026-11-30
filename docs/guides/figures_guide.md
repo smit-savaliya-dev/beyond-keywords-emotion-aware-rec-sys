@@ -19,26 +19,29 @@ Older charts are in `archive/figures/` (the week-5 story-chart guide is `archive
 | 9 | `results/figures/4_analysis/gain_by_segment_all_pairs.png` | The gain is largest when the clicked article is sad, angry or fearful and smallest for joyful articles (validation, exploratory). |
 | 10 | `results/figures/4_analysis/diversity_final.png` | The cost is small: the share of the reader's own emotion in the top 10 rises by +0.6% to +3.1%, emotion variety changes by less than 1%, coverage never falls. |
 
-Optional 11th: `results/figures/week10/combined_m7d_comparison.png` (secondary result: Combined + emotion with the final neural + emotion model).
+Optional 11th: `results/figures/3_results/combined_m7d_comparison.png` (secondary result: Combined + emotion with the final neural + emotion model).
 
-Backups for questions: `3_results/fold_evidence.png` (robustness over days), `3_results/controls.png` (no leak), `4_analysis/congruence_controls.png`
-(topic and popularity controls), `week10/congruence_profile_comparison.png` (another profile), `4_analysis/mood_repair.png`,
+Backups for questions (all in `results/figures/6_supporting_evidence/` unless named): `fold_evidence.png` (robustness over days),
+`controls.png` (no leak), `not_topic.png` (emotion is not just topic), `emotion_validation.png` (scores agree with human ratings),
+`congruence_controls.png` (topic and popularity controls), `congruence_profile_comparison.png` (another profile), `4_analysis/mood_repair.png`,
 `4_analysis/coverage_final.png`, `1_method/12_metrics_explained.png` (what each metric means).
 
 ## Every final figure by folder
 
-| Folder | Figures | Built by |
+| Folder | What it answers | Figures |
 |---|---|---|
-| `1_method/` | `pipeline`, `time_split`, `model_pairs`, `12_metrics_explained` | `07_final_figures.py`, `08_week9_figures.py` |
-| `2_data/` | `dataset_overview`, `neutral_fix`, `emotion_validation`, `emotion_match_signal` | `07_final_figures.py` |
-| `3_results/` | `01_metrics_table` ... `11_emotion_gain_auc` (the week-9 main set), `two_settings_all_metrics`, `same_day_check`, `fold_evidence`, `controls` | `08_week9_figures.py`, `07_final_figures.py` |
-| `4_analysis/` | `gain_by_consistency`, `gain_by_category`, `not_topic`, `list_quality` (earlier models; replaced by `diversity_final` for the thesis), `congruence_*`, `mood_repair`, `diversity_final`, `coverage_final`, `gain_by_segment_all_pairs` | `07_final_figures.py`, `10_*`, `11_*`, `13_*` |
-| `EDA/` | exploratory charts | `01_04`, `02_05`, `05_03` |
-| `week9/`, `week10/` | copies for the meetings, with their own READMEs | `08_week9_figures.py`, `09_*`-`11_*` |
+| `1_method/` | How the system and the test work | `pipeline`, `time_split`, `model_pairs`, `12_metrics_explained` |
+| `2_data/` | The data, and an emotion signal before any model | `dataset_overview`, `neutral_fix`, `emotion_match_signal` |
+| `3_results/` | The main result | `01_metrics_table` ... `11_emotion_gain_auc` (the week-9 main set), `combined_m7d_comparison` (secondary) |
+| `4_analysis/` | Where, for whom and at what cost | `gain_by_consistency`, `gain_by_category`, `gain_by_segment_all_pairs`, `congruence_curve`, `congruence_within_impression`, `mood_repair`, `diversity_final`, `coverage_final` |
+| `5_eda/` | Exploratory analysis | `01_part_sizes` ... `06_integrity`, `eda_overview`, `emotion_cross_source_spearman` |
+| `6_supporting_evidence/` | Is the result real? | `controls`, `fold_evidence`, `same_day_check`, `two_settings_all_metrics`, `not_topic`, `emotion_validation`, `congruence_controls`, `congruence_profile_comparison` |
+
+Which script builds each chart: `results/figures/README.md`.
 
 ## How to read the charts
 
 - One colour family per approach: Meaning (purple), LightGBM (blue), Neural (green), Combined (orange), baselines (grey). Light shade = without
   emotion, dark shade = with emotion. Grey with the words "not significant" = Holm p > 0.05.
 - Gains are the emotion model minus its twin on the same lists; 95% intervals are clustered by reader (or bootstrapped by reader).
-- Each chart has a CSV with the plotted numbers next to it (except `3_results/`, whose numbers are in `results/tables/final_*.csv`).
+- The numbers behind each chart are in `results/figure_data/` (same folder and name, `.csv`; EDA: `eda_stats.json`).

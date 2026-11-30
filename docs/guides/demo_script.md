@@ -108,4 +108,4 @@ A reader with only 10 history clicks, mostly annoyance and curiosity; the clicke
 
 ## Backup if something fails
 - The table is also in `README.md` and `results/figures/3_results/01_metrics_table.png`.
-- The two impressions are in `docs/error_analysis_final.md` (neural pair section, rows 1 and 2 of "helped most").
+- The two impressions are in `docs/results/error_analysis_final.md` (neural pair section, rows 1 and 2 of "helped most").

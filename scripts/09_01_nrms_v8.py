@@ -1,4 +1,4 @@
-"""Plan v8 (docs/experiments_plan_v8.md, D105): improving the neural ranker + emotion. Every choice on valid; dev is read only by
+"""Plan v8 (docs/history/plans/experiments_plan_v8.md, D105): improving the neural ranker + emotion. Every choice on valid; dev is read only by
 --final-dev (M7d once, approved by the student, frozen marker recorded first, D107).
 
 M7d: late fusion of each M6 seed with the personal match (M3 recipe), alpha cross-fitted over two user halves of valid.

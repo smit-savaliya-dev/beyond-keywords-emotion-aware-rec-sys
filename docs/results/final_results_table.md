@@ -9,7 +9,7 @@ MIND-small. **Valid** = 14 Nov (for M4v6 / M5v6 and the R1 models: the fold-F4 p
 is optimistic). **Dev** = 15 Nov, the final test. Dev was already seen in weeks 7 and 8, so every week-8 and v7 dev number is a further look;
 the primary evidence for the tree models is the rolling-origin folds F1-F4 (days 11-14). Gain = dev AUC of the model minus its twin
 (per-impression paired t-test); Holm p is within the declared family; dz = Cohen's dz of the per-impression differences.
-Every model has exactly one dev run in `results/tables/runs_log.csv`. Plans: `docs/experiments_plan_v6.md`, `docs/experiments_plan_v7.md`.
+Every model has exactly one dev run in `results/tables/runs_log.csv`. Plans: `docs/history/plans/experiments_plan_v6.md`, `docs/history/plans/experiments_plan_v7.md`.
 
 **Regimes.** R2 REAL-TIME: behavioural features may use earlier clicks and impressions of the same day (M4v6, M5v6, B0, B1).
 R1 STANDARD (primary, declared before results): previous days only. All other models (M0-M7) use no same-day events, so they are the same in both.

@@ -4,7 +4,7 @@
   --report     fold evidence, survival of the M4v6 gain, dev families (Holm), shuffled-label checks, subgroups, error analysis, charts
 Dev is read only from saved prediction files (a further look at dev, which was already seen in weeks 7-8). Nothing here chooses a model.
 Reads: results/tables/v7_*.csv, v6_trees_folds.csv, data/processed/ltr_v6_eval_* and ltr_v7_eval_*, saved valid/dev scores and per-impression files.
-Writes: results/tables/v7_*.csv, archive/figures/v7_final/*.png (+ a CSV per chart), docs/error_analysis_final.md (tables; summary added by hand).
+Writes: results/tables/v7_*.csv, archive/figures/v7_final/*.png (+ a CSV per chart), docs/results/error_analysis_final.md (tables; summary added by hand).
 """
 import argparse
 import importlib
@@ -289,7 +289,7 @@ SUMMARY_PLACEHOLDER
 
 Chart: `archive/figures/v7_final/error_analysis.png`. Table: `results/tables/v7_error_analysis.csv`.
 """
-    path = ROOT / "docs" / "error_analysis_final.md"
+    path = ROOT / "docs" / "results" / "error_analysis_final.md"
     if path.exists() and "SUMMARY_PLACEHOLDER" not in path.read_text(encoding="utf-8"):
         old = path.read_text(encoding="utf-8")
         summary = old.split("## Summary\n", 1)[1].split("\n## ", 1)[0].strip()
