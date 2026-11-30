@@ -9,7 +9,7 @@ Demo platform: [AURA](https://github.com/smit-savaliya-dev/aura-ai-powered-emoti
 (reading order, folder map, run order, where results live).
 
 ## Key results (test day, standard setting: previous days only)
-Source: `results/tables/final_metrics_all_models.csv` and `final_emotion_gains_all_metrics.csv` (`scripts/08_04_week9_metrics.py`, D109).
+Source: `results/tables/final_metrics_all_models.csv` and `final_emotion_gains_all_metrics.csv` (`scripts/steps/08_03_final_metrics.py`, D109).
 Emotion gain = emotion model minus its twin on the same test-day lists; 95% CI clustered by user; Holm over 4 pairs x 8 metrics.
 
 | Model | Code | AUC | nDCG@10 | MRR | HR@10 | Emotion gain in AUC (95% CI, Holm p) |
@@ -34,7 +34,7 @@ Emotion gain = emotion model minus its twin on the same test-day lists; 95% CI c
 
 **More:** every model version: [docs/results/final_results_table.md](docs/results/final_results_table.md) and `results/tables/all_versions_full.csv`;
 charts: [results/figures/](results/figures/README.md) (final set; older charts in `archive/figures/`); what changed from the proposal:
-[docs/method/changes_from_ca2.md](docs/method/changes_from_ca2.md); [limitations](docs/method/limitations.md); [ethics](docs/method/ethics.md); decisions D01-D132:
+[docs/method/changes_from_ca2.md](docs/method/changes_from_ca2.md); [limitations](docs/method/limitations.md); [ethics](docs/method/ethics.md); decisions D01-D133:
 [docs/decisions.md](docs/decisions.md).
 
 ## Use the re-ranker
@@ -56,7 +56,7 @@ with our evidence and a minimum version for small projects.
 | Folder | What |
 |---|---|
 | `src/` | all logic: `data/` (MIND preparation), `emotion/` (detection and labelling), `models/` (recommenders), `ranking/` (matching and fusion), `evaluation/` (metrics and statistics), `utils/` (shared utilities); `config.py` holds every setting |
-| `scripts/` | numbered scripts in run order (`01` data ... `11` final checks), `run_pipeline.py`, `show_results.py`, `demo.py`; helpers in `scripts/tools/` |
+| `scripts/` | the three entry points `run_pipeline.py`, `show_results.py`, `demo.py`; `steps/`: the numbered scripts in run order (`01` data ... `11` final checks); `tools/`: helpers |
 | `tests/` | `unit/` (one file per module, small fakes) and `integration/` (saved results, docs, pipeline wiring); no data, GPU or internet needed |
 | `config/` | frozen emotion specifications |
 | `docs/` | `START_HERE.md`, `CODE_WALKTHROUGH.md`, `decisions.md`; `results/`, `method/`, `guides/`, `checks/`, `history/` |
@@ -157,8 +157,8 @@ A step id is the script name without `.py`; a stage (`04`) or a step number (`04
 `04_08_where_it_helps.py` and `05_04_model_ladder.py` are not pipeline steps: they read dev results and are run once by hand (see below).
 
 **Final test (never run by the pipeline, once per model, after its settings are frozen and recorded in `docs/decisions.md`):**
-`python scripts/04_01_m0_popularity.py --final-dev`, `python scripts/04_02_m1_tfidf.py --final-dev`, then
-`python scripts/04_03_compare_baselines.py --part dev`. For M2 and M3: `04_05_m2_sbert.py --final-dev`, `04_06_m3_fusion.py --final-dev`,
+`python scripts/steps/04_01_m0_popularity.py --final-dev`, `python scripts/steps/04_02_m1_tfidf.py --final-dev`, then
+`python scripts/steps/04_03_compare_baselines.py --part dev`. For M2 and M3: `04_05_m2_sbert.py --final-dev`, `04_06_m3_fusion.py --final-dev`,
 `04_07_compare_m2m3.py --part dev`, then `04_08_where_it_helps.py` (descriptive, reads dev, so never a pipeline step).
 For M4 and M5: `04_10_m4m5_lightgbm.py --final-dev --model M4_lightgbm`, the same with `--model M5_lightgbm_emotion`,
 `05_01_m5_controls.py --final-dev --model M5_permuted_items`, the same with `--model M5_congruence_only`, `05_02_compare_m4m5.py --part dev`,
@@ -183,7 +183,7 @@ Scripts `06_01` to `06_11` are run by hand in order; they read saved dev result 
 - **Week 8 (plan v6, `docs/history/plans/experiments_plan_v6.md`)**: rolling-origin folds, LightGBM M4v6 / M5v6, NRMS M6 and M7a-c, blends B0 / B1
   (`07_*` scripts; report `docs/history/reports/week8_improvement_findings.md`).
 - **Week 9 (plans v7-v8)**: the two settings (`08_01`, `08_02`), the final neural + emotion model M7d (`09_01`), and the final multi-metric
-  evaluation with one pair per approach chosen on validation (`08_03`, `08_04`, `08_05_week9_figures`; D107-D110).
+  evaluation with one pair per approach chosen on validation (`08_03`, `08_04`, `08_04_results_figures`; D107-D110).
 - **Week 10**: Combined + emotion with M7d (secondary), congruence vs contrast, diversity with the final models (`09_02_combined_m7d`,
   `10_01_congruence_contrast`, `10_02_diversity_final`; D111-D116; `docs/results/week10_findings.md`).
 
@@ -208,22 +208,22 @@ its scores are not comparable with standard offline MIND results.
    `--force-step` the first time. Quick CPU smoke path: `python scripts/run_pipeline.py --only 01_02 01_03 01_04 04_01 04_02 --skip-tests`.
 5. **Week 7** (`06_*` scripts) and **week 8** (`07_02_trees_v6.py --build/--tune/--evaluate/--select`, `07_03_nrms.py --train/--select`,
    `07_04_blends.py`, `07_05_twin_analysis.py`, `07_06_final_report.py`): run in that order; each script's docstring lists its options.
-6. **Plan v7 (regimes)**: `python scripts/08_01_regimes.py --build`, then for each of `T1_M4cols M4v6_R1 M5v6_R1_F2 M5v6_R1_F3 M5v6_R1_F6`:
+6. **Plan v7 (regimes)**: `python scripts/steps/08_01_regimes.py --build`, then for each of `T1_M4cols M4v6_R1 M5v6_R1_F2 M5v6_R1_F3 M5v6_R1_F6`:
    `--tune NAME` and `--evaluate NAME`; then `--select` and `--controls`; record the printed frozen markers in `docs/decisions.md`;
-   `--final-dev M4v6_R1` and `--final-dev M5v6_R1` (once each); then `python scripts/08_02_regime_analysis.py --blends` and `--report`.
+   `--final-dev M4v6_R1` and `--final-dev M5v6_R1` (once each); then `python scripts/steps/08_02_regime_analysis.py --blends` and `--report`.
    About 4 CPU hours on a 2024 laptop (heavy jobs one at a time; about 12 GB RAM peak).
-7. **Plan v8 (final Neural + emotion, M7d)**: `python scripts/09_01_nrms_v8.py --fusion`, `--select`, `--freeze-m7d`, record the marker in
+7. **Plan v8 (final Neural + emotion, M7d)**: `python scripts/steps/09_01_nrms_v8.py --fusion`, `--select`, `--freeze-m7d`, record the marker in
    `docs/decisions.md`, then `--final-dev` (once). Needs the saved M6 checkpoints from `07_03_nrms.py` (GPU, about one hour per seed).
-8. **Final tables and figures (week 9)**: `python scripts/08_03_final_metrics.py`, `python scripts/08_04_week9_metrics.py` (model choice on
-   valid, `final_metrics_all_models.csv`, `final_emotion_gains_all_metrics.csv`), `python scripts/08_05_week9_figures.py` and
-   `python scripts/07_07_final_figures.py`. All read saved predictions only.
-9. **Week 10**: `python scripts/09_02_combined_m7d.py` (valid) and `--figure` (the `--test` step was run once after its freeze, D111-D112),
-   `python scripts/10_01_congruence_contrast.py` (fit and valid only; `--profile m7d` for the robustness check),
-   `python scripts/10_02_diversity_final.py`. Findings: `docs/results/week10_findings.md`.
+8. **Final tables and figures (week 9)**: `python scripts/steps/08_03_final_metrics.py` (every final model and metric, then the model choice
+   on valid, `final_metrics_all_models.csv`, `final_emotion_gains_all_metrics.csv`), `python scripts/steps/08_04_results_figures.py` and
+   `python scripts/steps/07_07_final_figures.py`. All read saved predictions only.
+9. **Week 10**: `python scripts/steps/09_02_combined_m7d.py` (valid) and `--figure` (the `--test` step was run once after its freeze, D111-D112),
+   `python scripts/steps/10_01_congruence_contrast.py` (fit and valid only; `--profile m7d` for the robustness check),
+   `python scripts/steps/10_02_diversity_final.py`. Findings: `docs/results/week10_findings.md`.
    Final checks on fit and validation only: `11_01_congruence_measures_ca2.py`, `11_02_segments_all_pairs.py`, `11_03_error_analysis_m7d.py`,
    `11_04_rerank_equivalence.py` (the reusable re-ranker against the saved M3b+ and M7d validation scores).
    **Every chart again, from saved tables only** (seconds to minutes, nothing is retrained or scored): `07_07_final_figures.py`,
-   `08_05_week9_figures.py`, `09_02_combined_m7d.py --figure`, `10_01_congruence_contrast.py --figures`, `10_01_congruence_contrast.py --profile m7d
+   `08_04_results_figures.py`, `09_02_combined_m7d.py --figure`, `10_01_congruence_contrast.py --figures`, `10_01_congruence_contrast.py --profile m7d
    --figures`, `10_02_diversity_final.py --figures`, `11_02_segments_all_pairs.py --figure`; PNGs go to `results/figures/`, their numbers to
    `results/figure_data/`.
 10. **Dev runs** are never part of the pipeline: each model's `--final-dev` refuses to run unless its frozen settings are recorded in

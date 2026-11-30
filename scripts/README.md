@@ -1,6 +1,8 @@
 # Scripts
 
-Thin scripts in run order; all logic is in `src/`. Step id = file name without `.py`. Each script's docstring lists what it reads, writes
+Entry points here: `run_pipeline.py`, `show_results.py`, `demo.py`. The numbered scripts (sections 01-11 below) are in **`steps/`**, run
+as `python scripts/steps/<name>.py`; helpers are in `tools/`. Thin scripts in run order; all logic is in `src/`. Step id = file name
+without `.py`. Each script's docstring lists what it reads, writes
 and its options. **Kind:** *pipeline* = run by `python scripts/run_pipeline.py` (fit and validation only); *by hand* = run once in order,
 outside the pipeline; *tool* = helper. **Test day:** how the script touches the test day (15 Nov), if at all.
 
@@ -103,9 +105,8 @@ outside the pipeline; *tool* = helper. **Test day:** how the script touches the 
 |---|---|---|---|
 | `08_01_regimes.py` | Plan v7, Step 1: tree models in the two regimes. R1 STANDARD = previous-days-only behavioural features (primary); R2 REAL-TIME = M4v6 / M5v6. | by hand | `--final-dev`: one test-day run per model, by hand, after freezing |
 | `08_02_regime_analysis.py` | Plan v7, Steps 1c-1f, 2, 3 and the v7 charts: R1 (previous days only, primary) vs R2 (same-day, secondary). | by hand | `--blends`: blends saved test-day predictions once (B0_R1, B1_R1); other modes read saved results |
-| `08_03_final_metrics.py` | Final multi-metric evaluation (plan v7 follow-up): every final model, many metrics, from the SAVED final dev predictions. | by hand | reads saved test-day results (selects nothing) |
-| `08_04_week9_metrics.py` | Week-9 multi-metric evaluation: one no-emotion model per approach (chosen on VALID AUC, standard setting) and its emotion twin. | by hand | reads saved test-day results (selects nothing) |
-| `08_05_week9_figures.py` | Week-9 figures: one pair per approach (chosen on valid AUC, D109), 8 metrics, emotion gains; built only from saved tables. | by hand | never |
+| `08_03_final_metrics.py` | Final multi-metric evaluation from the SAVED final dev predictions: part 1 every final model and metric; part 2 one no-emotion model per approach (chosen on VALID AUC, standard setting) and its emotion twin (`--part` runs one). | by hand | reads saved test-day results (selects nothing) |
+| `08_04_results_figures.py` | Week-9 figures: one pair per approach (chosen on valid AUC, D109), 8 metrics, emotion gains; built only from saved tables. | by hand | never |
 
 ## 09 Final neural model and Combined update (weeks 9-10)
 
@@ -143,6 +144,6 @@ outside the pipeline; *tool* = helper. **Test day:** how the script touches the 
 | `tools/check_setup.py` | Check that this computer can run the project (Python, packages, GPU, memory, disk, data and saved files), say what is missing and which run level works. | tool | never |
 | `tools/snapshot_results.py` | Prove that a change did not alter results: --take stores a manifest and copies, --check compares (floats within 1e-9). | tool | never |
 
-`_bootstrap.py` (and `tools/_bootstrap.py`) puts the repository root on the import path for every script.
+`_bootstrap.py` (and `steps/_bootstrap.py`, `tools/_bootstrap.py`) puts the repository root on the import path for every script.
 Scripts removed in the reorganisation (D123): `05_presentation_charts.py`, `06_present_charts.py`, `06_12_overview.py` (they only built
 retired slide sets; last version in commit `cfb37f5`).

@@ -24,7 +24,7 @@ from src.config import (ARCHIVED_SHEET, DIAGNOSTICS, EDA_DATA, EMOLEX_PATH, FROZ
 from src.emotion.semeval import split_files
 from src.utils.pipeline import Pipeline, Step, StepFailed, held_gpu_steps, rebuild_steps
 
-S = ROOT / "scripts"
+S = ROOT / "scripts" / "steps"                # the numbered step scripts
 P, T = PROCESSED, TABLES
 RAW_FILES = [RAW / s / f for s in ("train", "dev") for f in ("news.tsv", "behaviors.tsv")]
 NEWS, BEH, IMPS = P / "news.parquet", P / "behaviors.parquet", P / "impressions.parquet"
@@ -213,7 +213,7 @@ def build_steps(skip_official_check):
              inputs=[T / f for f in ("model_ladder.csv", "m2m3_comparison.csv", "m4m5_comparison.csv", "m3_fusion_grid_valid.csv", "m3_fusion_meta.json",
                                      "m3_where_it_helps_dev.csv", "semeval2007_validation.csv")],
              outputs=[RESULTS_FIGS / f"{n}.png" for n in RESULT_CHARTS] + [T / "results_chart_captions.json"], note="saved tables only"),
-        Step("90_show_results", [S / "show_results.py"], always=True, adoptable=False),
+        Step("90_show_results", [ROOT / "scripts" / "show_results.py"], always=True, adoptable=False),
     ]
 
 

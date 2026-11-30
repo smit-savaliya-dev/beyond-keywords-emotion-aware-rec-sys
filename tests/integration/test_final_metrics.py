@@ -1,4 +1,4 @@
-"""Final multi-metric tables (scripts/08_03_final_metrics.py, src/evaluation/final_eval.py) and the final chart set (scripts/07_07_final_figures.py)."""
+"""Final multi-metric tables (scripts/steps/08_03_final_metrics.py, src/evaluation/final_eval.py) and the final chart set (scripts/steps/07_07_final_figures.py)."""
 import importlib
 import sys
 
@@ -74,7 +74,7 @@ def test_final_auc_equals_the_existing_final_tables():
 
 
 def test_final_figures_write_every_file(tmp_path):
-    sys.path.insert(0, str(ROOT / "scripts"))
+    sys.path.insert(0, str(ROOT / "scripts" / "steps"))
     mod = importlib.import_module("07_07_final_figures")
     data, skipped = mod.main(tmp_path)
     assert skipped == []
@@ -84,8 +84,8 @@ def test_final_figures_write_every_file(tmp_path):
         assert not pd.read_csv(base.with_suffix(".csv")).empty      # a temporary --out keeps the CSV next to the chart
 
 
-def test_week9_metrics_auc_equals_the_final_results_tables():
-    """final_metrics_all_models.csv (scripts/08_04_week9_metrics.py): AUC equals the main summary (dev) for every saved model, the
+def test_final_metrics_auc_equals_the_final_results_tables():
+    """final_metrics_all_models.csv (scripts/steps/08_03_final_metrics.py): AUC equals the main summary (dev) for every saved model, the
     same-weight blend equals the earlier final table, and the gains table repeats the two model values."""
     m = pd.read_csv(TABLES / "final_metrics_all_models.csv").set_index("model")
     s = pd.read_csv(TABLES / "summary.csv")
@@ -104,9 +104,9 @@ def test_week9_metrics_auc_equals_the_final_results_tables():
     assert not m["display_name"].str.contains(r"\bM\d|v6|_", regex=True).any()
 
 
-def test_week9_figures_write_every_file_with_names_not_codes(tmp_path):
-    sys.path.insert(0, str(ROOT / "scripts"))
-    mod = importlib.import_module("08_05_week9_figures")
+def test_results_figures_write_every_file_with_names_not_codes(tmp_path):
+    sys.path.insert(0, str(ROOT / "scripts" / "steps"))
+    mod = importlib.import_module("08_04_results_figures")
     created = mod.main(tmp_path)
     assert len(created) == 12                                      # the overview is retired (D117)
     assert not (tmp_path / "week9").exists() and not (tmp_path / "README.md").exists()
@@ -124,8 +124,8 @@ def test_week9_figures_write_every_file_with_names_not_codes(tmp_path):
 def test_one_display_name_never_means_two_models():
     """src/plot_style.DISPLAY and the week-9 table names (08_04) agree: a name used for a final model is not given to another model (D118)."""
     from src.utils import plot_style as ps
-    sys.path.insert(0, str(ROOT / "scripts"))
-    week9 = importlib.import_module("08_04_week9_metrics").DISPLAY
+    sys.path.insert(0, str(ROOT / "scripts" / "steps"))
+    week9 = importlib.import_module("08_03_final_metrics").DISPLAY
     same = [{"M4v6_R1", "M4v6"}, {"M5v6_R1", "M5v6"}, {"B0_R1", "B0"}, {"B1_R1_same_weight", "B1_same_weight", "B1"}]
     for code, name in week9.items():
         allowed = next((s for s in same if code in s), {code})

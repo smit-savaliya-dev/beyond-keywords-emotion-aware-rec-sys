@@ -37,7 +37,7 @@ The week 7-10 scripts (`06_*` to `11_*`) are run by hand in order; see the READM
 | `results/figures/` | **every final chart** (PNG) in six folders: `1_method`, `2_data`, `3_results`, `4_analysis`, `5_eda`, `6_supporting_evidence`; index in its [README](../results/figures/README.md) |
 | `results/figure_data/` | the numbers behind each chart, same folders and names as `results/figures/` |
 | `results/frozen/` | frozen model settings |
-| `scripts/` | numbered steps in run order (`01_*` data ... `11_*` final checks) and `run_pipeline.py`, `show_results.py`, `demo.py`; helpers in `scripts/tools/`; index in its [README](../scripts/README.md) |
+| `scripts/` | entry points `run_pipeline.py`, `show_results.py`, `demo.py`; `steps/`: the numbered steps in run order (`01_*` data ... `11_*` final checks); `tools/`: helpers; index in its [README](../scripts/README.md) |
 | `src/` | all logic in `data/` (MIND preparation), `emotion/` (detection and labelling), `models/` (recommenders), `ranking/` (matching and fusion), `evaluation/` (metrics and statistics), `utils/` (shared utilities); `src/config.py` holds every setting, path and seed; index in its [README](../src/README.md) |
 | `tests/` | `unit/`: one file per module, small fakes only; `integration/`: the final tables, figures, docs links, folder layout and pipeline wiring |
 | `config/` | frozen emotion specifications (hash-locked by a test) |
@@ -56,7 +56,7 @@ The week 7-10 scripts (`06_*` to `11_*`) are run by hand in order; see the READM
    [configuration_manual_notes.md](guides/configuration_manual_notes.md) (install, data, run levels, troubleshooting).
    For other projects: [evaluation_checklist.md](guides/evaluation_checklist.md) (eight checks with our evidence) and [reranker.md](guides/reranker.md)
    (the reusable emotion re-ranker).
-5. [decisions.md](decisions.md): every decision, with alternatives and evidence (D01-D132).
+5. [decisions.md](decisions.md): every decision, with alternatives and evidence (D01-D133).
 6. **Checks** (`docs/checks/`): [reproducibility_check.md](checks/reproducibility_check.md), [final_audit_report.md](checks/final_audit_report.md).
 7. **History** (`docs/history/`): [progress.md](history/progress.md), [open_questions.md](history/open_questions.md), the plans
    (`history/plans/`: experiments plans v5-v8, clean-up plans with old-to-new script names, audit v6), the weekly reports (`history/reports/`),

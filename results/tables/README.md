@@ -6,7 +6,7 @@ Every table here is read by code, a test or a document. File names start with th
 ## Start with these
 | File | What |
 |---|---|
-| `final_metrics_all_models.csv` | **The final models x 8 metrics** on the test day, both settings (`scripts/08_04_week9_metrics.py`) |
+| `final_metrics_all_models.csv` | **The final models x 8 metrics** on the test day, both settings (`scripts/steps/08_03_final_metrics.py`) |
 | `final_emotion_gains_all_metrics.csv` | **Emotion model minus its twin**, 8 metrics, user-clustered 95% CI, p, Holm p, dz |
 | `final_model_choice_valid.csv` | How the final pair per approach was chosen on validation AUC (D109) |
 | `all_versions_full.csv` | Every model version with validation and test-day AUC, nDCG@10, MRR |

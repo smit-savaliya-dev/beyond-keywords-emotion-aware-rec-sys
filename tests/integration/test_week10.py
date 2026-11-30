@@ -64,7 +64,7 @@ def test_combined_m7d_figure_labels_equal_their_csv():
 
 # ------------------------------------------------------------------------------------------------------------------------- task B
 def test_congruence_uses_no_test_day_and_cuts_come_from_fit():
-    src = (ROOT / "scripts" / "10_01_congruence_contrast.py").read_text(encoding="utf-8")
+    src = (ROOT / "scripts" / "steps" / "10_01_congruence_contrast.py").read_text(encoding="utf-8")
     assert '"dev"' not in src and "'dev'" not in src and "load_truth" not in src
     for name in ("deciles", "controls", "within_impression", "mood_repair", "summary"):
         assert set(pd.read_csv(TABLES / f"congruence_vs_contrast_{name}.csv")["part"]) == {"fit", "valid"}
@@ -106,7 +106,7 @@ def test_diversity_tables_cover_every_pair_and_measure():
 
 
 def test_diversity_reads_no_click_label():
-    src = (ROOT / "scripts" / "10_02_diversity_final.py").read_text(encoding="utf-8")
+    src = (ROOT / "scripts" / "steps" / "10_02_diversity_final.py").read_text(encoding="utf-8")
     body = src.split("def check_top10", 1)[0]          # check_top10 reads valid labels only, to compare with src.evaluation.final_eval
     assert '"label"' not in body and "load_truth" not in body
 
@@ -137,7 +137,7 @@ def test_congruence_m7d_profile_robustness_is_new_files_only():
 
 
 def test_ca2_congruence_measures_fit_valid_only_and_controls_at_chance():
-    src = (ROOT / "scripts" / "11_01_congruence_measures_ca2.py").read_text(encoding="utf-8")
+    src = (ROOT / "scripts" / "steps" / "11_01_congruence_measures_ca2.py").read_text(encoding="utf-8")
     assert '"dev"' not in src and "load_truth" not in src
     t = pd.read_csv(TABLES / "congruence_measures_ca2.csv")
     assert set(t["part"]) == {"fit", "valid"} and t.groupby(["part", "clicks"]).size().eq(5).all()
@@ -146,7 +146,7 @@ def test_ca2_congruence_measures_fit_valid_only_and_controls_at_chance():
 
 
 def test_segments_all_pairs_are_validation_only_and_labels_match():
-    src = (ROOT / "scripts" / "11_02_segments_all_pairs.py").read_text(encoding="utf-8")
+    src = (ROOT / "scripts" / "steps" / "11_02_segments_all_pairs.py").read_text(encoding="utf-8")
     assert '"dev"' not in src and "__dev" not in src
     t = pd.read_csv(TABLES / "segments_all_pairs_valid.csv")
     assert set(t["part"]) == {"valid"} and set(t["approach"]) == {"Meaning", "LightGBM", "Neural"}

@@ -8,12 +8,12 @@ Superseded material, kept for the record. Nothing here is read by the final resu
 | Folder | What | Built by |
 |---|---|---|
 | `figures/v1_signal/` | The first click-signal, congruence and threshold charts (spec v1), replaced by the week-5 story charts | earlier versions of `03_01`, `03_02`, `02_06` |
-| `figures/basic/` | The 8 week-5 story charts (emotion mix, neutral share, congruence effects); guide: `GUIDE.md` | `scripts/03_08_story_charts.py` (pipeline) |
-| `figures/results/` | The 6 week-6 results charts (model ladder M0-M5, M3 gain, alpha curve, where M3 helps, SemEval) and the feature importance of the earlier M5 | `scripts/05_05_results_charts.py`, `05_03_feature_importance.py` (pipeline) |
+| `figures/basic/` | The 8 week-5 story charts (emotion mix, neutral share, congruence effects); guide: `GUIDE.md` | `scripts/steps/03_08_story_charts.py` (pipeline) |
+| `figures/results/` | The 6 week-6 results charts (model ladder M0-M5, M3 gain, alpha curve, where M3 helps, SemEval) and the feature importance of the earlier M5 | `scripts/steps/05_05_results_charts.py`, `05_03_feature_importance.py` (pipeline) |
 | `figures/v5_behaviour/` | Week-7 charts (plan v5, experiments E1-E9) | `scripts/06_*` |
 | `figures/v6_improve/` | Week-8 charts (folds, NRMS, blends, twin analysis) | `scripts/07_00` - `07_06` |
-| `figures/v7_final/` | Plan v7 charts (two settings, subgroups, error analysis) | `scripts/08_02_regime_analysis.py` |
-| `figures/week9_superseded/` | First final-set charts replaced by the week-9 set (D110, D119), and `list_quality` (earlier models, replaced by `diversity_final`, D114) | `scripts/07_07_final_figures.py` as of commit `cfb37f5` (their code was removed in the reorganisation, D123) |
+| `figures/v7_final/` | Plan v7 charts (two settings, subgroups, error analysis) | `scripts/steps/08_02_regime_analysis.py` |
+| `figures/week9_superseded/` | First final-set charts replaced by the week-9 set (D110, D119), and `list_quality` (earlier models, replaced by `diversity_final`, D114) | `scripts/steps/07_07_final_figures.py` as of commit `cfb37f5` (their code was removed in the reorganisation, D123) |
 
 Each chart in `v5_behaviour/` to `week9_superseded/` has a CSV with its plotted numbers next to it.
 

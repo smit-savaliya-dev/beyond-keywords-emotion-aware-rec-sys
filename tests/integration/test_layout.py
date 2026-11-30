@@ -80,3 +80,11 @@ def test_no_source_file_is_git_ignored():
     files = [str(p.relative_to(ROOT)) for d in ("src", "scripts", "tests") for p in (ROOT / d).rglob("*.py") if "__pycache__" not in p.parts]
     out = subprocess.run(["git", "check-ignore", "--no-index", *files], cwd=ROOT, capture_output=True, text=True).stdout.split()
     assert not out, out
+
+
+def test_scripts_hold_the_entry_points_and_the_numbered_steps_in_steps():
+    scripts = ROOT / "scripts"
+    assert sorted(p.name for p in scripts.glob("*.py")) == ["_bootstrap.py", "demo.py", "run_pipeline.py", "show_results.py"]
+    steps = {p.name for p in (scripts / "steps").glob("*.py")}
+    assert "_bootstrap.py" in steps
+    assert all(re.match(r"^\d\d_\d\d_[a-z0-9_]+\.py$", s) for s in steps - {"_bootstrap.py"}), sorted(steps)

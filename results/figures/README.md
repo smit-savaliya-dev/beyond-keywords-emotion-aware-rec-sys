@@ -17,7 +17,7 @@ talk, in order: `docs/guides/figures_guide.md`.
 
 ## 1_method
 
-Built by `scripts/07_07_final_figures.py` (`12_metrics_explained`: `scripts/08_05_week9_figures.py`).
+Built by `scripts/steps/07_07_final_figures.py` (`12_metrics_explained`: `scripts/steps/08_04_results_figures.py`).
 
 | Chart | Takeaway |
 |---|---|
@@ -28,7 +28,7 @@ Built by `scripts/07_07_final_figures.py` (`12_metrics_explained`: `scripts/08_0
 
 ## 2_data
 
-Built by `scripts/07_07_final_figures.py`.
+Built by `scripts/steps/07_07_final_figures.py`.
 
 | Chart | Takeaway |
 |---|---|
@@ -38,8 +38,8 @@ Built by `scripts/07_07_final_figures.py`.
 
 ## 3_results
 
-Test day, standard setting, one pair per approach chosen on validation AUC (D109). Built by `scripts/08_05_week9_figures.py`
-(`combined_m7d_comparison`: `scripts/09_02_combined_m7d.py --figure`).
+Test day, standard setting, one pair per approach chosen on validation AUC (D109). Built by `scripts/steps/08_04_results_figures.py`
+(`combined_m7d_comparison`: `scripts/steps/09_02_combined_m7d.py --figure`).
 
 | Chart | Takeaway |
 |---|---|

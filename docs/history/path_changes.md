@@ -292,3 +292,13 @@ Every numbered script is now `<stage>_<step>_<what>.py`; the words (and week num
 | `scripts/13_segments_all_pairs.py` | `scripts/11_02_segments_all_pairs.py` |
 | `scripts/14_error_analysis_m7d.py` | `scripts/11_03_error_analysis_m7d.py` |
 | `scripts/15_rerank_equivalence.py` | `scripts/11_04_rerank_equivalence.py` |
+
+## Metrics scripts merged, week9 dropped from names, steps in scripts/steps/ (D133)
+
+| Old | New |
+|---|---|
+| `scripts/08_03_final_metrics.py` + `scripts/08_04_week9_metrics.py` | `scripts/steps/08_03_final_metrics.py` (part 1 and part 2; `--part` runs one) |
+| `scripts/08_05_week9_figures.py` | `scripts/steps/08_04_results_figures.py` |
+| `scripts/<NN_NN_name>.py` (all 69 numbered scripts) | `scripts/steps/<NN_NN_name>.py` |
+
+`run_pipeline.py`, `show_results.py`, `demo.py` and `tools/` stay in `scripts/`.

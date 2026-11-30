@@ -14,7 +14,7 @@ the repository. Times are from that laptop (Windows 11, Python 3.11.9, 25 GB RAM
 | GPU | optional; a CUDA GPU makes the emotion scoring, Sentence-BERT encoding and NRMS steps practical (used: RTX 3050 6 GB, CUDA 12.8 build of torch) | `requirements.txt` header |
 | Disk | repository 29 MB; level 2 adds about 0.3 GB (MIND-small 0.2 GB + prepared tables); the full pipeline needs about 35 GB (`data/processed` 31 GB, saved predictions 1.1 GB, NRC 0.1 GB) | measured with `du` |
 | Internet | downloads MIND-small, SemEval-2007 and two Hugging Face models (`SamLowe/roberta-base-go_emotions`, `sentence-transformers/all-mpnet-base-v2`) | `src/config.py` |
-| Other software | Git; `curl` for step `01_05` (built into Windows 10+) | `scripts/01_05_download_semeval.py` |
+| Other software | Git; `curl` for step `01_05` (built into Windows 10+) | `scripts/steps/01_05_download_semeval.py` |
 
 ## Install
 

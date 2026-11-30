@@ -20,7 +20,7 @@ def find_split_dir(split, raw=RAW):
     """Folder of one MIND split (the one that holds behaviors.tsv); raises if the download is missing."""
     hits = sorted((raw / split).rglob("behaviors.tsv"))
     if not hits:
-        raise FileNotFoundError(f"No behaviors.tsv under {raw / split}. Run scripts/01_01_download_mind.py first.")
+        raise FileNotFoundError(f"No behaviors.tsv under {raw / split}. Run scripts/steps/01_01_download_mind.py first.")
     return hits[0].parent
 
 

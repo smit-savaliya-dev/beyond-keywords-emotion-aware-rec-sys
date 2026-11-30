@@ -74,13 +74,13 @@ weights) and `PRESETS["neural_plus_emotion"]` (three seed scores as a `(3, n)` a
 
 - **Emotion vectors per article**: any fixed-length, non-negative emotion scores, e.g. GoEmotions probabilities. Ours are the 8
   `go_pct_*` columns of `news_emotion_features_v2.parquet`: GoEmotions scores of title and abstract, weighted and turned into percentiles
-  (`scripts/02_02_score_fields.py`, `02_07_v2_grid.py`, `02_08_v2_features.py`; validated on SemEval-2007, `scripts/03_09_semeval_validation.py`).
+  (`scripts/steps/02_02_score_fields.py`, `02_07_v2_grid.py`, `02_08_v2_features.py`; validated on SemEval-2007, `scripts/steps/03_09_semeval_validation.py`).
 - **The reader's click history**: the articles they clicked before, oldest first (articles without an emotion vector are left out).
 - **The catalogue mean** of the emotion vectors (if omitted, the mean of the candidate list is used, which our models did not do).
 
 ## Proof that it is our models
 
-`python scripts/11_04_rerank_equivalence.py` recomputes both models on all 30,270 validation impressions (1,222,429 candidates): the largest
+`python scripts/steps/11_04_rerank_equivalence.py` recomputes both models on all 30,270 validation impressions (1,222,429 candidates): the largest
 score difference is 0.0 and every per-impression AUC is identical (mean 0.6503 for M3b+, 0.6468 for M7d;
 `results/tables/rerank_equivalence_valid.json`). `tests/integration/test_rerank_equivalence.py` repeats the check on 5,000 impressions, and `tests/unit/test_emotion_rerank.py` tests
 every rule above.

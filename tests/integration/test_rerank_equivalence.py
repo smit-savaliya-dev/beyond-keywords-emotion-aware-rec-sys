@@ -41,8 +41,8 @@ def valid_ctx():
 @pytest.mark.skipif(not HAS_DATA, reason="needs data/processed and the saved validation scores")
 @pytest.mark.parametrize("model", ["M3b_plus", "M7d_nrms_emotion_fusion"])
 def test_presets_reproduce_the_saved_validation_scores_exactly(valid_ctx, model):
-    """5,000 random validation impressions (seed 42); the full run over all 30,270 is scripts/11_04_rerank_equivalence.py."""
-    sys.path.insert(0, str(ROOT / "scripts"))
+    """5,000 random validation impressions (seed 42); the full run over all 30,270 is scripts/steps/11_04_rerank_equivalence.py."""
+    sys.path.insert(0, str(ROOT / "scripts" / "steps"))
     eq = importlib.import_module("11_04_rerank_equivalence")
     n_imps = int(valid_ctx.imp_codes.max()) + 1
     sample = np.sort(np.random.default_rng(42).choice(n_imps, 5000, replace=False))

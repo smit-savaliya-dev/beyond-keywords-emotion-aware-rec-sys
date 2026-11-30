@@ -22,7 +22,7 @@ on validation it was lower (0.6745 vs 0.6762), so the pre-declared validation ru
 seeing the test day would have been selection on the test set. Its own emotion twin also lost on the test day (-0.0030, D71). Before the
 week-8 audit the twins were NOT equal: Meaning match had 4 settings tried and Meaning + emotion 44 (`docs/history/plans/audit_v6.md`, section e).
 
-**Code.** `scripts/08_04_week9_metrics.py` (choice on validation, gains); `scripts/07_02_trees_v6.py` and `src/ltr_v6.search_space` (same
+**Code.** `scripts/steps/08_03_final_metrics.py` (choice on validation, gains); `scripts/steps/07_02_trees_v6.py` and `src/ltr_v6.search_space` (same
 Optuna budget for both twins); `src/stats.clustered_paired_test`.
 
 **Minimum version.** Train A and A + signal with identical settings and seeds.
@@ -43,7 +43,7 @@ test day. The audit found why: 70.8% of validation candidate rows were articles 
 With rolling folds, the final standard-setting LightGBM gain is positive on all four folds (+0.0129, +0.0052, +0.0049, +0.0050) against a
 twin seed noise of SD 0.0021; the real-time gain stays near noise (+0.0036, +0.0011, -0.0006, +0.0007).
 
-**Code.** `src/ltr_v6.fold_masks`, `FOLDS`; `scripts/07_00_audit.py` (`overlap`); `scripts/08_02_regime_analysis.py` (fold evidence).
+**Code.** `src/ltr_v6.fold_masks`, `FOLDS`; `scripts/steps/07_00_audit.py` (`overlap`); `scripts/steps/08_02_regime_analysis.py` (fold evidence).
 
 **Minimum version.** Hold out at least three later days, not one.
 Train on the days before each.
@@ -63,7 +63,7 @@ results quietly use them.
 alone scores 0.647 vs 0.557 on validation. Emotion adds +0.0051 AUC in the standard setting (significant) but +0.0007 in the real-time one
 (Holm p 0.069, not significant).
 
-**Code.** `src/models/same_day.py` (`prev_day_features`, `same_day_columns`); `scripts/08_01_regimes.py`.
+**Code.** `src/models/same_day.py` (`prev_day_features`, `same_day_columns`); `scripts/steps/08_01_regimes.py`.
 
 **Minimum version.** List every feature that uses clicks or impressions.
 Rebuild them from previous days only and rerun.
@@ -85,7 +85,7 @@ on validation but -0.0030 on the test day; on validation the gain was +0.0145 on
 unseen ones (D69, D71). 18.4% of that model's contribution came from raw item emotion columns. The final LightGBM + emotion uses
 reader-relative emotion features and gains +0.0051 on the test day.
 
-**Code.** `scripts/05_01_m5_controls.py` (`with_permuted`: the item-swap control); `src/behaviour.personal_match` (reader-relative match).
+**Code.** `scripts/steps/05_01_m5_controls.py` (`with_permuted`: the item-swap control); `src/behaviour.personal_match` (reader-relative match).
 
 **Minimum version.** Count distinct values of each new item feature.
 Swap item vectors between items and retrain: if the gain stays, it is identity.
@@ -105,7 +105,7 @@ across items. (3) For descriptive analyses, compare with shuffled clicks, not wi
 shuffled, Neural + emotion falls to the plain neural level on validation (0.6407 vs 0.6407; real emotion 0.6468). In the congruence
 analysis, the clicked article is the more similar one in 63.2% of validation lists, against 50.8% with shuffled clicks.
 
-**Code.** `src/subgroups.shuffled_labels`; `src/click_signal.permute_within_groups`; `scripts/09_01_nrms_v8.py` (`control_perm`).
+**Code.** `src/subgroups.shuffled_labels`; `src/click_signal.permute_within_groups`; `scripts/steps/09_01_nrms_v8.py` (`control_perm`).
 
 **Minimum version.** Shuffle clicks within each list: AUC must be about 0.50.
 Shuffle the signal across items: the gain must vanish.
@@ -164,7 +164,7 @@ exploratory and correct them within their own family.
 variants M7a-c and M7e (validation 0.6431-0.6437, below the final 0.6468) and M7f (0.6084, below the plain neural 0.6407). The segment
 breakdown is labelled "exploratory; Holm within each pair x breakdown".
 
-**Code.** `src/run_registry.append_run` (`results/tables/runs_log.csv`); `scripts/08_04_week9_metrics.py` (`all_versions_full.csv`).
+**Code.** `src/run_registry.append_run` (`results/tables/runs_log.csv`); `scripts/steps/08_03_final_metrics.py` (`all_versions_full.csv`).
 
 **Minimum version.** Log every run.
 Publish all versions, not only the best.
