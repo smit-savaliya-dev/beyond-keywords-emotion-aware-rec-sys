@@ -66,6 +66,11 @@ def evaluate(truth, scores, ks=K_VALUES, seed=SEED):
     return per_imp, per_imp.drop(columns="imp_key").mean()
 
 
+def load_per_impression(model, part, results=RESULTS):
+    """The saved per-impression metrics of one model and part (written by save_results)."""
+    return pd.read_parquet(results / "per_impression" / f"{model}__{part}.parquet")
+
+
 def save_results(model, part, scores, per_imp, summary, results=RESULTS):
     """Write scores, per-impression metrics and the summary row of one model and part."""
     for sub in ("scores", "per_impression", "tables"):

@@ -176,7 +176,6 @@ def show(df):
 
 # ---------------------------------------------------------------------------------------------------------------------------- figure
 def figure():
-    import matplotlib.pyplot as plt  # noqa: F401
     v, t = pd.read_csv(TABLES / "combined_m7d_valid.csv"), pd.read_csv(TABLES / "combined_m7d_test.csv")
     both = pd.concat([v, t], ignore_index=True)
     models = ["B0_R1", "B1_R1_same_weight", "B1d_R1_same_weight"]

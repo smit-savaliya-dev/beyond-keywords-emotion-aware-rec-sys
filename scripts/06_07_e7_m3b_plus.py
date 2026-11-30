@@ -17,7 +17,7 @@ import pandas as pd
 import _bootstrap  # noqa: F401
 from src.behaviour import assign_tertile, history_consistency
 from src.behaviour_runs import emotion_score, fused_scores, load_context, metrics, same_day
-from src.config import BEHAVIOUR_SPEC_VERSION, M2_NAME, M3BP_NAME, PROCESSED, SEED, TABLES
+from src.config import BEHAVIOUR_SPEC_VERSION, M2_NAME, M3BP_NAME, SEED, TABLES
 from src.emotion_spec import load_spec
 from src.evaluate import evaluate, save_results
 from src.provenance import run_info

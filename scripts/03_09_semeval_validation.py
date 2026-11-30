@@ -9,12 +9,11 @@ Run:    python scripts/03_09_semeval_validation.py
 """
 import argparse
 import json
-from pathlib import Path
 
 import pandas as pd
 
 import _bootstrap  # noqa: F401
-from src.config import EMOLEX_PATH, PROCESSED, SEMEVAL_CITATION, SEMEVAL_CUTOFF, SEMEVAL_DIR, TABLES, VAD_PATH
+from src.config import PROCESSED, SEMEVAL_CITATION, SEMEVAL_CUTOFF, SEMEVAL_DIR, TABLES
 from src.emotion_features import go_vad
 from src.lexicon import load_emolex, load_vad
 from src.provenance import run_info

@@ -1,4 +1,4 @@
-"""Charts for the week-7 behaviour experiments, in the style of scripts/05_presentation_charts.py: white background, light gridlines,
+"""Charts for the week-7 behaviour experiments: white background, light gridlines,
 Okabe-Ito colours (no red or green), large fonts, a plain-language title and a one-line caption (what it shows, what to take away).
 
 Inputs: small tables of numbers already saved as CSV by the experiment scripts. Outputs: PNGs at 200 dpi.

@@ -14,17 +14,14 @@ from scipy import stats as st
 import _bootstrap  # noqa: F401
 from src import behaviour_charts as bc
 from src.behaviour_runs import load_context
-from src.config import ARCHIVE_FIGS, BEHAVIOUR_FIGS, FIGURES, FROZEN_DIR, PROCESSED, RESULTS, TABLES
+from src.config import ARCHIVE_FIGS, BEHAVIOUR_FIGS, FROZEN_DIR, PROCESSED, RESULTS, TABLES
+from src.evaluate import load_per_impression as per
 from src.nrms_runs import RUN_DIR
 from src.stats import paired_test
 from src.subgroups import paired_family, shuffled_labels, fast_metrics
 
 OUT = ARCHIVE_FIGS / "v6_improve"
 NRMS = {"M7a": "M7a_nrms_emotion_item", "M7b": "M7b_nrms_emotion_gated", "M7c": "M7c_nrms_emotion_both"}
-
-
-def per(m, part):
-    return pd.read_parquet(RESULTS / "per_impression" / f"{m}__{part}.parquet")
 
 
 def main():

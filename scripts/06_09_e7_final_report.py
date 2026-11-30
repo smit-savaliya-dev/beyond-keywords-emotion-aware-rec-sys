@@ -17,8 +17,9 @@ import _bootstrap  # noqa: F401
 from src import behaviour_charts as bc
 from src.behaviour import assign_tertile, drift_scores, history_consistency, window_profiles
 from src.behaviour_runs import load_context, metrics
-from src.config import (BEHAVIOUR_FIGS, BEHAVIOUR_SPEC_VERSION, M2_NAME, M3_NAME, M3BP_NAME, M4_NAME, M5_NAME, M5B_NAME, PROCESSED,
-                        RESULTS, SEED, TABLES)
+from src.config import (BEHAVIOUR_FIGS, BEHAVIOUR_SPEC_VERSION, M2_NAME, M3_NAME, M3BP_NAME, M4_NAME, M5_NAME, M5B_NAME, PROCESSED, RESULTS,
+                        SEED, TABLES)
+from src.evaluate import load_per_impression as per
 from src.emotion_spec import load_spec
 from src.results_tables import compare_pairs
 from src.subgroups import group_gains, paired_family, shuffled_labels
@@ -28,10 +29,6 @@ from src.run_registry import load_rows
 LABELS = {M2_NAME: "M2 Sentence-BERT", M3_NAME: "M3 = M2 + emotion", M3BP_NAME: "M3b+ (emotion, 50 items, no decay)", M4_NAME: "M4 LightGBM",
           M5_NAME: "M5 = M4 + emotion", M5B_NAME: "M5b (LightGBM + emotion, V3)"}
 PAIRS = [(a, b) for b in (M3BP_NAME, M5B_NAME) for a in (M2_NAME, M3_NAME, M4_NAME, M5_NAME)]
-
-
-def per(model, part):
-    return pd.read_parquet(RESULTS / "per_impression" / f"{model}__{part}.parquet")
 
 
 def main():
@@ -87,7 +84,6 @@ def main():
             sub.append(group_gains(a, b, groups, users, metrics=("auc",), name_a=la, name_b=lb).assign(split=name, part="dev"))
     sub = pd.concat(sub, ignore_index=True)
     sub.to_csv(TABLES / "behaviour_e7_m3bp_dev_subgroups.csv", index=False)
-    dt = sub[(sub["split"] == "drift tertile (E3)") & (sub["model_a"] == "M3") & (sub["model_b"] == "M3b+")]
     g = pb.set_index("imp_key")["auc"].reindex(idx).to_numpy() - p3.set_index("imp_key")["auc"].reindex(idx).to_numpy()
     lo_hi = splits["drift tertile (E3)"].to_numpy()
     t = st.ttest_ind(g[(lo_hi == "high") & np.isfinite(g)], g[(lo_hi == "low") & np.isfinite(g)], equal_var=False)

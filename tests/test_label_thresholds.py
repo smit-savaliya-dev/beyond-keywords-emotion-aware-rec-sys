@@ -1,7 +1,6 @@
 """Tests for src/label_thresholds.py (threshold views of labels), with small fakes: no internet, GPU or real lexicons."""
 import numpy as np
 import pandas as pd
-import pytest
 
 from src.emotion import GOEMOTIONS_LABELS, SIX_CLASSES
 from src.emotion_features import GO_EMOTIONS

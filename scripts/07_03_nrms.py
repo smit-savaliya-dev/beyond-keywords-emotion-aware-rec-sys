@@ -15,7 +15,7 @@ import pandas as pd
 import torch
 
 import _bootstrap  # noqa: F401
-from src.config import RESULTS, SEED, TABLES
+from src.config import SEED, TABLES
 from src.evaluate import evaluate, save_results
 from src.nrms_runs import RUN_DIR, Tables, news_tables, part_data, score_part, train_run
 from src.run_registry import append_run, check_final_dev, frozen_marker, save_frozen

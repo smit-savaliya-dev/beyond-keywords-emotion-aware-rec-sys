@@ -16,6 +16,7 @@ from src import behaviour_charts as bc
 from src.behaviour import assign_tertile, history_consistency, tertile_cuts
 from src.behaviour_runs import emotion_score, fused_scores, load_context, metrics
 from src.config import BEHAVIOUR_FIGS, BEHAVIOUR_SPEC_VERSION, M2_NAME, M3_NAME, RESULTS, SEED, TABLES
+from src.evaluate import load_per_impression as saved_per
 from src.emotion_spec import load_spec
 from src.provenance import run_info
 from src.stats import holm
@@ -29,10 +30,6 @@ def consistency(ctx):
     pair, cent = history_consistency(ctx.hist_rows, ctx.vectors)
     rows = ctx.imps["prof_row"].to_numpy()
     return pair[rows], cent[rows]
-
-
-def saved_per(model, part):
-    return pd.read_parquet(RESULTS / "per_impression" / f"{model}__{part}.parquet")
 
 
 def main():

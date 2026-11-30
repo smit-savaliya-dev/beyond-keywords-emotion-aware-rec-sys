@@ -13,7 +13,7 @@ import _bootstrap  # noqa: F401
 from src import behaviour_charts as bc
 from src.behaviour import top_k_distinct
 from src.behaviour_runs import load_context
-from src.config import BEHAVIOUR_FIGS, BEHAVIOUR_SPEC_VERSION, M2_NAME, M3_NAME, M3BP_NAME, M4_NAME, M5B_NAME, PROCESSED, RESULTS, SEED, TABLES
+from src.config import BEHAVIOUR_FIGS, BEHAVIOUR_SPEC_VERSION, M2_NAME, M3_NAME, M3BP_NAME, M4_NAME, M5B_NAME, PROCESSED, RESULTS, TABLES
 from src.emotion_spec import load_spec
 from src.stats import paired_test
 

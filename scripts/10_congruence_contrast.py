@@ -13,7 +13,6 @@ Writes: results/tables/congruence_vs_contrast_{deciles,controls,within_impressio
         --profile m7d: congruence_vs_contrast_m7d_profile_*.csv and 6_supporting_evidence/congruence_profile_comparison.png.
 Run:    python scripts/10_congruence_contrast.py
 """
-import textwrap
 
 import numpy as np
 import pandas as pd

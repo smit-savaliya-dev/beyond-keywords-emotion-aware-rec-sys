@@ -13,7 +13,7 @@ import pandas as pd
 
 import _bootstrap  # noqa: F401
 from src import behaviour_charts as bc
-from src.config import ARCHIVE_FIGS, FIGURES, FROZEN_DIR, LTR_FEATURE_FILE, LTR_GRID, M4_FEATURES, M4_NAME, M5_NAME, PROCESSED, TABLES
+from src.config import ARCHIVE_FIGS, FROZEN_DIR, LTR_FEATURE_FILE, LTR_GRID, M4_FEATURES, M4_NAME, M5_NAME, PROCESSED, TABLES
 from src.evaluate import load_truth
 from src.lightgbm_ranker import file_sha, fit_or_load, model_features, score_frame
 

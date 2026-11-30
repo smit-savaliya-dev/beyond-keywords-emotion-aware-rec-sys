@@ -17,12 +17,12 @@ import pandas as pd
 import _bootstrap  # noqa: F401
 from src.behaviour import residual_vectors
 from src.behaviour_runs import emotion_score, fused_scores, load_context
-from src.config import FROZEN_DIR, LTR_FEATURE_FILE, M4_FEATURES, M4_NAME, PROCESSED, RESULTS, SEED, TABLES
+from src.config import LTR_FEATURE_FILE, M4_FEATURES, PROCESSED, SEED, TABLES
 from src.emotion import GOEMOTIONS_LABELS
 from src.evaluate import evaluate, load_truth, save_results
 from src.lightgbm_ranker import build_features, file_sha, fit_or_load, train_ranker
 from src.ltr_v6 import FOLDS, NORM_COLS, emotion_columns, extra_features, fold_masks, persona_model, search_space, train_fixed, within_impression
-from src.run_registry import append_run, check_final_dev, frozen_marker, load_frozen, save_frozen
+from src.run_registry import append_run, check_final_dev, frozen_marker, save_frozen
 from src.subgroups import fast_metrics
 
 FRAME = PROCESSED / "ltr_v6_fitvalid.parquet"

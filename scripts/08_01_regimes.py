@@ -21,7 +21,7 @@ from src.config import M4_FEATURES, PROCESSED, SEED, TABLES
 from src.evaluate import evaluate, load_truth, save_results
 from src.lightgbm_ranker import build_features, file_sha, fit_or_load, train_ranker
 from src.ltr_v6 import FOLDS, search_space, train_fixed, within_impression
-from src.run_registry import append_run, check_final_dev, frozen_marker, load_frozen, save_frozen
+from src.run_registry import append_run, check_final_dev, frozen_marker, save_frozen
 from src.same_day import PD_COLS, PD_NORM, all_prev_day_features
 from src.subgroups import fast_metrics
 

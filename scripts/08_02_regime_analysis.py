@@ -17,9 +17,9 @@ import _bootstrap  # noqa: F401
 from src import behaviour_charts as bc
 from src.behaviour import assign_tertile, history_consistency, time_slot, window_profiles
 from src.behaviour_runs import emotion_score, load_context
-from src.config import ARCHIVE_FIGS, BEHAVIOUR_SPEC_VERSION, FIGURES, PROCESSED, RESULTS, ROOT, TABLES
+from src.config import ARCHIVE_FIGS, BEHAVIOUR_SPEC_VERSION, PROCESSED, RESULTS, ROOT, TABLES
 from src.emotion_spec import load_spec
-from src.evaluate import evaluate, save_results
+from src.evaluate import evaluate, save_results, load_per_impression as per
 from src.ltr_v6 import FOLDS, persona_model
 from src.run_registry import append_run, load_rows
 from src.stats import holm, paired_test
@@ -34,10 +34,6 @@ OLD_M4, OLD_M5 = "M4_lightgbm", "M5_lightgbm_emotion"
 
 def sel():
     return json.loads((TABLES / "v7_selection.json").read_text(encoding="utf-8"))
-
-
-def per(m, part):
-    return pd.read_parquet(RESULTS / "per_impression" / f"{m}__{part}.parquet")
 
 
 def chart_csv(name, frame):

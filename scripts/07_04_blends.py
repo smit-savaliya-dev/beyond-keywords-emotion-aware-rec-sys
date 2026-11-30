@@ -14,7 +14,7 @@ import pandas as pd
 import _bootstrap  # noqa: F401
 from src import behaviour_charts as bc
 from src.behaviour_runs import emotion_score, load_context
-from src.config import ARCHIVE_FIGS, FIGURES, FROZEN_DIR, RESULTS, TABLES
+from src.config import ARCHIVE_FIGS, FROZEN_DIR, RESULTS, TABLES
 from src.evaluate import evaluate, save_results
 from src.run_registry import append_run
 from src.stats import paired_test

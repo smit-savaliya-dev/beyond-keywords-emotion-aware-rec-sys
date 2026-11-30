@@ -14,8 +14,7 @@ import _bootstrap  # noqa: F401
 from src import behaviour_charts as bc
 from src.behaviour import assign_tertile, history_consistency, time_slot, window_profiles
 from src.behaviour_runs import load_context
-from src.config import ARCHIVE_FIGS, BEHAVIOUR_SPEC_VERSION, FIGURES, FROZEN_DIR, PROCESSED, RESULTS, TABLES
-from src.emotion_features import GO_EMOTIONS
+from src.config import ARCHIVE_FIGS, BEHAVIOUR_SPEC_VERSION, FROZEN_DIR, PROCESSED, RESULTS, TABLES
 from src.emotion_spec import load_spec
 from src.ltr_v6 import persona_model
 from src.run_registry import load_rows
