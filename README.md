@@ -34,7 +34,7 @@ Emotion gain = emotion model minus its twin on the same test-day lists; 95% CI c
 
 **More:** every model version: [docs/results/final_results_table.md](docs/results/final_results_table.md) and `results/tables/all_versions_full.csv`;
 charts: [results/figures/](results/figures/README.md) (final set; older charts in `archive/figures/`); what changed from the proposal:
-[docs/method/changes_from_ca2.md](docs/method/changes_from_ca2.md); [limitations](docs/method/limitations.md); [ethics](docs/method/ethics.md); decisions D01-D125:
+[docs/method/changes_from_ca2.md](docs/method/changes_from_ca2.md); [limitations](docs/method/limitations.md); [ethics](docs/method/ethics.md); decisions D01-D126:
 [docs/decisions.md](docs/decisions.md).
 
 ## Use the re-ranker
@@ -47,6 +47,10 @@ r = emotion_rerank(base_scores, candidate_emotions, history_emotions, corpus_mea
 r.order, r.rank_change, r.emotion_contribution
 ```
 `python scripts/demo.py rerank-example` shows a 5-article example.
+
+**Evaluating your own recommender?** [docs/evaluation_checklist.md](docs/evaluation_checklist.md) turns our method into eight checks
+(twins, time folds, same-day leakage, item-ID features, shuffled controls, freeze-then-test, statistics, reporting every variant), each
+with our evidence and a minimum version for small projects.
 
 ## Folder map
 | Folder | What |

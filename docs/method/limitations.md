@@ -1,7 +1,8 @@
 # Limitations
 
 Collected from `docs/results/final_results_table.md`, `docs/results/week10_findings.md`, `docs/history/open_questions.md` and the decision log, in one place
-for the thesis. Each line says what the limitation is, why it matters and where the evidence is.
+for the thesis. Each line says what the limitation is, why it matters and where the evidence is. The checks that guarded against the
+usual evaluation mistakes, with our evidence, are in [evaluation_checklist.md](../evaluation_checklist.md).
 
 ## Data and evaluation design
 | Limitation | Why it matters | Evidence |

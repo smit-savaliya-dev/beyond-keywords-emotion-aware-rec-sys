@@ -52,7 +52,9 @@ The week 7-10 scripts (`06_*` to `14_*`) are run by hand in order; see the READM
 3. **Method** (`docs/method/`): [changes_from_ca2.md](method/changes_from_ca2.md) (what changed from the proposal and why),
    [methodology_notes.md](method/methodology_notes.md), [limitations.md](method/limitations.md), [ethics.md](method/ethics.md).
 4. **Guides** (`docs/guides/`): [figures_guide.md](guides/figures_guide.md) (the 10 presentation figures), [demo_script.md](guides/demo_script.md).
-5. [decisions.md](decisions.md): every decision, with alternatives and evidence (D01-D123).
+   For other projects: [evaluation_checklist.md](evaluation_checklist.md) (eight checks with our evidence) and [reranker.md](reranker.md)
+   (the reusable emotion re-ranker).
+5. [decisions.md](decisions.md): every decision, with alternatives and evidence (D01-D126).
 6. **Checks** (`docs/checks/`): [reproducibility_check.md](checks/reproducibility_check.md), [final_audit_report.md](checks/final_audit_report.md).
 7. **History** (`docs/history/`): [progress.md](history/progress.md), [open_questions.md](history/open_questions.md), the plans
    (`history/plans/`: experiments plans v5-v8, clean-up plans with old-to-new script names, audit v6), the weekly reports (`history/reports/`),
