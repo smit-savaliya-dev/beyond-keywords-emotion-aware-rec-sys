@@ -1,4 +1,4 @@
-"""One naming and colour scheme for every final chart (scripts/07_final_figures.py).
+"""One naming and colour scheme for every final chart (scripts/07_07_final_figures.py).
 
 Charts never show an internal code alone: DISPLAY gives the plain name. Colours are colour-blind safe (Okabe-Ito):
 grey = baselines, blue = without emotion, orange = with emotion, light grey (+ the words "not significant") = Holm p > 0.05,
@@ -115,7 +115,7 @@ def holm_txt(p):
     return "Holm p < 0.001" if p < 0.001 else (f"Holm p = {p:.3f}" if p < 0.01 else f"Holm p = {p:.2f}")
 
 
-# ---------------------------------------------------------------------------------------------- week-9 scheme (scripts/08_week9_figures.py)
+# ---------------------------------------------------------------------------------------------- week-9 scheme (scripts/08_05_week9_figures.py)
 # Each approach has one colour family: light shade = without emotion, dark shade = with emotion (still readable in black and white).
 # Dark shades checked with the dataviz palette validator (light surface): CVD worst pair 7.4 (purple/blue), normal-vision 19.4; every
 # bar also carries its full name and value, so colour is never the only cue.

@@ -4,7 +4,7 @@ Reads:  results/tables/final_metrics_all_models.csv, final_emotion_gains_all_met
 Writes: results/figures/3_results/01_metrics_table ... 11_emotion_gain_auc and results/figures/1_method/12_metrics_explained (.png);
         the plotted numbers of each in results/figure_data/ (same folder and name, .csv). Colours and names: src/utils/plot_style.py
         (FAMILY_SHADES). The week-9 copies, their README and the one-page overview were removed in the reorganisation (D117, D123).
-Run:    python scripts/08_week9_figures.py [--out DIR]
+Run:    python scripts/08_05_week9_figures.py [--out DIR]
 """
 import argparse
 import textwrap

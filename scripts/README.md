@@ -95,7 +95,7 @@ outside the pipeline; *tool* = helper. **Test day:** how the script touches the 
 | `07_04_blends.py` | Stage 5 (plan v6): blends of the tree and NRMS models. B0 = w z(M4v6) + (1 - w) z(M6), B1 = w z(M5v6) + (1 - w) z(M7), z-scores within | by hand | blends saved test-day predictions once (B0, B1; logged in runs_log.csv) |
 | `07_05_twin_analysis.py` | Stage 6 (plan v6): where does each final emotion model differ from its no-emotion twin? M5v6 vs M4v6, M7 vs M6, B1 vs B0, on valid | by hand | reads saved test-day results (selects nothing) |
 | `07_06_final_report.py` | Stage 7 (plan v6): the pre-declared families (dev, Holm within each), the fold evidence, and the v6 charts. | by hand | reads saved test-day results (selects nothing) |
-| `07_final_figures.py` | The final chart set (results/figures/), built only from saved tables: no training, no dev scoring. | by hand | reads saved test-day results (selects nothing) |
+| `07_07_final_figures.py` | The final chart set (results/figures/), built only from saved tables: no training, no dev scoring. | by hand | reads saved test-day results (selects nothing) |
 
 ## 08 Two settings and final evaluation (week 9, plan v7)
 
@@ -105,30 +105,30 @@ outside the pipeline; *tool* = helper. **Test day:** how the script touches the 
 | `08_02_regime_analysis.py` | Plan v7, Steps 1c-1f, 2, 3 and the v7 charts: R1 (previous days only, primary) vs R2 (same-day, secondary). | by hand | `--blends`: blends saved test-day predictions once (B0_R1, B1_R1); other modes read saved results |
 | `08_03_final_metrics.py` | Final multi-metric evaluation (plan v7 follow-up): every final model, many metrics, from the SAVED final dev predictions. | by hand | reads saved test-day results (selects nothing) |
 | `08_04_week9_metrics.py` | Week-9 multi-metric evaluation: one no-emotion model per approach (chosen on VALID AUC, standard setting) and its emotion twin. | by hand | reads saved test-day results (selects nothing) |
-| `08_week9_figures.py` | Week-9 figures: one pair per approach (chosen on valid AUC, D109), 8 metrics, emotion gains; built only from saved tables. | by hand | never |
+| `08_05_week9_figures.py` | Week-9 figures: one pair per approach (chosen on valid AUC, D109), 8 metrics, emotion gains; built only from saved tables. | by hand | never |
 
 ## 09 Final neural model and Combined update (weeks 9-10)
 
 | Script | What | Kind | Test day |
 |---|---|---|---|
 | `09_01_nrms_v8.py` | Plan v8 (docs/history/plans/experiments_plan_v8.md, D105): improving the neural ranker + emotion. Every choice on valid; dev is read only by | by hand | `--final-dev`: one test-day run per model, by hand, after freezing |
-| `09_combined_m7d.py` | Week 10, task A (secondary result): Combined + emotion rebuilt with the final neural + emotion model (M7d). | by hand | `--test`: one read of saved test-day predictions, after a freeze commit |
+| `09_02_combined_m7d.py` | Week 10, task A (secondary result): Combined + emotion rebuilt with the final neural + emotion model (M7d). | by hand | `--test`: one read of saved test-day predictions, after a freeze commit |
 
 ## 10 Week 10 analyses
 
 | Script | What | Kind | Test day |
 |---|---|---|---|
-| `10_congruence_contrast.py` | Week 10, task B: congruence vs contrast. Do readers click articles whose emotion is SIMILAR to their usual emotions, or DIFFERENT? | by hand | never |
-| `11_diversity_final.py` | Week 10, task C: does emotion matching narrow what readers see? Diversity of the top 10 of the FINAL models. | by hand | saved test-day scores only, no test-day clicks (secondary descriptive check) |
+| `10_01_congruence_contrast.py` | Week 10, task B: congruence vs contrast. Do readers click articles whose emotion is SIMILAR to their usual emotions, or DIFFERENT? | by hand | never |
+| `10_02_diversity_final.py` | Week 10, task C: does emotion matching narrow what readers see? Diversity of the top 10 of the FINAL models. | by hand | saved test-day scores only, no test-day clicks (secondary descriptive check) |
 
-## 12 Final checks (fit / valid)
+## 11 Final checks (fit / valid)
 
 | Script | What | Kind | Test day |
 |---|---|---|---|
-| `12_congruence_measures_ca2.py` | CA2 congruence measures not evaluated before: dominant-emotion match and per-class affinity, as single click signals (D120). | by hand | never |
-| `13_segments_all_pairs.py` | Where does emotion help? Segment breakdown of the emotion gain for the three model pairs, on VALIDATION (14 Nov) only. Exploratory (D121). | by hand | never |
-| `14_error_analysis_m7d.py` | Error-analysis examples for the final neural pair: Neural + emotion (M7d) against Neural (M6), on VALIDATION (14 Nov) only (D122). | by hand | never |
-| `15_rerank_equivalence.py` | The reusable re-ranker (src/ranking/emotion_rerank.py) recomputes M3b+ and M7d on every VALIDATION impression and is compared with the saved scores and AUC (D125). | by hand | never |
+| `11_01_congruence_measures_ca2.py` | CA2 congruence measures not evaluated before: dominant-emotion match and per-class affinity, as single click signals (D120). | by hand | never |
+| `11_02_segments_all_pairs.py` | Where does emotion help? Segment breakdown of the emotion gain for the three model pairs, on VALIDATION (14 Nov) only. Exploratory (D121). | by hand | never |
+| `11_03_error_analysis_m7d.py` | Error-analysis examples for the final neural pair: Neural + emotion (M7d) against Neural (M6), on VALIDATION (14 Nov) only (D122). | by hand | never |
+| `11_04_rerank_equivalence.py` | The reusable re-ranker (src/ranking/emotion_rerank.py) recomputes M3b+ and M7d on every VALIDATION impression and is compared with the saved scores and AUC (D125). | by hand | never |
 
 ## Tools
 

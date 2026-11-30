@@ -17,7 +17,7 @@ talk, in order: `docs/guides/figures_guide.md`.
 
 ## 1_method
 
-Built by `scripts/07_final_figures.py` (`12_metrics_explained`: `scripts/08_week9_figures.py`).
+Built by `scripts/07_07_final_figures.py` (`12_metrics_explained`: `scripts/08_05_week9_figures.py`).
 
 | Chart | Takeaway |
 |---|---|
@@ -28,7 +28,7 @@ Built by `scripts/07_final_figures.py` (`12_metrics_explained`: `scripts/08_week
 
 ## 2_data
 
-Built by `scripts/07_final_figures.py`.
+Built by `scripts/07_07_final_figures.py`.
 
 | Chart | Takeaway |
 |---|---|
@@ -38,8 +38,8 @@ Built by `scripts/07_final_figures.py`.
 
 ## 3_results
 
-Test day, standard setting, one pair per approach chosen on validation AUC (D109). Built by `scripts/08_week9_figures.py`
-(`combined_m7d_comparison`: `scripts/09_combined_m7d.py --figure`).
+Test day, standard setting, one pair per approach chosen on validation AUC (D109). Built by `scripts/08_05_week9_figures.py`
+(`combined_m7d_comparison`: `scripts/09_02_combined_m7d.py --figure`).
 
 | Chart | Takeaway |
 |---|---|
@@ -60,14 +60,14 @@ Test day, standard setting, one pair per approach chosen on validation AUC (D109
 
 | Chart | Takeaway | Built by |
 |---|---|---|
-| `gain_by_consistency.png` | Test day, LightGBM: positive for all readers, largest for the most consistent (+0.0069 vs +0.0040). | `07_final_figures.py` |
-| `gain_by_category.png` | Test day, LightGBM: largest when the click is tv (+0.0187); music clicks lose (-0.0420). | `07_final_figures.py` |
-| `gain_by_segment_all_pairs.png` | Validation, three pairs (exploratory): largest when the clicked article is sad, angry or fearful, smallest for joyful ones. | `13_segments_all_pairs.py --figure` |
-| `congruence_curve.png` | Click rate rises from the least to the most emotionally similar decile (2.73x fit, 2.41x validation). | `10_congruence_contrast.py --figures` |
-| `congruence_within_impression.png` | In 63.2% of validation lists the clicked article is the more similar one (50.8% with shuffled clicks). | `10_congruence_contrast.py --figures` |
-| `mood_repair.png` | Readers with a negative history pick similar news at least as often as others: no sign of mood repair. | `10_congruence_contrast.py --figures` |
-| `diversity_final.png` | Emotion makes the top 10 slightly more like the reader's own emotion (+0.6% to +3.1%); emotion variety changes by less than 1%. | `11_diversity_final.py --figures` |
-| `coverage_final.png` | Catalogue coverage of the top 10 never falls with emotion (+0.0 to +0.9 points). | `11_diversity_final.py --figures` |
+| `gain_by_consistency.png` | Test day, LightGBM: positive for all readers, largest for the most consistent (+0.0069 vs +0.0040). | `07_07_final_figures.py` |
+| `gain_by_category.png` | Test day, LightGBM: largest when the click is tv (+0.0187); music clicks lose (-0.0420). | `07_07_final_figures.py` |
+| `gain_by_segment_all_pairs.png` | Validation, three pairs (exploratory): largest when the clicked article is sad, angry or fearful, smallest for joyful ones. | `11_02_segments_all_pairs.py --figure` |
+| `congruence_curve.png` | Click rate rises from the least to the most emotionally similar decile (2.73x fit, 2.41x validation). | `10_01_congruence_contrast.py --figures` |
+| `congruence_within_impression.png` | In 63.2% of validation lists the clicked article is the more similar one (50.8% with shuffled clicks). | `10_01_congruence_contrast.py --figures` |
+| `mood_repair.png` | Readers with a negative history pick similar news at least as often as others: no sign of mood repair. | `10_01_congruence_contrast.py --figures` |
+| `diversity_final.png` | Emotion makes the top 10 slightly more like the reader's own emotion (+0.6% to +3.1%); emotion variety changes by less than 1%. | `10_02_diversity_final.py --figures` |
+| `coverage_final.png` | Catalogue coverage of the top 10 never falls with emotion (+0.0 to +0.9 points). | `10_02_diversity_final.py --figures` |
 
 ## 5_eda
 
@@ -82,14 +82,14 @@ Test day, standard setting, one pair per approach chosen on validation AUC (D109
 
 | Chart | What it checks | Built by |
 |---|---|---|
-| `controls.png` | No leak: with clicks shuffled every ranker scores 0.501-0.502 (chance); shuffled emotion scores like real emotion in the earlier neural + emotion version (the final one passed this check on validation, D106). | `07_final_figures.py` |
-| `fold_evidence.png` | The gain repeats: in the standard setting it is positive on all four rolling folds; in real time it stays near the noise. | `07_final_figures.py` |
-| `same_day_check.png` | Why the real-time setting scores higher: LightGBM 0.711 with same-day clicks vs 0.665 without; the click rate alone falls from 0.647 to 0.557. | `07_final_figures.py` |
-| `two_settings_all_metrics.png` | Standard: every metric gains significantly. Real-time: AUC is flat and emotion significantly lowers nDCG@5, nDCG@10, Precision@5, Recall@10, Hit rate@5. | `07_final_figures.py` |
-| `not_topic.png` | Emotion is not just topic: inside one category the emotion match still beats chance (AUC 0.555 vs 0.500). | `07_final_figures.py` |
-| `emotion_validation.png` | The emotion scores agree with human ratings on SemEval-2007 (Spearman 0.19 to 0.72, highest for valence), higher than the NRC word lists on every emotion. | `07_final_figures.py` |
-| `congruence_controls.png` | The congruence pattern survives topic and popularity controls. | `10_congruence_contrast.py --figures` |
-| `congruence_profile_comparison.png` | With the M7d reader profile (recency decay 0.9) congruence still holds: validation share 62.0% vs 63.2%, AUC 0.569 vs 0.574, decile ratio 2.33x vs 2.41x (D116). | `10_congruence_contrast.py --profile m7d --figures` |
+| `controls.png` | No leak: with clicks shuffled every ranker scores 0.501-0.502 (chance); shuffled emotion scores like real emotion in the earlier neural + emotion version (the final one passed this check on validation, D106). | `07_07_final_figures.py` |
+| `fold_evidence.png` | The gain repeats: in the standard setting it is positive on all four rolling folds; in real time it stays near the noise. | `07_07_final_figures.py` |
+| `same_day_check.png` | Why the real-time setting scores higher: LightGBM 0.711 with same-day clicks vs 0.665 without; the click rate alone falls from 0.647 to 0.557. | `07_07_final_figures.py` |
+| `two_settings_all_metrics.png` | Standard: every metric gains significantly. Real-time: AUC is flat and emotion significantly lowers nDCG@5, nDCG@10, Precision@5, Recall@10, Hit rate@5. | `07_07_final_figures.py` |
+| `not_topic.png` | Emotion is not just topic: inside one category the emotion match still beats chance (AUC 0.555 vs 0.500). | `07_07_final_figures.py` |
+| `emotion_validation.png` | The emotion scores agree with human ratings on SemEval-2007 (Spearman 0.19 to 0.72, highest for valence), higher than the NRC word lists on every emotion. | `07_07_final_figures.py` |
+| `congruence_controls.png` | The congruence pattern survives topic and popularity controls. | `10_01_congruence_contrast.py --figures` |
+| `congruence_profile_comparison.png` | With the M7d reader profile (recency decay 0.9) congruence still holds: validation share 62.0% vs 63.2%, AUC 0.569 vs 0.574, decile ratio 2.33x vs 2.41x (D116). | `10_01_congruence_contrast.py --profile m7d --figures` |
 
 ## Names used in charts
 

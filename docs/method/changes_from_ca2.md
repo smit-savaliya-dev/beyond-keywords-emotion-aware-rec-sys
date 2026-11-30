@@ -51,7 +51,7 @@ PDF before submission.)
 ## Dominant match and per-class affinity (CA2 measures, evaluated afterwards)
 Both were tested as single click signals with the same method as the other congruence measures (per-impression clicked-minus-unclicked
 t-test, dz, Holm, user-level test, within-impression AUC, shuffled-click control), on fit and validation only
-(`scripts/12_congruence_measures_ca2.py`, `results/tables/congruence_measures_ca2.csv`, D120).
+(`scripts/11_01_congruence_measures_ca2.py`, `results/tables/congruence_measures_ca2.csv`, D120).
 On validation dz: dominant match 0.068 (personal 0.069), class affinity 0.059 (personal 0.079), cosine personal 0.242; within-impression AUC 0.515 / 0.522 vs 0.569; fit dz 0.055 to 0.148 vs cosine 0.249. All significant at impression and user level (Holm) on both parts; shuffled clicks dz -0.001 to 0.008, AUC 0.500-0.503.
 **Reading:** readers do click articles whose dominant emotion matches their own, and articles from emotion classes they read often, but these
 hard-label measures carry less signal than the soft cosine on 8 emotions (dz about a quarter to two thirds of it). The cosine therefore stays

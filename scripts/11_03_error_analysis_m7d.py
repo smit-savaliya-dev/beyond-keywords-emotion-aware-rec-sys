@@ -7,7 +7,7 @@ consistency), the personal match of the clicked article and its rank in the list
 
 Reads:  results/per_impression/{M6_nrms,M7d_nrms_emotion_fusion}__valid.parquet, results/scores/<same>__valid.parquet; data/processed (valid).
 Writes: results/tables/error_analysis_m7d_valid.csv; a new section at the end of docs/results/error_analysis_final.md (replaced on a rerun).
-Run:    python scripts/14_error_analysis_m7d.py
+Run:    python scripts/11_03_error_analysis_m7d.py
 """
 import numpy as np
 import pandas as pd
@@ -95,7 +95,7 @@ and hurts when the reader clicks against it, as for the LightGBM pair above.
 ### 10 impressions where emotion hurt most
 {table("hurt")}
 
-Table: `results/tables/error_analysis_m7d_valid.csv` (`scripts/14_error_analysis_m7d.py`).
+Table: `results/tables/error_analysis_m7d_valid.csv` (`scripts/11_03_error_analysis_m7d.py`).
 """
 
 

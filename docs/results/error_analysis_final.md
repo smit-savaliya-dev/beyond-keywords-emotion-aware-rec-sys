@@ -86,4 +86,4 @@ and hurts when the reader clicks against it, as for the LightGBM pair above.
 | 9 | The 1 reason you shouldn't hesitate to claim Social Security early | finance | optimism 0.87, annoyance 0.36 | nervousness 0.69, fear 0.67 (50, 0.81) | -0.110 (16 of 16) | 3 -> 10 | -0.467 |
 | 10 | Family told to take down Christmas display because it's too soon to decorate | lifestyle | joy 0.91, annoyance 0.88 | curiosity 0.69, nervousness 0.60 (9, 0.79) | -0.031 (14 of 14) | 4 -> 10 | -0.462 |
 
-Table: `results/tables/error_analysis_m7d_valid.csv` (`scripts/14_error_analysis_m7d.py`).
+Table: `results/tables/error_analysis_m7d_valid.csv` (`scripts/11_03_error_analysis_m7d.py`).

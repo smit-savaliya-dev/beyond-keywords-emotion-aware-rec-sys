@@ -11,7 +11,7 @@ first clicked article).
 
 Reads:  results/per_impression/<model>__valid.parquet; data/processed behaviors / impressions (valid), news, labels, emotion features.
 Writes: results/tables/segments_all_pairs_valid.csv; results/figures/4_analysis/gain_by_segment_all_pairs.png (+ CSV in results/figure_data/).
-Run:    python scripts/13_segments_all_pairs.py [--figure]
+Run:    python scripts/11_02_segments_all_pairs.py [--figure]
 """
 import json
 import sys

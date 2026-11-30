@@ -13,7 +13,7 @@ Superseded material, kept for the record. Nothing here is read by the final resu
 | `figures/v5_behaviour/` | Week-7 charts (plan v5, experiments E1-E9) | `scripts/06_*` |
 | `figures/v6_improve/` | Week-8 charts (folds, NRMS, blends, twin analysis) | `scripts/07_00` - `07_06` |
 | `figures/v7_final/` | Plan v7 charts (two settings, subgroups, error analysis) | `scripts/08_02_regime_analysis.py` |
-| `figures/week9_superseded/` | First final-set charts replaced by the week-9 set (D110, D119), and `list_quality` (earlier models, replaced by `diversity_final`, D114) | `scripts/07_final_figures.py` as of commit `cfb37f5` (their code was removed in the reorganisation, D123) |
+| `figures/week9_superseded/` | First final-set charts replaced by the week-9 set (D110, D119), and `list_quality` (earlier models, replaced by `diversity_final`, D114) | `scripts/07_07_final_figures.py` as of commit `cfb37f5` (their code was removed in the reorganisation, D123) |
 
 Each chart in `v5_behaviour/` to `week9_superseded/` has a CSV with its plotted numbers next to it.
 

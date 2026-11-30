@@ -17,13 +17,13 @@ Every table here is read by code, a test or a document. File names start with th
 | Prefix | Meaning | Written by |
 |---|---|---|
 | `final_*` | Final evaluation of the final models (week 9) | `08_03`, `08_04` |
-| `combined_m7d_*` | Combined + emotion rebuilt with M7d (secondary result) | `09_combined_m7d` |
-| `congruence_vs_contrast_*` (and `_m7d_profile_*`) | Congruence vs contrast and mood repair, fit and valid; robustness with the M7d profile | `10_congruence_contrast` |
-| `diversity_final_*` | Diversity and coverage of the final models | `11_diversity_final` |
-| `congruence_measures_ca2.csv` | Dominant-emotion match and per-class affinity as click signals (fit, valid) | `12_congruence_measures_ca2` |
-| `segments_all_pairs_valid.csv` | Emotion gain by segment for the three model pairs (valid, exploratory) | `13_segments_all_pairs` |
-| `error_analysis_m7d_valid.csv` | Error-analysis examples for M7d vs M6 (valid) | `14_error_analysis_m7d` |
-| `rerank_equivalence_valid.json` | The reusable re-ranker against the saved M3b+ and M7d validation scores (D125) | `15_rerank_equivalence` |
+| `combined_m7d_*` | Combined + emotion rebuilt with M7d (secondary result) | `09_02_combined_m7d` |
+| `congruence_vs_contrast_*` (and `_m7d_profile_*`) | Congruence vs contrast and mood repair, fit and valid; robustness with the M7d profile | `10_01_congruence_contrast` |
+| `diversity_final_*` | Diversity and coverage of the final models | `10_02_diversity_final` |
+| `congruence_measures_ca2.csv` | Dominant-emotion match and per-class affinity as click signals (fit, valid) | `11_01_congruence_measures_ca2` |
+| `segments_all_pairs_valid.csv` | Emotion gain by segment for the three model pairs (valid, exploratory) | `11_02_segments_all_pairs` |
+| `error_analysis_m7d_valid.csv` | Error-analysis examples for M7d vs M6 (valid) | `11_03_error_analysis_m7d` |
+| `rerank_equivalence_valid.json` | The reusable re-ranker against the saved M3b+ and M7d validation scores (D125) | `11_04_rerank_equivalence` |
 | `v8_*` | Plan v8: the neural + emotion variants M7d / M7e / M7f, seeds, alpha grid, selection | `09_01_nrms_v8` |
 | `v7_*` | Plan v7: the two settings (standard / real-time), folds, Rule 8, subgroups, test-day families, error analysis | `08_01`, `08_02` |
 | `v6_*` | Plan v6 (week 8): rolling folds, tree and NRMS selection, blends, twin analysis | `07_02` - `07_06` |

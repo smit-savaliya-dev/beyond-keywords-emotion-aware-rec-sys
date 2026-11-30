@@ -1,4 +1,4 @@
-"""Final multi-metric tables (scripts/08_03_final_metrics.py, src/evaluation/final_eval.py) and the final chart set (scripts/07_final_figures.py)."""
+"""Final multi-metric tables (scripts/08_03_final_metrics.py, src/evaluation/final_eval.py) and the final chart set (scripts/07_07_final_figures.py)."""
 import importlib
 import sys
 
@@ -75,7 +75,7 @@ def test_final_auc_equals_the_existing_final_tables():
 
 def test_final_figures_write_every_file(tmp_path):
     sys.path.insert(0, str(ROOT / "scripts"))
-    mod = importlib.import_module("07_final_figures")
+    mod = importlib.import_module("07_07_final_figures")
     data, skipped = mod.main(tmp_path)
     assert skipped == []
     for folder, name, _ in mod.CHARTS:
@@ -106,7 +106,7 @@ def test_week9_metrics_auc_equals_the_final_results_tables():
 
 def test_week9_figures_write_every_file_with_names_not_codes(tmp_path):
     sys.path.insert(0, str(ROOT / "scripts"))
-    mod = importlib.import_module("08_week9_figures")
+    mod = importlib.import_module("08_05_week9_figures")
     created = mod.main(tmp_path)
     assert len(created) == 12                                      # the overview is retired (D117)
     assert not (tmp_path / "week9").exists() and not (tmp_path / "README.md").exists()

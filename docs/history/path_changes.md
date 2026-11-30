@@ -276,3 +276,19 @@ Imports changed from `src.<module>` to `src.<folder>.<module>` (e.g. `src.fusion
 | `tests/test_terminal_summary.py` | `tests/unit/test_terminal_summary.py` |
 | `tests/test_where_it_helps.py` | `tests/unit/test_where_it_helps.py` |
 | `tests/test_emotion_rerank.py` | `tests/unit/test_emotion_rerank.py` (rules) and `tests/integration/test_rerank_equivalence.py` (presets, equivalence) |
+
+## Script names with a step number (D132)
+
+Every numbered script is now `<stage>_<step>_<what>.py`; the words (and week numbers) are kept.
+
+| Old | New |
+|---|---|
+| `scripts/07_final_figures.py` | `scripts/07_07_final_figures.py` |
+| `scripts/08_week9_figures.py` | `scripts/08_05_week9_figures.py` |
+| `scripts/09_combined_m7d.py` | `scripts/09_02_combined_m7d.py` |
+| `scripts/10_congruence_contrast.py` | `scripts/10_01_congruence_contrast.py` |
+| `scripts/11_diversity_final.py` | `scripts/10_02_diversity_final.py` |
+| `scripts/12_congruence_measures_ca2.py` | `scripts/11_01_congruence_measures_ca2.py` |
+| `scripts/13_segments_all_pairs.py` | `scripts/11_02_segments_all_pairs.py` |
+| `scripts/14_error_analysis_m7d.py` | `scripts/11_03_error_analysis_m7d.py` |
+| `scripts/15_rerank_equivalence.py` | `scripts/11_04_rerank_equivalence.py` |

@@ -80,7 +80,7 @@ weights) and `PRESETS["neural_plus_emotion"]` (three seed scores as a `(3, n)` a
 
 ## Proof that it is our models
 
-`python scripts/15_rerank_equivalence.py` recomputes both models on all 30,270 validation impressions (1,222,429 candidates): the largest
+`python scripts/11_04_rerank_equivalence.py` recomputes both models on all 30,270 validation impressions (1,222,429 candidates): the largest
 score difference is 0.0 and every per-impression AUC is identical (mean 0.6503 for M3b+, 0.6468 for M7d;
 `results/tables/rerank_equivalence_valid.json`). `tests/integration/test_rerank_equivalence.py` repeats the check on 5,000 impressions, and `tests/unit/test_emotion_rerank.py` tests
 every rule above.

@@ -7,9 +7,9 @@ Reads:  results/tables/final_all_metrics.csv, final_twin_gains_all_metrics.csv, 
         v7_dev_shuffled_controls.csv; src.config (history length).
 Writes: the PNGs of 1_method/, 2_data/, 4_analysis/ and 6_supporting_evidence/ listed in CHARTS (results/figures/), and the plotted
         numbers and exact label text of each in results/figure_data/ (same folder and name, .csv). Names and colours: src/utils/plot_style.py.
-        The other charts in those folders are written by 08_week9_figures, 09_combined_m7d, 10_*, 11_*, 13_* and the EDA scripts
+        The other charts in those folders are written by 08_05_week9_figures, 09_02_combined_m7d, 10_01_*, 10_02_*, 11_02_* and the EDA scripts
         (index: results/figures/README.md).
-Run:    python scripts/07_final_figures.py [--out DIR]
+Run:    python scripts/07_07_final_figures.py [--out DIR]
 """
 import argparse
 import json

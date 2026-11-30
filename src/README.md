@@ -73,7 +73,7 @@ integration tests and the scripts that use them. Start with the files marked **(
 | `behaviour_charts.py` | Charts for the week-7 behaviour experiments: white background, light gridlines, Okabe-Ito colours (no red or green), large fonts, a plain-language title and a one-line caption (what it shows, what to take away). |
 | `logic_check.py` | Proof that a presentation-only edit changed no logic: compare Python files as normalised syntax trees. |
 | `pipeline.py` | Make-style step runner: a step reruns only when its inputs, code, arguments or outputs changed. |
-| `plot_style.py` | One naming and colour scheme for every final chart (scripts/07_final_figures.py). |
+| `plot_style.py` | One naming and colour scheme for every final chart (scripts/07_07_final_figures.py). |
 | `provenance.py` | Provenance helpers: file hashes and the run information (time, versions, git commit) stored with results. |
 | `results_charts.py` | The results charts for the supervisor, built from saved tables only, with captions computed from the same numbers. |
 | `run_registry.py` | Run log, frozen model settings and the once-only dev guard shared by every model script. |

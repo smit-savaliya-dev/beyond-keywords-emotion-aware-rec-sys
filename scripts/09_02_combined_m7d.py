@@ -5,11 +5,11 @@ B1d = w z(LightGBM + emotion) + (1 - w) z(Neural + emotion, M7d), z-scores withi
 best valid weight is reported too, labelled optimistic. No model is trained or rerun: only saved score files are blended.
 
 Modes:
-  python scripts/09_combined_m7d.py            validation only (14 Nov): results/tables/combined_m7d_valid.csv, combined_m7d_valid_weights.csv
-  python scripts/09_combined_m7d.py --test     the ONE test-day read (15 Nov), allowed only after the freeze entry D111 is committed;
+  python scripts/09_02_combined_m7d.py            validation only (14 Nov): results/tables/combined_m7d_valid.csv, combined_m7d_valid_weights.csv
+  python scripts/09_02_combined_m7d.py --test     the ONE test-day read (15 Nov), allowed only after the freeze entry D111 is committed;
                                                writes combined_m7d_test.csv, the B1d score files, one new row in all_versions_full.csv
                                                and results/frozen/B1d_test_read.json (a second --test run refuses)
-  python scripts/09_combined_m7d.py --figure   the figure (results/figures/3_results/combined_m7d_comparison.png) from the saved CSVs only
+  python scripts/09_02_combined_m7d.py --figure   the figure (results/figures/3_results/combined_m7d_comparison.png) from the saved CSVs only
 """
 import argparse
 import importlib

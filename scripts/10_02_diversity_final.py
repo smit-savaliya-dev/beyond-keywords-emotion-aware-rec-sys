@@ -16,7 +16,7 @@ reader), Holm over all metrics x pairs per part, dz, and the difference in % of 
 Reads:  results/scores/<model>__{valid,dev}.parquet; data/processed behaviors (histories), news (category), news_emotion_labels_variants (v2b),
         news_emotion_features_v2 (go_pct). Writes: results/tables/diversity_final_{valid,test}.csv, diversity_final_per_model.csv;
         results/figures/4_analysis/{diversity_final,coverage_final}.png (plotted numbers: results/figure_data/4_analysis/, .csv).
-Run:    python scripts/11_diversity_final.py [--figures]
+Run:    python scripts/10_02_diversity_final.py [--figures]
 """
 import sys
 import textwrap

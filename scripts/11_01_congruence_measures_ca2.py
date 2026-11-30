@@ -14,7 +14,7 @@ Signals per candidate (reader = last 50 known history clicks; readers with an em
 
 Reads:  data/processed behaviors / impressions (fit, valid), news_emotion_features_v2 (go_pct), news_emotion_labels_variants (label_v2b).
 Writes: results/tables/congruence_measures_ca2.csv.
-Run:    python scripts/12_congruence_measures_ca2.py
+Run:    python scripts/11_01_congruence_measures_ca2.py
 """
 import numpy as np
 import pandas as pd

@@ -6,7 +6,7 @@ Reads:  data/processed behaviours, impressions and emotion features (valid only,
         results/scores/{M2_sbert,M3b_plus,M7d_nrms_emotion_fusion}__valid.parquet; the saved per-seed M6 validation scores
         data/processed/nrms_runs/M6_s{42,43,44}/valid_scores.npy; results/per_impression/{M3b_plus,M7d_nrms_emotion_fusion}__valid.parquet.
 Writes: results/tables/rerank_equivalence_valid.json (max absolute score difference, identical scores, mean AUC recomputed vs saved).
-Run:    python scripts/15_rerank_equivalence.py
+Run:    python scripts/11_04_rerank_equivalence.py
 """
 import json
 

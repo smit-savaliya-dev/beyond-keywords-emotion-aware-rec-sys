@@ -11,7 +11,7 @@ Writes: results/tables/congruence_vs_contrast_{deciles,controls,within_impressio
         results/figures/4_analysis/{congruence_curve,congruence_within_impression,mood_repair}.png and
         results/figures/6_supporting_evidence/congruence_controls.png (plotted numbers: results/figure_data/, same folder and name, .csv).
         --profile m7d: congruence_vs_contrast_m7d_profile_*.csv and 6_supporting_evidence/congruence_profile_comparison.png.
-Run:    python scripts/10_congruence_contrast.py
+Run:    python scripts/10_01_congruence_contrast.py
 """
 
 import numpy as np
