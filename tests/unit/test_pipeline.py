@@ -1,4 +1,4 @@
-"""Tests for src/utils/pipeline.py (step runner, stamps, hash cache), with small fakes: no internet, GPU or real lexicons."""
+"""Tests for src/utils/pipeline.py (step runner, stamps, hash cache)."""
 import json
 
 import pytest

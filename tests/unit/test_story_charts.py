@@ -1,4 +1,4 @@
-"""Tests for src/utils/story_charts.py, src/utils/results_charts.py and src/evaluation/results_tables.py, with small fakes: no internet, GPU or real lexicons."""
+"""Tests for src/utils/story_charts.py, src/utils/results_charts.py and src/evaluation/results_tables.py."""
 import pytest
 import numpy as np
 import pandas as pd

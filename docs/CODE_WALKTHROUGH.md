@@ -109,10 +109,10 @@ Then `docs/decisions.md` for why each choice was made, with the data part it cam
 ```bash
 python scripts/run_pipeline.py     # runs what is out of date (or --dry-run to see the plan), then prints the summary
 python scripts/show_results.py     # the summary alone, from saved tables
-python -m pytest -q                # all tests (about 5 minutes)
+python -m pytest -q                # all tests (about 2-3 minutes)
 ```
-`--rebuild` reruns every step except GPU scoring; dev runs are never part of the pipeline. Setup, data locations and the week 7-10 commands
-are in the README.
+`--rebuild` reruns every step except GPU scoring; dev runs are never part of the pipeline. Setup and data locations are in the
+[README](../README.md#setup); the week 7-10 commands in [guides/reproduction.md](guides/reproduction.md).
 
 ## Data-discipline rules
 - **fit / valid / dev.** fit trains and is used for analyses, valid chooses settings and replicates findings, dev is the final test. Each model runs on dev once

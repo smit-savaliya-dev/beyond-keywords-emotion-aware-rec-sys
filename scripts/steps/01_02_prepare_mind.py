@@ -29,14 +29,14 @@ def main():
     if not args.skip_official_check:
         problems += check_official_counts(summary)
     if problems:
-        print("\nCHECKS FAILED (nothing saved):")
+        print("\nChecks failed, nothing saved:")
         for p in problems:
             print(" -", p)
         sys.exit(1)
 
     save_all(news, beh, imps, summary, args.out)
     note = "" if args.skip_official_check else " (counts match official MIND-small)"
-    print(f"\nCHECKS: all passed{note}\nSaved to {args.out}")
+    print(f"\nAll checks passed{note}.\nSaved to {args.out}")
 
 
 if __name__ == "__main__":

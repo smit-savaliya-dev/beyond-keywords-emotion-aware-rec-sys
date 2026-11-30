@@ -1,4 +1,5 @@
-"""Tests for scripts/run_pipeline.py (step order, GPU flags, step selection), with small fakes: no internet, GPU or real lexicons."""
+"""The real step list of scripts/run_pipeline.py: every script exists, steps run in number order and read only outputs of earlier
+steps, no step runs on the test day or writes an archived file, only scoring steps need the GPU, and step names resolve."""
 import importlib.util
 import sys
 from pathlib import Path

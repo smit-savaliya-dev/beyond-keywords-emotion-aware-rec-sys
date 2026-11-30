@@ -1,4 +1,4 @@
-"""Tests for src/ranking/recency.py (earlier-click lists and paired controls), with small fakes: no internet, GPU or real lexicons."""
+"""Tests for src/ranking/recency.py (earlier-click lists and paired controls)."""
 import numpy as np
 import pandas as pd
 import pytest

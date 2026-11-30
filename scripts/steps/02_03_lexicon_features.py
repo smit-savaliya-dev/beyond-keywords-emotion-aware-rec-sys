@@ -90,7 +90,7 @@ def main():
         "n_items": len(lex), "run_info": run_info(),
     }
     (p / "news_emotion_lexicon_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    print(f"\n[done] {len(lex)} items -> news_emotion_nrc_features.parquet, news_emotion_go_vad.parquet")
+    print(f"\nSaved {len(lex)} items to news_emotion_nrc_features.parquet and news_emotion_go_vad.parquet")
 
 
 if __name__ == "__main__":

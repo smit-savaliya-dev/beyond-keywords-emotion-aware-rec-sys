@@ -56,7 +56,7 @@ def main():
     ap.add_argument("--processed", type=Path, default=PROCESSED)
     args = ap.parse_args()
     ok = all([run_part(p, args.processed) for p in args.parts])
-    print("\nHARNESS:", "ready" if ok else "BROKEN - fix before building any model")
+    print("\nHarness:", "ready" if ok else "broken, fix it before building any model")
     sys.exit(0 if ok else 1)
 
 

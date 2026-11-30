@@ -1,4 +1,4 @@
-"""Tests for src/models/sbert.py (pooling, resumable encoding, profile cosine), with small fakes: no internet, GPU or real lexicons."""
+"""Tests for src/models/sbert.py (pooling, resumable encoding, profile cosine)."""
 import json
 
 import numpy as np

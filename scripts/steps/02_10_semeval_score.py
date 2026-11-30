@@ -33,7 +33,7 @@ def main():
     raw.to_parquet(p / "semeval_raw28.parquet", index=False)
     meta = {**settings, "n_items": len(raw), "citation": SEMEVAL_CITATION, "run_info": run_info()}
     (p / "semeval_raw28_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    print(f"[done] {len(raw)} headlines scored")
+    print(f"{len(raw)} headlines scored.")
 
 
 if __name__ == "__main__":

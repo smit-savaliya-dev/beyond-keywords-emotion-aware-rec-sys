@@ -118,7 +118,7 @@ def main():
     for field, max_len, bs in [("title", args.title_max_length, args.title_batch_size),
                                ("abstract", args.abstract_max_length, args.abstract_batch_size)]:
         texts = field_texts(news, field)
-        print(f"\n== {field}: {len(texts)} non-empty texts, max_length {max_len}, batch {bs}")
+        print(f"\nScoring {field}: {len(texts)} non-empty texts, max_length {max_len}, batch {bs}")
         settings = {"model": args.model, "max_length": max_len, "field": field}
         raws[field] = label_corpus(texts, clf, args.processed / f"emotion_chunks_{field}", settings,
                                    args.chunk_size, bs, text_col=field)
@@ -161,7 +161,7 @@ def main():
         "run_info": run_info(),
     }
     (p / "news_emotion_weighted_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    print(f"\n[done] {len(weighted)} items ({meta['n_with_abstract']} with abstract)\n")
+    print(f"\nScored {len(weighted)} items ({meta['n_with_abstract']} with an abstract).\n")
     report(p)
 
 

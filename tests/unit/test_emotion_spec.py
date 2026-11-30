@@ -1,4 +1,4 @@
-"""Tests for src/emotion/emotion_spec.py (spec loading, hash lock, replication rule), with small fakes: no internet, GPU or real lexicons."""
+"""Tests for src/emotion/emotion_spec.py (spec loading, hash lock, replication rule)."""
 import json
 import re
 

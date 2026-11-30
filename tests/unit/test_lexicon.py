@@ -1,4 +1,4 @@
-"""Tests for src/emotion/lexicon.py (NRC loaders, tokeniser, lexicon features), with small fakes: no internet, GPU or real lexicons."""
+"""Tests for src/emotion/lexicon.py (NRC loaders, tokeniser, lexicon features)."""
 import numpy as np
 import pytest
 

@@ -1,4 +1,5 @@
-"""Metric validation. Run: pytest -q   (all must pass before any modelling)."""
+"""Tests for src/evaluation/metrics.py: hand-worked lists, sklearn AUC with ties, the official MIND MRR and nDCG code, and lists
+shorter than k. Every model is scored with these functions, so they are checked first."""
 import numpy as np
 import pytest
 from sklearn.metrics import roc_auc_score
@@ -23,7 +24,7 @@ def mind_ndcg(y_true, y_score, k):
     return mind_dcg(y_true, y_score, k) / mind_dcg(y_true, y_true, k)
 
 
-# --- 1. hand-checked toy cases (same as the handbook) ---------------------------
+# --- 1. hand-checked toy cases (values worked out on paper) ---------------------
 @pytest.mark.parametrize("labels, scores, exp_auc, exp_mrr, exp_ndcg5", [
     ([1, 0, 0, 0], [0.9, 0.5, 0.3, 0.1], 1.00, 1.00, 1.00),
     ([1, 0, 0, 0], [0.1, 0.5, 0.3, 0.9], 0.00, 0.25, 1 / np.log2(5)),
@@ -94,7 +95,7 @@ def test_list_shorter_than_k():
 
 
 def test_ties_are_not_resolved_by_log_order():
-    # clicked item is logged first; a constant scorer must NOT always rank it first
+    # the clicked item is logged first, so a tie-break by log order would always rank it first
     rng = np.random.default_rng(1)
     mrrs = [impression_metrics([1] + [0] * 9, [0.0] * 10, rng=rng)["mrr"] for _ in range(2000)]
     assert np.mean(mrrs) == pytest.approx(np.mean(1 / np.arange(1, 11)), abs=0.02)

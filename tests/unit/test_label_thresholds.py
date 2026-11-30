@@ -1,4 +1,4 @@
-"""Tests for src/emotion/label_thresholds.py (threshold views of labels), with small fakes: no internet, GPU or real lexicons."""
+"""Tests for src/emotion/label_thresholds.py (threshold views of labels)."""
 import numpy as np
 import pandas as pd
 

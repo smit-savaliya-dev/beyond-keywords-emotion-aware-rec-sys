@@ -1,5 +1,4 @@
-"""Tests for src/ranking/behaviour.py (consistency, windows, same-day profiles, drift, exposure, personas) and its leakage rules, with small fakes:
-no internet, GPU or real lexicons."""
+"""Tests for src/ranking/behaviour.py (consistency, windows, same-day profiles, drift, exposure, personas) and its leakage rules."""
 import numpy as np
 import pandas as pd
 import pytest

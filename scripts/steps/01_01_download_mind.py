@@ -18,16 +18,16 @@ def main():
         out_dir = RAW / split
         zip_path = RAW / f"MINDsmall_{split}.zip"
         if list(out_dir.rglob("behaviors.tsv")):
-            print(f"[skip] {split}: already unzipped")
+            print(f"{split}: already unzipped, skipping")
             continue
         if not zip_path.exists():
-            print(f"[download] {url}")
+            print(f"Downloading {url}...")
             urllib.request.urlretrieve(url, zip_path)
         with zipfile.ZipFile(zip_path) as z:
             z.extractall(out_dir)
         if not list(out_dir.rglob("behaviors.tsv")):
             raise SystemExit(f"{split}: behaviors.tsv missing after unzip")
-        print(f"[ok] {split}")
+        print(f"{split}: ready")
 
 
 if __name__ == "__main__":

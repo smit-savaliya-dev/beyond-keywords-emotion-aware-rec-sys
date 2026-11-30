@@ -109,7 +109,7 @@ def level(rows, data):
 
 
 LEVELS = {0: "install Python 3.11 and the packages first (README, Setup)",
-          1: "python -m pytest -q; python scripts/show_results.py; python scripts/demo.py table; the chart commands (README, step 9)",
+          1: "python -m pytest -q; python scripts/show_results.py; python scripts/demo.py table; the chart commands (docs/guides/reproduction.md, step 9)",
           2: "level 1 + python scripts/run_pipeline.py --only 01_02 01_03 01_04 04_01 04_02 --skip-tests (CPU smoke path)",
           3: "level 2 + python scripts/run_pipeline.py (the full pipeline; GPU steps need --force-step the first time)"}
 

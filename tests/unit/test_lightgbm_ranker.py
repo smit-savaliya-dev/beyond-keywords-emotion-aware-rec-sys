@@ -1,4 +1,4 @@
-"""Tests for src/models/lightgbm_ranker.py (features, leakage rule, training, controls), with small fakes: no internet, GPU or real lexicons."""
+"""Tests for src/models/lightgbm_ranker.py (features, leakage rule, training, controls)."""
 import numpy as np
 import pandas as pd
 import pytest

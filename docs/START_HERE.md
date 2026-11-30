@@ -26,7 +26,7 @@ python scripts/tools/check_setup.py           # what works on this computer, wha
 ```
 Put MIND-small in `data/raw/train/` and `data/raw/dev/`, and the NRC lexicons in `data/external/nrc/` (never commit them).
 Step `01_05_download_semeval` downloads SemEval-2007 into `data/external/semeval2007/` (git-ignored, needs `curl`).
-The week 7-10 scripts (`06_*` to `11_*`) are run by hand in order; see the README.
+The week 7-10 scripts (`06_*` to `11_*`) are run by hand in order; see [guides/reproduction.md](guides/reproduction.md).
 
 ## Where things live
 | Path | What |
@@ -53,7 +53,8 @@ The week 7-10 scripts (`06_*` to `11_*`) are run by hand in order; see the READM
 3. **Method** (`docs/method/`): [changes_from_ca2.md](method/changes_from_ca2.md) (what changed from the proposal and why),
    [methodology_notes.md](method/methodology_notes.md), [limitations.md](method/limitations.md), [ethics.md](method/ethics.md).
 4. **Guides** (`docs/guides/`): [figures_guide.md](guides/figures_guide.md) (the 10 presentation figures), [demo_script.md](guides/demo_script.md),
-   [configuration_manual_notes.md](guides/configuration_manual_notes.md) (install, data, run levels, troubleshooting).
+   [configuration_manual_notes.md](guides/configuration_manual_notes.md) (install, data, run levels, troubleshooting),
+   [reproduction.md](guides/reproduction.md) (pipeline, every step and the weekly scripts in order).
    For other projects: [evaluation_checklist.md](guides/evaluation_checklist.md) (eight checks with our evidence) and [reranker.md](guides/reranker.md)
    (the reusable emotion re-ranker).
 5. [decisions.md](decisions.md): every decision, with alternatives and evidence (D01-D133).

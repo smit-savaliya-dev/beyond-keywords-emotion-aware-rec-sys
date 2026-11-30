@@ -91,7 +91,7 @@ def main():
         doc = save_frozen(M1_NAME, best_cfg, evidence)
         print("\n" + grid.to_string(index=False))
         if warn:
-            print(f"WARNING: valid {SELECTION_METRIC} > {LEAKAGE_AUC_WARN}: check for leakage before trusting this")
+            print(f"Warning: valid {SELECTION_METRIC} is above {LEAKAGE_AUC_WARN}; check for leakage before trusting it")
         print(f"\nchosen {best_cfg} (valid {SELECTION_METRIC} {best[SELECTION_METRIC]:.4f}); "
               f"record '{frozen_marker(M1_NAME, doc['config_hash'])}' in docs/decisions.md before --final-dev")
         return

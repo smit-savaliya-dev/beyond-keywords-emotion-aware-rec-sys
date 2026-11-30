@@ -1,4 +1,4 @@
-"""Tests for src/evaluation/stats.py, src/utils/run_registry.py and src/models/baselines.py, with small fakes: no internet, GPU or real lexicons."""
+"""Tests for src/evaluation/stats.py, src/utils/run_registry.py and src/models/baselines.py."""
 import json
 
 import numpy as np
@@ -42,7 +42,7 @@ def test_compare_models_alignment_and_holm():
         compare_models(per_a, per_b.iloc[:2], ["auc"])
 
 
-# ---------- experiments ----------
+# ---------- run log and frozen settings ----------
 
 def test_run_log_appends_rows(tmp_path):
     log = tmp_path / "runs.csv"

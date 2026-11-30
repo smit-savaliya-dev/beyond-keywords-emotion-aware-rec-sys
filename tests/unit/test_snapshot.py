@@ -1,4 +1,4 @@
-"""Tests for src/utils/snapshot.py (tolerance and byte-for-byte comparison), with small fakes: no internet, GPU or real lexicons."""
+"""Tests for src/utils/snapshot.py (tolerance and byte-for-byte comparison)."""
 import json
 
 import numpy as np

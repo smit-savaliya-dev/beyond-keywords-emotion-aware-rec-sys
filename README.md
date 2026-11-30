@@ -1,238 +1,198 @@
-# Beyond Keywords: Emotion-Aware Ranking
+# Beyond Keywords: Emotion-Aware News Ranking
 
-**Research question.** Does the emotional context inferred from a reader's recent reading improve news click ranking beyond matching
-content? Each model is built as a twin pair, without and with emotion, on MIND-small (Microsoft News): trained on 9-13 Nov, settings chosen
-on 14 Nov (validation), tested once on 15 Nov (test day). MSc Data Analytics Research Practicum, NCI.
-Demo platform: [AURA](https://github.com/smit-savaliya-dev/aura-ai-powered-emotion-aware-ad-recommender-platform).
+**Does the emotional tone of what a reader has recently clicked help rank what they click next, beyond matching the content?**
 
-**Reviewing this project? Read [docs/START_HERE.md](docs/START_HERE.md) and [docs/CODE_WALKTHROUGH.md](docs/CODE_WALKTHROUGH.md) first**
-(reading order, folder map, run order, where results live).
+MSc Data Analytics Research Practicum, National College of Ireland. Data: MIND-small (Microsoft News). Demo platform built on this work:
+[AURA](https://github.com/smit-savaliya-dev/aura-ai-powered-emotion-aware-ad-recommender-platform).
 
-## Key results (test day, standard setting: previous days only)
-Source: `results/tables/final_metrics_all_models.csv` and `final_emotion_gains_all_metrics.csv` (`scripts/steps/08_03_final_metrics.py`, D109).
-Emotion gain = emotion model minus its twin on the same test-day lists; 95% CI clustered by user; Holm over 4 pairs x 8 metrics.
+## In short
 
-| Model | Code | AUC | nDCG@10 | MRR | HR@10 | Emotion gain in AUC (95% CI, Holm p) |
-|---|---|---|---|---|---|---|
-| Popularity | M0_popularity | 0.5890 | 0.3506 | 0.2749 | 0.6599 |  |
-| Keyword match (TF-IDF) | M1_tfidf | 0.5744 | 0.3554 | 0.2759 | 0.6710 |  |
-| Meaning match (Sentence-BERT) | M2_sbert | 0.6253 | 0.3850 | 0.2979 | 0.7116 |  |
-| Meaning + emotion | M3b_plus | 0.6293 | 0.3865 | 0.2991 | 0.7134 | +0.0040 (+0.0034 to +0.0046, 1e-35) |
-| LightGBM ranker | M4v6_R1 | 0.6645 | 0.4164 | 0.3224 | 0.7502 |  |
-| LightGBM + emotion | M5v6_R1 | 0.6696 | 0.4198 | 0.3248 | 0.7545 | +0.0051 (+0.0043 to +0.0058, 8e-38) |
-| Neural ranker (NRMS) | M6_nrms | 0.6082 | 0.3658 | 0.2784 | 0.7030 |  |
-| Neural + emotion | M7d_nrms_emotion_fusion | 0.6136 | 0.3687 | 0.2803 | 0.7072 | +0.0053 (+0.0046 to +0.0061, 6e-41) |
-| Combined ranker | B0_R1 | 0.6628 | 0.4159 | 0.3208 | 0.7540 |  |
-| Combined + emotion | B1_R1_same_weight | 0.6651 | 0.4177 | 0.3218 | 0.7571 | +0.0023 (+0.0016 to +0.0030, 3e-09) |
+Recommenders usually match *what* an article is about. This project tests whether *how it feels* adds anything. Every article gets
+emotion scores from its title and abstract; every reader gets an emotion profile from their last 50 clicks; the match between the two is
+added to four kinds of ranker. Each ranker is built twice, without and with emotion, tuned the same way, and the twins are compared on one
+held-out day of news clicks.
 
-- Emotion raises AUC for every pair; of the 32 pair x metric gains tested (8 metrics), 29 are significant and positive and none is a significant loss.
-- With same-day clicks (real-time setting, secondary) emotion adds +0.0007 AUC (Holm p 0.069, not significant).
-- Readers click emotionally congruent news (2.4x click rate from the least to the most similar decile on validation), and emotion matching
-  narrows the top 10 only slightly (`docs/results/week10_findings.md`).
-- Effects are small (dz 0.02-0.05). The final LightGBM pair is below the week-6 LightGBM (0.6739) on the test day, so the claim is "emotion
-  beats its fairly tuned twin", not "emotion gives the best recommender" (`docs/results/final_results_table.md`, claims allowed / not allowed).
+**Answer: yes, a little, and reliably.** Emotion improves all four rankers on the test day (+0.0023 to +0.0053 AUC), 29 of 32
+ranker x metric gains are significant after Holm correction, and none is a significant loss. The effect is small; for the LightGBM ranker
+it repeats on four rolling time folds and disappears once the ranker also sees same-day clicks, and with shuffled clicks the rankers fall to
+chance.
 
-**More:** every model version: [docs/results/final_results_table.md](docs/results/final_results_table.md) and `results/tables/all_versions_full.csv`;
-charts: [results/figures/](results/figures/README.md) (final set; older charts in `archive/figures/`); what changed from the proposal:
-[docs/method/changes_from_ca2.md](docs/method/changes_from_ca2.md); [limitations](docs/method/limitations.md); [ethics](docs/method/ethics.md); decisions D01-D133:
-[docs/decisions.md](docs/decisions.md).
+## Key results
 
-## Use the re-ranker
-`src/ranking/emotion_rerank.py` adds an emotion signal to any ranker's candidate list (numpy only; copy the file if you like). It is the exact
-recipe of our Meaning + emotion and Neural + emotion models (identical scores on all 30,270 validation impressions,
-`results/tables/rerank_equivalence_valid.json`). Guide, settings and when not to use it: [docs/guides/reranker.md](docs/guides/reranker.md).
-```python
-from src.emotion_rerank import emotion_rerank, PRESETS
-r = emotion_rerank(base_scores, candidate_emotions, history_emotions, corpus_mean=catalogue_mean, weight=0.2)   # weight capped at 0.3
-r.order, r.rank_change, r.emotion_contribution
-```
-`python scripts/demo.py rerank-example` shows a 5-article example.
+Test day (15 Nov 2019; 73,152 impressions, 50,000 users), standard setting: features use previous days only. Gain = emotion model minus
+its twin on the same lists, 95% CI clustered by user, Holm over 4 pairs x 8 metrics.
 
-**Evaluating your own recommender?** [docs/guides/evaluation_checklist.md](docs/guides/evaluation_checklist.md) turns our method into eight checks
-(twins, time folds, same-day leakage, item-ID features, shuffled controls, freeze-then-test, statistics, reporting every variant), each
-with our evidence and a minimum version for small projects.
+| Approach | Without emotion (AUC) | With emotion (AUC) | Gain in AUC (95% CI) | nDCG@10 without / with |
+|---|---|---|---|---|
+| Popularity (baseline) | 0.5890 | | | 0.3506 |
+| Keyword match, TF-IDF (baseline) | 0.5744 | | | 0.3554 |
+| Meaning match (Sentence-BERT) | 0.6253 | 0.6293 | **+0.0040** (+0.0034 to +0.0046) | 0.3850 / 0.3865 |
+| LightGBM ranker | 0.6645 | **0.6696** | **+0.0051** (+0.0043 to +0.0058) | 0.4164 / **0.4198** |
+| Neural ranker (NRMS) | 0.6082 | 0.6136 | **+0.0053** (+0.0046 to +0.0061) | 0.3658 / 0.3687 |
+| Combined (LightGBM + NRMS) | 0.6628 | 0.6651 | **+0.0023** (+0.0016 to +0.0030) | 0.4159 / 0.4177 |
 
-## Folder map
-| Folder | What |
-|---|---|
-| `src/` | all logic: `data/` (MIND preparation), `emotion/` (detection and labelling), `models/` (recommenders), `ranking/` (matching and fusion), `evaluation/` (metrics and statistics), `utils/` (shared utilities); `config.py` holds every setting |
-| `scripts/` | the three entry points `run_pipeline.py`, `show_results.py`, `demo.py`; `steps/`: the numbered scripts in run order (`01` data ... `11` final checks); `tools/`: helpers |
-| `tests/` | `unit/` (one file per module, small fakes) and `integration/` (saved results, docs, pipeline wiring); no data, GPU or internet needed |
-| `config/` | frozen emotion specifications |
-| `docs/` | `START_HERE.md`, `CODE_WALKTHROUGH.md`, `decisions.md`; `results/`, `method/`, `guides/`, `checks/`, `history/` |
-| `results/tables/` | every result table (index in its README) |
-| `results/figures/` | every final chart, PNG, in six folders: method, data, results, analysis, EDA, supporting evidence (index in its README) |
-| `results/figure_data/` | the numbers behind each chart, same folders and names |
-| `results/frozen/` | frozen model settings |
-| `archive/` | superseded charts and tables, cancelled hand-labelling material, clean-up proof records |
-| `data/` | raw and processed data (git-ignored; not redistributed) |
+All four AUC gains have Holm p below 1e-8; effect sizes are small (dz 0.024-0.051). Sources: `results/tables/final_metrics_all_models.csv`,
+`final_emotion_gains_all_metrics.csv`; all 8 metrics (AUC, MRR, nDCG@5/10, P@5, R@10, HR@5/10) and every earlier model version are in
+[docs/results/final_results_table.md](docs/results/final_results_table.md).
 
-## Model names
-| Name in charts | Code | Built by |
+<p align="center">
+  <img src="results/figures/3_results/03_auc.png" width="49%" alt="AUC of every final model, without and with emotion">
+  <img src="results/figures/3_results/11_emotion_gain_auc.png" width="49%" alt="AUC gain from emotion per approach with 95% intervals">
+</p>
+
+## Findings
+
+| # | Finding | Evidence |
 |---|---|---|
-| Popularity, Keyword match (TF-IDF) | M0_popularity, M1_tfidf | `04_01`, `04_02` |
-| Meaning match (Sentence-BERT) / + emotion | M2_sbert / M3b_plus | `04_05` / `06_07` |
-| LightGBM ranker / + emotion (standard setting) | M4v6_R1 / M5v6_R1 | `08_01` |
-| LightGBM ranker / + emotion (real-time setting) | M4v6 / M5v6 | `07_02` |
-| Neural ranker (NRMS) / + emotion | M6_nrms / M7d_nrms_emotion_fusion | `07_03` / `09_01` |
-| Combined ranker / + emotion | B0_R1 / B1_R1 at B0_R1's blend weight | `08_02` (blends), `08_04` |
-| Earlier versions (shown as "earlier version") | M3_sbert_emotion, M7b_nrms_emotion_gated, M4/M5_lightgbm, M5b | see `docs/results/final_results_table.md` |
+| 1 | A signal exists before any model: clicked articles match the reader's emotion profile better than skipped ones in the same list (personal match dz 0.25 on training days, 0.24 on validation) | `2_data/emotion_match_signal.png` |
+| 2 | Emotion beats a fairly tuned twin for every approach, on 29 of 32 ranker x metric pairs, with no significant loss | `3_results/02_emotion_gain_table.png` |
+| 3 | The LightGBM gain repeats on all four rolling time folds, above seed noise; with clicks shuffled inside each list the LightGBM and Combined rankers score 0.501-0.502 (chance) | `6_supporting_evidence/fold_evidence.png`, `controls.png` |
+| 4 | With same-day clicks available (real-time setting) the LightGBM gain shrinks to +0.0007 AUC, not significant (Holm p 0.069): recent clicks already carry the signal | `3_results/10_two_settings.png` |
+| 5 | Readers click emotionally *similar* news: in 63.2% of validation lists the clicked article is the more similar one (50.8% with shuffled clicks), and the click rate rises 2.41x from the least to the most similar decile. No sign of mood repair | `4_analysis/congruence_curve.png`, `mood_repair.png` |
+| 6 | The gain is largest when the clicked article is sad, angry or fearful and smallest for joyful ones (validation, exploratory) | `4_analysis/gain_by_segment_all_pairs.png` |
+| 7 | The cost is small: the share of the reader's own emotion in the top 10 rises by 0.6-3.1%, emotional variety changes by under 1%, catalogue coverage never falls | `4_analysis/diversity_final.png` |
 
-## The commands to know
-```bash
-python scripts/run_pipeline.py --dry-run     # what would run and why; runs nothing
-python scripts/run_pipeline.py               # run what is out of date, then print the summary
-python scripts/show_results.py               # only the summary, from saved tables
-python -m pytest -q                          # all tests: tests/unit (fakes) and tests/integration (saved results); no data, GPU or internet needed
+Chart paths are under `results/figures/`; [results/figures/README.md](results/figures/README.md) lists every chart with its take-away.
+
+**What the evidence does not support.** Emotion does not give the best recommender: an earlier LightGBM without emotion scored 0.6739
+on the test day, above the final twin pair, and was correctly not chosen because the choice was made on validation. The claim is that
+emotion beats its fairly tuned twin. Congruence is an observed association, not a cause. See the claims allowed and not allowed in
+[final_results_table.md](docs/results/final_results_table.md).
+
+## Method
+
+```mermaid
+flowchart LR
+    A[MIND-small click logs<br/>9-15 Nov 2019] --> B[Article text<br/>title + abstract]
+    B --> C[Article emotion scores<br/>GoEmotions + NRC lexicons]
+    A --> D[Reader history<br/>last 50 clicks]
+    C --> E[Reader emotion profile]
+    D --> E
+    C --> F[Personal emotion match<br/>reader vs article, minus corpus average]
+    E --> F
+    A --> G[Base rankers<br/>Meaning, LightGBM, Neural, Combined]
+    G --> H[Twin without emotion]
+    G --> I[Twin with emotion]
+    F --> I
+    H --> J[Paired test-day comparison<br/>8 metrics, user-clustered CIs, Holm]
+    I --> J
 ```
+
+What this shows:
+Article emotions and the reader's recent clicks give a personal emotion match. Each base ranker is built twice, with and without that match, and the two twins are compared on the same test-day lists.
+
+- **Emotion layer.** GoEmotions (RoBERTa, 28 labels) scores title and abstract separately; scores become 8 emotion percentiles per
+  article; NRC EmoLex and VAD lexicons are a second source. Checked against human ratings on SemEval-2007 headlines: Spearman 0.19-0.72,
+  higher than the lexicons on every emotion (`6_supporting_evidence/emotion_validation.png`).
+- **Personal match.** cos(article, reader profile) - cos(article, corpus mean): how much closer an article is to *this* reader than to the
+  average article. Readers without history get the corpus profile, so their match is 0.
+- **Twins.** Meaning match (Sentence-BERT) vs + emotion by late fusion; LightGBM LambdaRank vs + reader-relative emotion features; NRMS vs +
+  emotion by late fusion per seed; Combined blends. Within each pair only the emotion part differs (the LightGBM twins also share their
+  search budget and seeds).
+- **Evaluation design.** Train on 9-13 Nov (126,695 impressions), choose settings on 14 Nov (30,270), test once on 15 Nov (73,152).
+  Settings are frozen and committed before the single test-day run of each model. Rolling time folds, shuffled-label and shuffled-emotion
+  controls, and a previous-days-only feature setting guard against leakage and item memorisation.
+
+Every choice, with its alternatives and evidence, is in the decision log ([docs/decisions.md](docs/decisions.md), D01-D133).
+
+## For researchers and practitioners
+
+- **Reusable emotion re-ranker.** [`src/ranking/emotion_rerank.py`](src/ranking/emotion_rerank.py) adds a capped emotion signal to any
+  ranker's candidate list (numpy only). Its presets reproduce our Meaning + emotion and Neural + emotion scores exactly on all 30,270
+  validation impressions (1,222,429 candidates, `results/tables/rerank_equivalence_valid.json`). Guide, settings and when not to use it:
+  [docs/guides/reranker.md](docs/guides/reranker.md).
+
+  ```python
+  from src.ranking.emotion_rerank import emotion_rerank
+  r = emotion_rerank(base_scores, candidate_emotions, history_emotions, corpus_mean=catalogue_mean, weight=0.2)  # weight capped at 0.3
+  r.order, r.rank_change, r.emotion_contribution
+  ```
+- **Evaluation checklist.** [docs/guides/evaluation_checklist.md](docs/guides/evaluation_checklist.md): eight checks that kept this study
+  honest (twin models, rolling folds, same-day leakage, item-ID features, shuffled controls, freeze then test once, clustered statistics,
+  reporting every variant), each with our evidence and a minimum version for small projects.
+
+## Quick start
+
+```bash
+git clone https://github.com/smit-savaliya-dev/beyond-keywords-emotion-aware-rec-sys.git
+cd beyond-keywords-emotion-aware-rec-sys
+python -m venv .venv && .venv\Scripts\activate       # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt                      # requirements-lock.txt: the exact versions used
+python scripts/tools/check_setup.py                  # what is installed, what is missing, which run level works
+
+python -m pytest -q                                  # 322 tests; no data, GPU or internet needed
+python scripts/show_results.py --final               # the final table, from saved results
+python scripts/demo.py rerank-example                # the re-ranker on a 5-article example
+```
+
+| Level | Needs | What you can run | Time |
+|---|---|---|---|
+| 1 | Python 3.11 + packages | tests, result summaries, the demo, every chart rebuilt from saved tables | minutes |
+| 2 | + MIND-small (0.2 GB) | the CPU smoke path of the pipeline: `python scripts/run_pipeline.py --only 01_02 01_03 01_04 04_01 04_02 --skip-tests` | 5-9 min |
+| 3 | + NRC lexicons, GPU recommended, about 35 GB disk | the full pipeline and the weekly scripts | hours |
+
+Step-by-step reproduction: [docs/guides/reproduction.md](docs/guides/reproduction.md). Requirements, timings and troubleshooting:
+[docs/guides/configuration_manual_notes.md](docs/guides/configuration_manual_notes.md).
 
 ## Setup
-```bash
-python -m venv .venv && .venv\Scripts\activate      # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-python scripts/tools/check_setup.py                 # what is installed and present, what is missing, which run level works
+
+Data is not redistributed (MIND and the NRC lexicons have their own licences).
+- **MIND-small**: put `news.tsv` and `behaviors.tsv` in `data/raw/train/` and `data/raw/dev/`, or let pipeline step `01_01` download them.
+- **NRC lexicons** (research-only licence, never commit): unzip so these files exist:
+  `data/external/nrc/NRC-Emotion-Lexicon/NRC-Emotion-Lexicon-Wordlevel-v0.92.txt` ([EmoLex](https://saifmohammad.com/WebPages/NRC-Emotion-Lexicon.htm)) and
+  `data/external/nrc/NRC-VAD-Lexicon-v2.1/NRC-VAD-Lexicon-v2.1.txt` ([NRC VAD](https://saifmohammad.com/WebPages/nrc-vad.html)).
+- **SemEval-2007 Task 14** (external validation): downloaded by pipeline step `01_05` into `data/external/semeval2007/` (needs `curl`).
+- **Settings**: all paths, seeds (42) and experiment constants are in `src/config.py`; frozen model settings in `results/frozen/`. No API
+  keys or environment variables are needed.
+
+## Repository structure
+
 ```
-Requirements, run levels with measured times and troubleshooting: [docs/guides/configuration_manual_notes.md](docs/guides/configuration_manual_notes.md).
+src/                  all logic
+  config.py           every path, seed and experiment setting
+  data/               MIND-small parsing, integrity checks, EDA
+  emotion/            GoEmotions scoring, NRC lexicons, emotion specification, SemEval validation
+  models/             popularity, TF-IDF, Sentence-BERT, LightGBM rankers and features, NRMS
+  ranking/            reader profiles, personal emotion match, fusion, reusable re-ranker
+  evaluation/         evaluation path, ranking metrics, paired statistics, subgroups
+  utils/              pipeline runner, run registry, charts, terminal summary
+scripts/              run_pipeline.py, show_results.py, demo.py
+  steps/              numbered scripts in run order: 01 data ... 11 final checks
+  tools/              setup check, proof tools, optional checks
+tests/                unit/ (small fakes) and integration/ (saved results, docs, layout)
+results/              tables/, figures/ (PNG, six folders), figure_data/, frozen/
+docs/                 START_HERE, CODE_WALKTHROUGH, decisions; results/, method/, guides/, checks/, history/
+config/               frozen emotion specifications (hash-locked)
+archive/              superseded charts and tables, proof records
+```
 
-Put MIND-small in `data/raw/train/` and `data/raw/dev/` (`news.tsv`, `behaviors.tsv`), or let step `01_01_download_mind` download it.
-NRC lexicons (research-only licence, git-ignored, never commit). Unzip so these files exist:
-- `data/external/nrc/NRC-Emotion-Lexicon/NRC-Emotion-Lexicon-Wordlevel-v0.92.txt` ([EmoLex](https://saifmohammad.com/WebPages/NRC-Emotion-Lexicon.htm))
-- `data/external/nrc/NRC-VAD-Lexicon-v2.1/NRC-VAD-Lexicon-v2.1.txt` ([NRC VAD](https://saifmohammad.com/WebPages/nrc-vad.html); v1 also works, set `VAD_PATH`)
+## Where to read next
 
-External validation data: SemEval-2007 Task 14 Affective Text (Strapparava & Mihalcea, 2007), fetched by step `01_05_download_semeval`
-into `data/external/semeval2007/` (git-ignored).
+| If you want | Read |
+|---|---|
+| A guided tour of the code | [docs/START_HERE.md](docs/START_HERE.md), [docs/CODE_WALKTHROUGH.md](docs/CODE_WALKTHROUGH.md) |
+| Every model version and the claims allowed | [docs/results/final_results_table.md](docs/results/final_results_table.md) |
+| Congruence, diversity and the week-10 analyses | [docs/results/week10_findings.md](docs/results/week10_findings.md) |
+| Why the method is what it is | [docs/method/methodology_notes.md](docs/method/methodology_notes.md), [docs/method/changes_from_ca2.md](docs/method/changes_from_ca2.md) |
+| Limitations and ethics | [docs/method/limitations.md](docs/method/limitations.md), [docs/method/ethics.md](docs/method/ethics.md) |
+| The figures for a talk | [docs/guides/figures_guide.md](docs/guides/figures_guide.md) |
+| How results were checked | [docs/checks/code_review.md](docs/checks/code_review.md), [docs/checks/reproducibility_check.md](docs/checks/reproducibility_check.md) |
 
-## How the pipeline works
-Steps run in order and stop at the first failure. A step reruns only if its data inputs, its code (the script and the `src/` modules it
-imports), the config constants it uses, its arguments or its outputs changed (content hashes; state in `data/processed/.pipeline/`).
-A step id is the script name without `.py`; a stage (`04`) or a step number (`04_06`) also works where a step is expected.
-- `--rebuild` reruns every step except GPU scoring. Dev runs are never in the pipeline.
-- GPU steps never start on their own while their outputs exist; run them with `--force-step 02_01`, `02_02`, `02_10` or `04_04`.
-- `--force-step 03_01` reruns one step; `--from 03_01` reruns it and everything after; `--only 03_01 03_02` limits the run; `--force` reruns all.
-- `--adopt` (once, e.g. after restoring results) records existing outputs as current without rerunning them.
-- `--skip-tests`, `--skip-official-check`.
+## Limitations
 
-## Run order
-| Step | Script | Part | Output |
-|---|---|---|---|
-| 01_01 | `01_01_download_mind.py` | - | `data/raw` (create-only) |
-| 01_02 | `01_02_prepare_mind.py` | all | news, behaviors, impressions parquet |
-| 01_03 | `01_03_harness_check.py` | valid | fake-model checks of the harness |
-| 01_04 | `01_04_eda.py` | fit | EDA figures |
-| 01_05 | `01_05_download_semeval.py` | - | SemEval-2007 Task 14 headlines and gold (create-only, needs `curl`) |
-| 02_01 | `02_01_label_combined.py` | items | combined-text GoEmotions baseline (GPU, resumable) |
-| 02_02 | `02_02_score_fields.py` | items | title, abstract, weighted GoEmotions, go_* (GPU, resumable) |
-| 02_03 | `02_03_lexicon_features.py` | items | nrc_*, vad_*, go_vad_* |
-| 02_04 | `02_04_merge_features.py` | items | `news_emotion_features.parquet` |
-| 02_05 | `02_05_diagnostics.py` | items | distributions, cross-source correlations |
-| 02_06 | `02_06_thresholds.py` | items | neutral share per pre-declared v1 threshold |
-| 02_07 | `02_07_v2_grid.py` | fit + valid | title weight and threshold grid, selection rule D30 |
-| 02_08 | `02_08_v2_features.py` | items | v2 raw scores, labels, features, 60 examples |
-| 02_09 | `02_09_label_variants.py` | items | stance-excluded labels v2b, v2c |
-| 02_10 | `02_10_semeval_score.py` | SemEval | GoEmotions on 1,250 headlines (small GPU job, resumable) |
-| 03_01 | `03_01_click_signal.py` | fit | item emotion vs clicks |
-| 03_02 | `03_02_congruence.py` | fit | history-profile congruence with controls |
-| 03_03 | `03_03_spec_v1_replication.py` | valid | evidence behind `config/emotion_spec_v1.json` |
-| 03_04 | `03_04_spec_v2_replication.py` | fit + valid | evidence behind `config/emotion_spec_v2.json` |
-| 03_05 | `03_05_context_windows.py` | fit + valid | short-term vs long-term context, history column |
-| 03_06 | `03_06_true_recency.py` | fit + valid | true recency from earlier log clicks, analysis only |
-| 03_07 | `03_07_percentile_robustness.py` | fit + valid | train-only percentile check |
-| 03_08 | `03_08_story_charts.py` | saved tables | the 8 charts in `archive/figures/basic/` |
-| 03_09 | `03_09_semeval_validation.py` | SemEval | trial selects the rule, test reports correlations, kappa, spec verdict |
-| 04_01 | `04_01_m0_popularity.py --tune` | valid | M0 grid, frozen settings |
-| 04_02 | `04_02_m1_tfidf.py --tune` | valid | M1 grid, frozen settings |
-| 04_03 | `04_03_compare_baselines.py --part valid` | valid | paired M1 vs M0 |
-| 04_04 | `04_04_m2_encode.py` | items | all-mpnet-base-v2 embeddings, title and title+abstract (GPU, resumable) |
-| 04_05 | `04_05_m2_sbert.py --tune` | valid | M2 grid, frozen settings |
-| 04_06 | `04_06_m3_fusion.py --tune` | valid | M3 grid (variant, alpha), checks, frozen settings |
-| 04_07 | `04_07_compare_m2m3.py --part valid` | valid | paired M2 vs M1 and M3 vs M2, user-level check |
-| 04_09 | `04_09_ltr_features.py` | fit + valid | M4 and M5 feature tables, time-safe popularity, checks against M0-M2 |
-| 04_10 | `04_10_m4m5_lightgbm.py --tune` | valid | M4, M5, M5-all grids, seeds, shuffled control, frozen settings |
-| 05_01 | `05_01_m5_controls.py --tune` | valid | item-identity controls for M5 (D69) |
-| 05_02 | `05_02_compare_m4m5.py --part valid` | valid | paired M5 vs M4, M5 vs M3, M4 vs M2, M5-all vs M5, fairness check, controls, fresh-item split |
-| 05_03 | `05_03_feature_importance.py` | valid | gain and mean absolute contribution for M5 |
-| 05_05 | `05_05_results_charts.py` | saved tables | the 6 charts in `archive/figures/results/` |
-| 90 | `show_results.py` | saved tables | terminal summary (last step) |
+- One public dataset (MIND-small) and one test day. The test day was looked at again in weeks 7-10, still one run per model.
+- News clicks, not ads or purchases; offline evaluation only, no A/B test.
+- Emotion comes from text models: GoEmotions was trained on Reddit comments, and there are no human emotion labels for MIND headlines
+  (SemEval-2007 agreement is moderate).
+- The gains are small, and the congruence analysis is observational.
 
-`04_08_where_it_helps.py` and `05_04_model_ladder.py` are not pipeline steps: they read dev results and are run once by hand (see below).
+Ethical use (a capped emotion weight, monitoring emotional diversity, telling readers that tone affects their ranking):
+[docs/method/ethics.md](docs/method/ethics.md).
 
-**Final test (never run by the pipeline, once per model, after its settings are frozen and recorded in `docs/decisions.md`):**
-`python scripts/steps/04_01_m0_popularity.py --final-dev`, `python scripts/steps/04_02_m1_tfidf.py --final-dev`, then
-`python scripts/steps/04_03_compare_baselines.py --part dev`. For M2 and M3: `04_05_m2_sbert.py --final-dev`, `04_06_m3_fusion.py --final-dev`,
-`04_07_compare_m2m3.py --part dev`, then `04_08_where_it_helps.py` (descriptive, reads dev, so never a pipeline step).
-For M4 and M5: `04_10_m4m5_lightgbm.py --final-dev --model M4_lightgbm`, the same with `--model M5_lightgbm_emotion`,
-`05_01_m5_controls.py --final-dev --model M5_permuted_items`, the same with `--model M5_congruence_only`, `05_02_compare_m4m5.py --part dev`,
-`04_08_where_it_helps.py --base M4_lightgbm --model M5_lightgbm_emotion --out m5_where_it_helps --compact`, then `05_04_model_ladder.py`, which reads
-the saved dev results for the ladder chart. M5-all never runs on dev (D65).
-A second dev run needs `--rerun-dev "<reason>"`.
+## Citation and licences
 
-**Optional** (in `scripts/tools/`): `check_goemotions.py` (in-domain GoEmotions test, needs internet), `check_sbert_encoder.py` (our M2 embeddings vs the
-sentence-transformers package), `04_10_m4m5_lightgbm.py --tune --resume` (reuse finished runs after an interruption),
-`02_02_score_fields.py --measure / --smoke / --report`, `02_01_label_combined.py --smoke`.
+> Savaliya, S. (2026). *Beyond Keywords: Emotion-Aware News Ranking.* MSc Data Analytics Research Practicum, National College of Ireland.
 
-**Proof tools** (in `scripts/tools/`): `snapshot_results.py --take / --check [--tag NAME]` proves a change did not alter results (tables within 1e-9, scores,
-boosters and figures byte for byte); `check_logic_unchanged.py --check` proves a presentation-only change left every file's syntax tree
-unchanged. Both were used for the tidy-up of `docs/history/plans/cleanup_plan_v2.md` (old script names are translated there).
-
-## Week 7: when does emotion help? (plan v5)
-Pre-declared in `docs/history/plans/experiments_plan_v5.md`; findings in `docs/history/reports/week7_behaviour_findings.md`; charts in `archive/figures/v5_behaviour/`.
-Scripts `06_01` to `06_11` are run by hand in order; they read saved dev result files, so they are not pipeline steps (D76).
-`06_07_e7_m3b_plus.py` and `06_08_e7_m5b.py` have `--tune` (valid) and `--final-dev` (once).
-
-## Weeks 8-10
-- **Week 8 (plan v6, `docs/history/plans/experiments_plan_v6.md`)**: rolling-origin folds, LightGBM M4v6 / M5v6, NRMS M6 and M7a-c, blends B0 / B1
-  (`07_*` scripts; report `docs/history/reports/week8_improvement_findings.md`).
-- **Week 9 (plans v7-v8)**: the two settings (`08_01`, `08_02`), the final neural + emotion model M7d (`09_01`), and the final multi-metric
-  evaluation with one pair per approach chosen on validation (`08_03`, `08_04`, `08_04_results_figures`; D107-D110).
-- **Week 10**: Combined + emotion with M7d (secondary), congruence vs contrast, diversity with the final models (`09_02_combined_m7d`,
-  `10_01_congruence_contrast`, `10_02_diversity_final`; D111-D116; `docs/results/week10_findings.md`).
-
-## Regimes (plan v7)
-**R1 STANDARD (primary).** Every behavioural feature (item click-through, exposure, article age, the user's logged clicks) is computed from
-days before the scored day only, so a model never sees a click or impression from the day it ranks. This is the usual offline protocol and
-the setting in which the thesis claim is made (`src/models/same_day.py`, models `M4v6_R1`, `M5v6_R1`, `B0_R1`, `B1_R1`).
-
-**R2 REAL-TIME (secondary).** Behavioural features may also use earlier clicks and impressions of the same day, as a live system would
-(models `M4v6`, `M5v6`, `B0`, `B1` of week 8). It is time-causal, but on the final test it uses earlier labels of the test day itself, so
-its scores are not comparable with standard offline MIND results.
-
-## How to reproduce
-1. **Environment** (Python 3.11): `python -m venv .venv`, activate it, then `pip install -r requirements-lock.txt` for the exact versions used
-   (or `requirements.txt` for compatible newer ones; a clean clone with newer pandas/torch regenerated the checked tables identically,
-   see [docs/checks/reproducibility_check.md](docs/checks/reproducibility_check.md)). GPU: install the CUDA build of torch 2.11 (comment in the lock file).
-2. **Data** (not redistributed: MIND and the NRC lexicons have their own licences): put MIND-small `news.tsv` and `behaviors.tsv` in
-   `data/raw/train/` and `data/raw/dev/` (or let step `01_01` download them), and the NRC files as in Setup.
-3. **Tests**: `python -m pytest -q` (no data, GPU or internet needed; on a fresh clone 5 tests that need `data/processed` are skipped);
-   `python -m pytest tests/unit` or `tests/integration` runs one kind.
-4. **Pipeline (weeks 1-6, valid only)**: `python scripts/run_pipeline.py`. GPU steps (`02_01`, `02_02`, `02_10`, `04_04`) need
-   `--force-step` the first time. Quick CPU smoke path: `python scripts/run_pipeline.py --only 01_02 01_03 01_04 04_01 04_02 --skip-tests`.
-5. **Week 7** (`06_*` scripts) and **week 8** (`07_02_trees_v6.py --build/--tune/--evaluate/--select`, `07_03_nrms.py --train/--select`,
-   `07_04_blends.py`, `07_05_twin_analysis.py`, `07_06_final_report.py`): run in that order; each script's docstring lists its options.
-6. **Plan v7 (regimes)**: `python scripts/steps/08_01_regimes.py --build`, then for each of `T1_M4cols M4v6_R1 M5v6_R1_F2 M5v6_R1_F3 M5v6_R1_F6`:
-   `--tune NAME` and `--evaluate NAME`; then `--select` and `--controls`; record the printed frozen markers in `docs/decisions.md`;
-   `--final-dev M4v6_R1` and `--final-dev M5v6_R1` (once each); then `python scripts/steps/08_02_regime_analysis.py --blends` and `--report`.
-   About 4 CPU hours on a 2024 laptop (heavy jobs one at a time; about 12 GB RAM peak).
-7. **Plan v8 (final Neural + emotion, M7d)**: `python scripts/steps/09_01_nrms_v8.py --fusion`, `--select`, `--freeze-m7d`, record the marker in
-   `docs/decisions.md`, then `--final-dev` (once). Needs the saved M6 checkpoints from `07_03_nrms.py` (GPU, about one hour per seed).
-8. **Final tables and figures (week 9)**: `python scripts/steps/08_03_final_metrics.py` (every final model and metric, then the model choice
-   on valid, `final_metrics_all_models.csv`, `final_emotion_gains_all_metrics.csv`), `python scripts/steps/08_04_results_figures.py` and
-   `python scripts/steps/07_07_final_figures.py`. All read saved predictions only.
-9. **Week 10**: `python scripts/steps/09_02_combined_m7d.py` (valid) and `--figure` (the `--test` step was run once after its freeze, D111-D112),
-   `python scripts/steps/10_01_congruence_contrast.py` (fit and valid only; `--profile m7d` for the robustness check),
-   `python scripts/steps/10_02_diversity_final.py`. Findings: `docs/results/week10_findings.md`.
-   Final checks on fit and validation only: `11_01_congruence_measures_ca2.py`, `11_02_segments_all_pairs.py`, `11_03_error_analysis_m7d.py`,
-   `11_04_rerank_equivalence.py` (the reusable re-ranker against the saved M3b+ and M7d validation scores).
-   **Every chart again, from saved tables only** (seconds to minutes, nothing is retrained or scored): `07_07_final_figures.py`,
-   `08_04_results_figures.py`, `09_02_combined_m7d.py --figure`, `10_01_congruence_contrast.py --figures`, `10_01_congruence_contrast.py --profile m7d
-   --figures`, `10_02_diversity_final.py --figures`, `11_02_segments_all_pairs.py --figure`; PNGs go to `results/figures/`, their numbers to
-   `results/figure_data/`.
-10. **Dev runs** are never part of the pipeline: each model's `--final-dev` refuses to run unless its frozen settings are recorded in
-   `docs/decisions.md` and it has no earlier dev run.
-
-## Rules that protect the results
-- `fit` trains, `valid` (last day of train) tunes, `dev` is reported once. Never tune on dev.
-- Every model returns `imp_key, news_id, score` for all candidates and is scored through `src.evaluation.evaluate`.
-- `position` in the impression table is log order. Never use it as a feature.
-- Click statistics only use earlier parts: valid is scored with fit statistics, dev with fit + valid.
-- Raw 28-label emotion scores are saved, so changing the 28 to 6 mapping never needs a re-run of the model.
-- Labelled chunks are tied to model, max length, chunk size and text hash; changed settings are refused.
+Built on: MIND (Wu et al., 2020; research use under its own licence), GoEmotions (Demszky et al., 2020), NRC EmoLex (Mohammad & Turney,
+2013) and NRC VAD (Mohammad, 2018), SemEval-2007 Task 14 (Strapparava & Mihalcea, 2007), Sentence-BERT (Reimers & Gurevych, 2019),
+LightGBM (Ke et al., 2017) and NRMS (Wu et al., 2019).

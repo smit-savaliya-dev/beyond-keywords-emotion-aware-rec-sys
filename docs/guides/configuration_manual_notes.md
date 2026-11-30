@@ -51,10 +51,10 @@ No environment variables, API keys or passwords are needed. Settings live in fil
 |---|---|---|---|
 | 1 | Python + packages (no data) | `python -m pytest -q` | 2-2.5 min (313 passed, 5 skipped on a fresh clone) |
 | 1 | | `python scripts/show_results.py`, `python scripts/show_results.py --final`, `python scripts/demo.py table`, `python scripts/demo.py rerank-example` | about 2 s |
-| 1 | | the chart commands (README, How to reproduce, step 9): every chart from the saved tables | 32 s, byte-identical PNGs |
+| 1 | | the chart commands ([reproduction.md](reproduction.md), step 9): every chart from the saved tables | 32 s, byte-identical PNGs |
 | 2 | + MIND-small | `python scripts/run_pipeline.py --only 01_02 01_03 01_04 04_01 04_02 --skip-tests` | 5-9 min on CPU |
 | 3 | + NRC lexicons, GPU recommended | `python scripts/run_pipeline.py` (weeks 1-6, validation only); GPU steps need `--force-step 02_01 02_02 02_10 04_04` the first time | hours (GPU steps and LightGBM grids) |
-| 3 | | weeks 7-10 scripts by hand, in order (README, How to reproduce, steps 5-9) | plan v7 about 4 CPU hours; NRMS about 1 GPU hour per seed |
+| 3 | | weeks 7-10 scripts by hand, in order ([reproduction.md](reproduction.md), steps 5-9) | plan v7 about 4 CPU hours; NRMS about 1 GPU hour per seed |
 
 ## Verified: results are genuine and reproducible
 

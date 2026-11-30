@@ -37,7 +37,7 @@ def main():
         np.save(mat_path, mat)
         news[["news_id"]].to_parquet(ids_path, index=False)
         norms = np.linalg.norm(mat, axis=1)
-        print(f"[done] {text}: {mat.shape}, norm {norms.min():.4f} to {norms.max():.4f}")
+        print(f"Encoded {text}: {mat.shape}, norm {norms.min():.4f} to {norms.max():.4f}")
     meta = {**settings, "n_items": len(news), "variants": M2_GRID["text"], "run_info": run_info()}
     (p / "sbert_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 

@@ -1,4 +1,4 @@
-"""Tests for src/emotion/emotion_features.py (weighted title/abstract features), with small fakes: no internet, GPU or real lexicons."""
+"""Tests for src/emotion/emotion_features.py (weighted title/abstract features)."""
 import json
 
 import numpy as np

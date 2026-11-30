@@ -54,7 +54,7 @@ def main():
     table.to_parquet(args.processed / "news_emotion.parquet", index=False)
     meta = {**settings, "n_items": len(table), "run_info": run_info()}
     (args.processed / "news_emotion_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    print(f"\n[done] {len(table)} items labelled\n" + table["dominant_emotion"].value_counts(normalize=True).round(3).to_string())
+    print(f"\n{len(table)} items labelled. Dominant emotion shares:\n" + table["dominant_emotion"].value_counts(normalize=True).round(3).to_string())
 
 
 if __name__ == "__main__":

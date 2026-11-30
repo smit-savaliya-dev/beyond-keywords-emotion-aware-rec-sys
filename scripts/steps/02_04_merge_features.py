@@ -87,7 +87,7 @@ def main():
     }
     table.to_parquet(p / "news_emotion_features.parquet", index=False)
     (p / "news_emotion_features_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    print(f"[done] {len(table)} items x {table.shape[1]} columns -> news_emotion_features.parquet")
+    print(f"Saved {len(table)} items x {table.shape[1]} columns to news_emotion_features.parquet")
     for name, cols in groups.items():
         print(f"  {name:18s} {len(cols):3d}")
     print("\n" + "\n".join(f"{k}: {v}" for k, v in meta["notes"].items()))

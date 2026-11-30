@@ -12,7 +12,7 @@ from src.emotion.semeval import download_archive, load_semeval, split_files
 def main():
     """Download and unpack the archive if it is missing, then check the files."""
     if not all(p.exists() for s in SEMEVAL_SPLITS for p in split_files(SEMEVAL_DIR, s)):
-        print(f"[download] {download_archive(SEMEVAL_DIR).name}")
+        print(f"Downloaded {download_archive(SEMEVAL_DIR).name}")
     data = load_semeval(SEMEVAL_DIR)
     print({s: int((data["split"] == s).sum()) for s in SEMEVAL_SPLITS}, "headlines, ids match the gold files")
 

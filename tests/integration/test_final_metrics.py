@@ -122,7 +122,8 @@ def test_results_figures_write_every_file_with_names_not_codes(tmp_path):
 
 
 def test_one_display_name_never_means_two_models():
-    """src/plot_style.DISPLAY and the week-9 table names (08_04) agree: a name used for a final model is not given to another model (D118)."""
+    """src.utils.plot_style.DISPLAY and the final table names (08_03_final_metrics) agree: a name used for a final model is not given
+    to another model (D118)."""
     from src.utils import plot_style as ps
     sys.path.insert(0, str(ROOT / "scripts" / "steps"))
     week9 = importlib.import_module("08_03_final_metrics").DISPLAY

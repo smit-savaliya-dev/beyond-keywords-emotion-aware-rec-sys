@@ -1,4 +1,4 @@
-"""Tests for src/emotion/semeval.py (loading, gold classes, rules, verdict), with small fakes: no internet, GPU or real lexicons."""
+"""Tests for src/emotion/semeval.py (loading, gold classes, rules, verdict)."""
 import io
 import tarfile
 

@@ -32,7 +32,7 @@ def main():
     meta = {"model": SBERT_MODEL, "revision": SBERT_REVISION, "n_items": SBERT_CHECK_N, "seed": SEED, "threshold": SBERT_CHECK_MIN_COSINE,
             "max_seq_length": model.max_seq_length, "results": rows, "passed": passed, "run_info": run_info()}
     (TABLES / "sbert_encoder_check.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    print("PASS" if passed else f"FAIL: min cosine below {SBERT_CHECK_MIN_COSINE}")
+    print("Encoder check passed." if passed else f"Encoder check failed: min cosine below {SBERT_CHECK_MIN_COSINE}")
 
 
 if __name__ == "__main__":
