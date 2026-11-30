@@ -73,3 +73,10 @@ def test_src_and_tests_use_the_documented_folders():
     tests = ROOT / "tests"
     assert sorted(p.name for p in tests.iterdir() if p.is_dir() and p.name != "__pycache__") == ["integration", "unit"]
     assert not list(tests.glob("test_*.py"))
+
+
+def test_no_source_file_is_git_ignored():
+    """A broad ignore rule (e.g. 'data/') must never hide code: every .py file under src/, scripts/ and tests/ is visible to git."""
+    files = [str(p.relative_to(ROOT)) for d in ("src", "scripts", "tests") for p in (ROOT / d).rglob("*.py") if "__pycache__" not in p.parts]
+    out = subprocess.run(["git", "check-ignore", "--no-index", *files], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    assert not out, out

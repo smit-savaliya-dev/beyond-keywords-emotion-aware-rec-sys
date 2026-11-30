@@ -22,7 +22,7 @@ env/
 project.md
 
 # Data: MIND-small, NRC lexicons (research-only licence) and SemEval-2007 are downloaded, never committed
-data/
+/data/
 
 # Generated predictions (large; rebuilt by the model scripts)
 results/scores/
