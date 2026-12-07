@@ -173,7 +173,7 @@ the rows in `results/tables/final_metrics_all_models.csv`.
 **Note on the Combined pair.** Combined + emotion blends LightGBM + emotion with the earlier gated NRMS emotion variant (M7b), not with the
 final Neural + emotion (M7d): the Combined pair was fixed at one blend weight (D97, 11 Nov) before M7d was developed (D105 to D107,
 16 to 18 Nov). Both Combined twins use the same blend weight, so the pair still differs only in emotion. A later, secondary comparison
-that blends with M7d is recorded in D111 to D112 of the decision log (`results/decisions.md`).
+that blends with M7d is recorded in decisions D111 to D112.
 
 ## Evaluation protocol
 
@@ -284,8 +284,8 @@ Figures: `results/figures/4_analysis/gain_by_segment_all_pairs.png`, `results/fi
   articles; that helped on validation, which shares most candidates with the training days, and failed on the test day. A match that is
   defined relative to the reader cannot identify an article on its own.
 - **Why a clustered t-test instead of Wilcoxon.** With 1 to 2 clicks against about 35 non-clicks per list, the per-list differences are
-  skewed. On the fit days with labels shuffled, Wilcoxon gave 93 false positives out of 101 checks and the t-test gave 0 (decision D09 in
-  `results/decisions.md`). Clustering by reader accounts for readers with many lists.
+  skewed. On the fit days with labels shuffled, Wilcoxon gave 93 false positives out of 101 checks and the t-test gave 0 (decision D09).
+  Clustering by reader accounts for readers with many lists.
 - **Why the best overall model is not claimed.** An earlier LightGBM without emotion (week 6) scored 0.6739 AUC on the test day, above the
   final LightGBM + emotion (0.6696). It was correctly not chosen, because every choice was made on validation. The claim is that emotion
   beats its fairly tuned twin, not that it gives the best recommender.
@@ -364,7 +364,6 @@ results/                  everything the report is built from
   figures/                final charts in six folders
   figure_data/            the numbers behind each chart
   frozen/                 frozen settings of every model
-  decisions.md            the decision log (D01 onwards)
   annotation/, records/   the manual annotation sample and the proof records
 config/                   frozen emotion specifications (hash-locked)
 data/                     local only, git-ignored (raw MIND-small, lexicons, prepared tables)

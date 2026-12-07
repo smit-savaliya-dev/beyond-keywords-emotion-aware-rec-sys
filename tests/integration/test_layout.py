@@ -59,7 +59,7 @@ def test_every_relative_link_in_the_docs_resolves():
 
 def test_docs_and_archive_are_removed_and_their_kept_files_moved_to_results():
     assert not (ROOT / "docs").exists() and not (ROOT / "archive").exists()
-    for kept in ("decisions.md", "annotation/manual_sample.csv", "records/tidy_ast_baseline.json", "records/pre_cleanup_snapshot.json"):
+    for kept in ("annotation/manual_sample.csv", "records/tidy_ast_baseline.json", "records/pre_cleanup_snapshot.json"):
         assert (ROOT / "results" / kept).is_file(), kept
 
 
