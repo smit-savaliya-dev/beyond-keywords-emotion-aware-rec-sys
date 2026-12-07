@@ -31,6 +31,7 @@ def main():
     (TABLES / "m5_feature_importance_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     caption = (f"Mean absolute contribution to the M5 score on {LTR_IMPORTANCE_IMPRESSIONS:,} valid impressions: emotion features hold "
                f"{100 * shares['emotion']['contrib_share']:.0f}% of the total and the strongest, {best['feature']}, ranks {int(best['contrib_rank'])} of {len(t)}.")
+    RESULTS_FIGS.mkdir(parents=True, exist_ok=True)
     importance_chart(t, RESULTS_FIGS / "m5_feature_importance.png", "What M5 uses: contribution of each feature", caption)
     pd.set_option("display.width", 150)
     print(t.round(4).to_string(index=False))

@@ -15,8 +15,8 @@ import _bootstrap  # noqa: F401
 from src.config import RESULTS, ROOT
 from src.utils.logic_check import differences, digest, normalised_statements
 
-BASELINE = RESULTS.parent / "archive" / "records" / "tidy_ast_baseline.json"
-RENAMES = RESULTS.parent / "archive" / "records" / "tidy_renames.json"
+BASELINE = RESULTS.parent / "results" / "records" / "tidy_ast_baseline.json"
+RENAMES = RESULTS.parent / "results" / "records" / "tidy_renames.json"
 
 
 def git(*args):

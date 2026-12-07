@@ -110,11 +110,11 @@ def validation():
 
 def freeze_committed():
     """D111 must be in docs/decisions.md and committed (no uncommitted change to the file)."""
-    text = (ROOT / "docs" / "decisions.md").read_text(encoding="utf-8")
+    text = (ROOT / "results" / "decisions.md").read_text(encoding="utf-8")
     assert f"| {FREEZE_ID} |" in text, f"freeze entry {FREEZE_ID} missing from docs/decisions.md"
-    dirty = subprocess.run(["git", "status", "--porcelain", "docs/decisions.md"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    dirty = subprocess.run(["git", "status", "--porcelain", "results/decisions.md"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     assert not dirty, "docs/decisions.md has uncommitted changes: commit the freeze first"
-    head = subprocess.run(["git", "log", "-1", "--format=%H", "--", "docs/decisions.md"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    head = subprocess.run(["git", "log", "-1", "--format=%H", "--", "results/decisions.md"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     assert head, "no commit of docs/decisions.md"
     return head
 

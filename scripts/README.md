@@ -112,7 +112,7 @@ outside the pipeline; *tool* = helper. **Test day:** how the script touches the 
 
 | Script | What | Kind | Test day |
 |---|---|---|---|
-| `09_01_nrms_v8.py` | Plan v8 (docs/history/plans/experiments_plan_v8.md, D105): improving the neural ranker + emotion. Every choice on valid; dev is read only by | by hand | `--final-dev`: one test-day run per model, by hand, after freezing |
+| `09_01_nrms_v8.py` | Plan v8 (D105): improving the neural ranker + emotion. Every choice on valid; dev is read only by | by hand | `--final-dev`: one test-day run per model, by hand, after freezing |
 | `09_02_combined_m7d.py` | Week 10, task A (secondary result): Combined + emotion rebuilt with the final neural + emotion model (M7d). | by hand | `--test`: one read of saved test-day predictions, after a freeze commit |
 
 ## 10 Week 10 analyses

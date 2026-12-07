@@ -36,7 +36,7 @@ def test_only_the_scoring_steps_need_the_gpu():
 
 def test_no_step_depends_on_the_annotation_folder():
     for s in load_steps():
-        assert not any("annotation" in Path(p).parts and "archive" not in Path(p).parts for p in [*s.inputs, *s.outputs]), s.name
+        assert not any("annotation" in Path(p).parts and "results" not in Path(p).parts for p in [*s.inputs, *s.outputs]), s.name
 
 
 def test_outputs_of_a_step_are_inputs_of_later_steps_only():

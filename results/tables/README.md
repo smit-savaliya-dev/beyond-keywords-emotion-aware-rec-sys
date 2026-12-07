@@ -38,4 +38,4 @@ Every table here is read by code, a test or a document. File names start with th
 | `context_windows_*`, `true_recency_*`, `percentile_robustness*` | Short vs long history windows, true recency, train-only percentiles | `03_05` - `03_07` |
 | `story_*` | Data for the week-5 story charts | `03_08` |
 
-Tables that were written but never read again were moved to `archive/tables/` (D99).
+Tables that were written but never read again are not kept in the final repository (D99; git history has them).

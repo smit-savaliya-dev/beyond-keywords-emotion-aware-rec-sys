@@ -2,9 +2,8 @@
 
 Every final chart of the project, PNG only. The numbers behind each chart (and its exact label text) are in
 `results/figure_data/<same folder>/<same name>.csv`; the source tables are in `results/tables/`. All charts are rebuilt from saved tables
-only (no training, no test-day scoring) by the script named in each section. Older and superseded charts: `archive/figures/`.
-Test day = 15 Nov; validation = 14 Nov; fit = 9-13 Nov. Main results use the standard setting (previous days only). The 10 figures for a
-talk, in order: `docs/guides/figures_guide.md`.
+only (no training, no test-day scoring) by the script named in each section. Older and superseded charts are not kept in the final repository (git history has them).
+Test day = 15 Nov; validation = 14 Nov; fit = 9-13 Nov. Main results use the standard setting (previous days only).
 
 | Folder | What it answers | Charts |
 |---|---|---|

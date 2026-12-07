@@ -10,4 +10,4 @@ Everything the project produced, one folder per kind of output. Test day = 15 No
 | `frozen/` | The settings of each model, frozen on validation before its one test-day run | |
 | `scores/`, `per_impression/` | Saved predictions and per-list metrics of every run (local only, git-ignored; rebuilt by the model scripts) | |
 
-Superseded charts and tables are in `archive/` at the repository root.
+Superseded charts and tables are not kept in the final repository (git history has them).

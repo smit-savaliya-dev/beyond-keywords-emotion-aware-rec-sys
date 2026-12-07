@@ -1,5 +1,6 @@
 """The project layout stays as documented (D123): six chart folders with PNGs only, the numbers behind each chart in results/figure_data/,
-one index (results/figures/README.md) that lists every chart, the docs folders of START_HERE.md, and no broken link in any document."""
+one index (results/figures/README.md) that lists every chart, the kept records in results/ (docs/ and archive/ were removed), and no
+broken link in any document."""
 import re
 import subprocess
 
@@ -56,10 +57,10 @@ def test_every_relative_link_in_the_docs_resolves():
     assert not broken, broken
 
 
-def test_docs_folders_hold_what_start_here_says():
-    docs = ROOT / "docs"
-    assert sorted(p.name for p in docs.iterdir() if p.is_dir()) == ["checks", "guides", "history", "method", "results"]
-    assert sorted(p.name for p in docs.iterdir() if p.is_file()) == ["CODE_WALKTHROUGH.md", "START_HERE.md", "decisions.md"]
+def test_docs_and_archive_are_removed_and_their_kept_files_moved_to_results():
+    assert not (ROOT / "docs").exists() and not (ROOT / "archive").exists()
+    for kept in ("decisions.md", "annotation/manual_sample.csv", "records/tidy_ast_baseline.json", "records/pre_cleanup_snapshot.json"):
+        assert (ROOT / "results" / kept).is_file(), kept
 
 
 def test_src_and_tests_use_the_documented_folders():
