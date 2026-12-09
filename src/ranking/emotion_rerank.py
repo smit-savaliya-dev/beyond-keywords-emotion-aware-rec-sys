@@ -1,23 +1,3 @@
-"""Emotion re-ranking: re-order a ranker's candidate list by how well each article matches the reader's emotional reading history.
-
-What it does. For ONE list (one page of candidates for one reader) it builds the reader's emotion profile from their history, scores each
-candidate by its personal emotion match (cosine with the profile minus cosine with the catalogue average), scales the base scores and the
-match within the list, and blends them with a small, capped emotion weight:
-
-    base ranker -> emotion match -> capped blend -> re-ranked list
-    final = (1 - weight) * scale(base) + weight * scale(match)        (several base seeds: the mean of one blend per seed)
-
-It reproduces the project's Meaning + emotion (M3b+) and Neural + emotion (M7d) scores exactly with PRESETS (checked on every validation
-impression: scripts/steps/11_04_rerank_equivalence.py, tests/integration/test_rerank_equivalence.py; D124-D125).
-
-When to use it: content-based or neural rankers, little fresh click data, readers whose reading is emotionally consistent. When not to, or
-test first: real-time systems that already use same-day clicks (our gain there was +0.0007 AUC, not significant), advertising (an
-emotional mismatch may work better), and categories where it hurt (finance and sports for the meaning and neural pairs on validation;
-music for the LightGBM pair on the test day). Guide: docs/guides/reranker.md.
-
-Empty history: the profile is the catalogue average, so every match is 0 and the base order is kept (as in our models).
-Stand-alone: numpy only, no project paths, no file I/O, no global state; copy this file into another project if needed.
-"""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -39,6 +19,7 @@ PRESETS = {
 }
 
 
+# Reusable re-ranker. numpy only, emotion weight capped at 0.3
 @dataclass(frozen=True)
 class RerankResult:
     """scores: final score per candidate (input order). order / base_order: candidate indices best first, after / before the re-rank.

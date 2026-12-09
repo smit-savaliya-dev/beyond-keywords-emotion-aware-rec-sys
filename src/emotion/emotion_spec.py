@@ -1,7 +1,3 @@
-"""Versioned emotion specification for M3/M5/M7 (config/emotion_spec_v<N>.json) and the replication rule.
-
-Inputs: a spec file in config/. Outputs: the parsed spec, its hash and the checks that it is complete. Spec files are hash-locked.
-"""
 import hashlib
 import json
 

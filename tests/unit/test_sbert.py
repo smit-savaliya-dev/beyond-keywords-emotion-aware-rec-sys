@@ -1,4 +1,3 @@
-"""Tests for src/models/sbert.py (pooling, resumable encoding, profile cosine)."""
 import json
 
 import numpy as np

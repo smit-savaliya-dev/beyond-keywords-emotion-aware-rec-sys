@@ -1,4 +1,3 @@
-"""Tests for src/ranking/recency.py (earlier-click lists and paired controls)."""
 import numpy as np
 import pandas as pd
 import pytest

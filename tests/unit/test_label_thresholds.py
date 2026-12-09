@@ -1,4 +1,3 @@
-"""Tests for src/emotion/label_thresholds.py (threshold views of labels)."""
 import numpy as np
 import pandas as pd
 

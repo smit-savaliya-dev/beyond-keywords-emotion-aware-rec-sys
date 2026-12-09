@@ -1,7 +1,3 @@
-"""M2 Sentence-BERT: resumable corpus encoding and history-profile cosine scores. Encoder pretrained, never fitted (D50).
-
-Inputs: news texts and user histories. Outputs: embedding matrices in data/processed/sbert_*.npy and cosine scores.
-"""
 import json
 
 import numpy as np

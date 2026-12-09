@@ -1,5 +1,3 @@
-"""The reusable emotion re-ranker (src/ranking/emotion_rerank.py): its rules, its edge cases and the same arithmetic as the project's own
-helpers, with small fakes. Equivalence with the saved models: tests/integration/test_rerank_equivalence.py."""
 import numpy as np
 import pytest
 

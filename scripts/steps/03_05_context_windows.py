@@ -1,14 +1,3 @@
-"""Which window of the user's reading history carries the emotional context? (D31)
-
-Long-term (last 50, decay 0.9) against short-term (last 1, 3, 5, no decay) on the v2 go_pct_* vector; fit then valid.
-Control: last 5 against the 5 items before them, same size, on users with at least 10 history items.
-Limitation: the history list is from before the log period, so "last 1" is the most recent item in that list, not the click
-just before the impression.
-
-Reads:  impressions, behaviors, news_emotion_features_v2.parquet.
-Writes: results/tables/context_windows_signal.csv, context_windows_comparison.csv, context_windows_meta.json.
-Run:    python scripts/steps/03_05_context_windows.py
-"""
 import argparse
 import json
 from pathlib import Path
@@ -127,3 +116,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# python scripts/steps/03_05_context_windows.py

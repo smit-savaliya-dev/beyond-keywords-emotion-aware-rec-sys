@@ -1,9 +1,3 @@
-"""Optional in-domain check: the GoEmotions classifier plus the 28 -> 6 mapping on the GoEmotions test split.
-
-Reads:  the GoEmotions dataset (internet, needs the datasets package) and the classifier.
-Writes: results/tables/emotion_in_domain.json (accuracy and macro-F1 of the six-class mapping). Not a pipeline step.
-Run:    python scripts/tools/check_goemotions.py
-"""
 import json
 
 from sklearn.metrics import accuracy_score, classification_report, f1_score
@@ -31,3 +25,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# python scripts/tools/check_goemotions.py

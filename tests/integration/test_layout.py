@@ -1,10 +1,9 @@
-"""The project layout stays as documented (D123): six chart folders with PNGs only, the numbers behind each chart in results/figure_data/,
-one index (results/figures/README.md) that lists every chart, the kept records in results/ (docs/ and archive/ were removed), and no
-broken link in any document."""
 import re
 import subprocess
 
 from src.config import FIGURE_DATA, FIGURES, ROOT
+
+# folder layout checks
 
 FOLDERS = ["1_method", "2_data", "3_results", "4_analysis", "5_eda", "6_supporting_evidence"]
 

@@ -1,11 +1,3 @@
-"""Build the v2 emotion tables for the setting chosen by D30. New files only; v1 is untouched.
-
-Reads:  news.parquet, the saved title and abstract raw scores, emotion_v2_choice.json, the NRC lexicons and the archived sheet ids.
-Writes: news_emotion_raw28_v2.parquet, news_emotion_labels_v2.parquet, news_emotion_features_v2.parquet,
-        results/tables/emotion_examples_v2.csv and emotion_v2_meta.json.
-Labels are for reporting and validation only, never model features.
-Run:    python scripts/steps/02_08_v2_features.py
-"""
 import argparse
 import json
 from pathlib import Path
@@ -79,3 +71,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# python scripts/steps/02_08_v2_features.py

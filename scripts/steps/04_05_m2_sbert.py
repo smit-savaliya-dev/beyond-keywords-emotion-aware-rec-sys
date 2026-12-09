@@ -1,12 +1,3 @@
-"""M2 Sentence-BERT, no emotion: user vector = mean or decay-weighted mean of the last 50 history embeddings;
-score = cosine(user, candidate); cold start scores 0 (ties are broken by the harness). D51.
-
-Reads:  impressions, behaviors, news.parquet and the embeddings from 04_04.
-Writes: --tune: results/frozen/M2_sbert.json, results/tables/m2_sbert_tuning_valid.csv, valid scores and per-impression files.
-        --final-dev: dev files, a summary.csv row and a runs_log.csv row.
-Run:    python scripts/steps/04_05_m2_sbert.py --tune         # valid only: 4 configs (M2_GRID), pick by valid AUC
-        python scripts/steps/04_05_m2_sbert.py --final-dev    # once, by hand, frozen settings
-"""
 import argparse
 import itertools
 import json
@@ -102,3 +93,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# to run
+# python scripts/steps/04_05_m2_sbert.py --tune
+# python scripts/steps/04_05_m2_sbert.py --final-dev

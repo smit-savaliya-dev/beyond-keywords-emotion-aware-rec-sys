@@ -1,7 +1,3 @@
-"""M3 late fusion: emotion score variants, per-impression min-max and the checks of D54.
-
-Inputs: M2 scores, user histories and emotion vectors. Outputs: fused scores for a grid of variants and alphas.
-"""
 import numpy as np
 import pandas as pd
 
@@ -9,6 +5,8 @@ from src.models.baselines import unique_profiles
 from src.config import M3_VARIANTS, METRIC_COLUMNS, PROCESSED, SIGNAL_ALPHA, V2_MAIN_MEASURE
 from src.ranking.congruence import congruence_features, history_index_lists, user_profiles
 from src.evaluation.stats import holm, paired_test
+
+# late fusion: alpha * minmax(base) + (1 - alpha) * minmax(emotion), per impression
 
 
 def minmax_within(groups, x):

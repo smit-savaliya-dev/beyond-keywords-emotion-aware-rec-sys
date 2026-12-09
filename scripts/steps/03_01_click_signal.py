@@ -1,12 +1,3 @@
-"""Does emotion relate to clicks? Descriptive signal analysis on the fit part only (valid and dev are never loaded).
-
-Per impression: mean(feature | clicked) - mean(feature | not clicked). Primary test: one-sample t-test across impressions with
-dz = mean / sd, Holm within each family, plus a user-level check. Wilcoxon is a robustness column only (biased here).
-
-Reads:  impressions, news and news_emotion_features.parquet.
-Writes: results/tables/emotion_signal_fit.csv, emotion_signal_variants_fit.csv, emotion_signal_by_category_fit.csv, and a meta file.
-Run:    python scripts/steps/03_01_click_signal.py
-"""
 import argparse
 import json
 from pathlib import Path
@@ -158,3 +149,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# usage
+# python scripts/steps/03_01_click_signal.py

@@ -1,9 +1,3 @@
-"""Merge all item-level emotion features into one table. Uses saved outputs only; no model re-run.
-
-Reads:  the go, go_vad and nrc feature files and their meta files, and the raw28 title, abstract and weighted files.
-Writes: data/processed/news_emotion_features.parquet and news_emotion_features_meta.json.
-Run:    python scripts/steps/02_04_merge_features.py
-"""
 import argparse
 import json
 from pathlib import Path
@@ -95,3 +89,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# to run
+# python scripts/steps/02_04_merge_features.py

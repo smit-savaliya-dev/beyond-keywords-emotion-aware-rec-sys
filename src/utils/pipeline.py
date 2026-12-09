@@ -1,8 +1,3 @@
-"""Make-style step runner: a step reruns only when its inputs, code, arguments or outputs changed.
-
-State lives in a stamp folder (one JSON per step + a hash cache keyed by size and mtime), so unchanged
-files are never re-hashed and a step that succeeded on the same inputs is skipped.
-"""
 import ast
 import hashlib
 import json
@@ -14,6 +9,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, Optional
+
+# a step reruns only if inputs, code, args or outputs changed. hashes cached by size+mtime
 
 
 @dataclass

@@ -1,10 +1,3 @@
-"""Stage 7 (plan v6): the pre-declared families (dev, Holm within each), the fold evidence, and the v6 charts.
-Dev numbers are a SECOND LOOK (D79); the primary evidence is the rolling folds (trees) and valid seeds (NRMS).
-
-Reads:  saved valid/dev per-impression files, fold tables (v6_trees_*.csv, ltr_v6_eval_*), NRMS seed tables and curves, selection files.
-Writes: results/tables/v6_final_*.csv; archive/figures/v6_improve/*.png and overview_v6.png; archive/figures/v5_behaviour/e7_final_comparison.png.
-Not a pipeline step: it reads saved dev result files. Run: python scripts/steps/07_06_final_report.py
-"""
 import json
 
 import numpy as np
@@ -147,3 +140,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# usage
+# python scripts/steps/07_06_final_report.py

@@ -1,12 +1,3 @@
-"""E5 (plan v5): is emotion just topic in disguise? (a) AUC of the personal emotion match among candidates of the same category (fit, valid),
-and M3 - M2 within category (valid, dev, from the saved files). (b) Residual emotion (item minus its category mean, fit items): does it add to
-M2 fused with the user's topic share? Weights chosen on valid.
-
-Reads:  fit, valid and dev behaviours and impressions; news categories; saved M2 and M3 scores; the valid M4 feature table (user_cat_affinity).
-Writes: results/tables/behaviour_e5_*.csv; archive/figures/v5_behaviour/e5_*.png.
-Not a pipeline step: it reads saved dev result files. Only valid chooses.
-Run:    python scripts/steps/06_05_e5_within_topic.py
-"""
 import numpy as np
 import pandas as pd
 
@@ -127,3 +118,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# python scripts/steps/06_05_e5_within_topic.py

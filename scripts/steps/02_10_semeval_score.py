@@ -1,10 +1,3 @@
-"""Score the SemEval-2007 headlines with GoEmotions (same model and max_length as MIND). Resumable; MIND is not touched.
-
-Reads:  data/external/semeval2007/ (trial and test headlines).
-Writes: data/processed/semeval_raw28.parquet and semeval_raw28_meta.json (chunks in emotion_chunks_semeval/).
-Headlines only, so this validates the title part of the MIND scoring.
-Run:    python scripts/steps/02_10_semeval_score.py
-"""
 import argparse
 import json
 from pathlib import Path
@@ -38,3 +31,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# usage
+# python scripts/steps/02_10_semeval_score.py

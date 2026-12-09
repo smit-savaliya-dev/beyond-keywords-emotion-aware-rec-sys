@@ -1,7 +1,3 @@
-"""Provenance helpers: file hashes and the run information (time, versions, git commit) stored with results.
-
-Inputs: a file path, or nothing. Outputs: a SHA-256 string, or a dict that is saved next to results and ignored when comparing them.
-"""
 import hashlib
 import platform
 import subprocess

@@ -1,9 +1,3 @@
-"""Download and unzip MIND-small into data/raw/ (skips what is already there).
-
-Reads:  the MIND-small download links (internet, once).
-Writes: data/raw/train/ and data/raw/dev/ (news.tsv, behaviors.tsv).
-Run:    python scripts/steps/01_01_download_mind.py
-"""
 import urllib.request
 import zipfile
 
@@ -32,3 +26,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# to run
+# python scripts/steps/01_01_download_mind.py

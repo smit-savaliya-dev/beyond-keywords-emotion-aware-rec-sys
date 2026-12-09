@@ -1,7 +1,3 @@
-"""Run log, frozen model settings and the once-only dev guard shared by every model script.
-
-Inputs: a model name and its config. Outputs: rows in results/tables/runs_log.csv and frozen settings in results/frozen/.
-"""
 import hashlib
 import json
 from datetime import datetime, timezone
@@ -10,6 +6,8 @@ import pandas as pd
 
 from src.config import DECISIONS, FROZEN_DIR, RESULTS, RUNS_LOG
 from src.utils.provenance import run_info
+
+# stops a model being run on the test day twice, or before it is frozen
 
 
 def config_hash(config):

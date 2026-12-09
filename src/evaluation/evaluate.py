@@ -1,8 +1,4 @@
-"""The one evaluation path every model goes through.
-
-Inputs: a score file with columns imp_key, news_id, score for EVERY candidate of a part. Outputs: per-impression metrics, a
-summary row in results/tables/summary.csv, and the scores and per-impression files in results/.
-"""
+# every model goes through this one evaluation path
 import warnings
 
 import numpy as np

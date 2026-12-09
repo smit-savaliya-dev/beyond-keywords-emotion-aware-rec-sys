@@ -1,9 +1,4 @@
-"""Parse MIND-small into parquet tables and verify the counts and ids.
-
-Reads:  data/raw/{train,dev}/news.tsv and behaviors.tsv.
-Writes: data/processed/news.parquet, behaviors.parquet, impressions.parquet, data_summary.json.
-Run:    python scripts/steps/01_02_prepare_mind.py [--skip-official-check]
-"""
+# raw MIND -> parquet tables, counts and ids checked
 import argparse
 import json
 import sys
@@ -41,3 +36,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# python scripts/steps/01_02_prepare_mind.py [--skip-official-check]

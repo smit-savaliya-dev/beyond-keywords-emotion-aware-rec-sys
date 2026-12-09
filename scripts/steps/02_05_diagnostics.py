@@ -1,10 +1,3 @@
-"""Item-level diagnostics of the emotion features: distributions, cross-source and title-vs-abstract correlations. No clicks.
-
-Reads:  data/processed/news_emotion_features.parquet.
-Writes: results/tables/emotion_feature_distributions.csv, emotion_cross_source_correlations.csv, emotion_cross_source_spearman.csv,
-        emotion_title_vs_abstract.csv, emotion_low_mass.json, and one heatmap in results/figures/5_eda/.
-Run:    python scripts/steps/02_05_diagnostics.py
-"""
 import argparse
 import json
 from pathlib import Path
@@ -67,3 +60,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# to run
+# python scripts/steps/02_05_diagnostics.py

@@ -1,11 +1,8 @@
-"""User emotion profiles from click HISTORY only, and item-profile congruence (cosine, negative KL).
-
-Inputs: user histories and item emotion vectors. Outputs: one congruence value per candidate row, as raw, generic, personal and
-other-user variants. Shared by the analyses (03_xx) and by M3 and M5.
-"""
 import numpy as np
 
 from src.config import CONGRUENCE_DECAY, CONGRUENCE_EPS, CONGRUENCE_MAX_HISTORY, CONGRUENCE_ROLES, V2_MAIN_MEASURE
+
+# profiles only use history clicks, never the scored impression
 
 
 def user_profiles(histories, vectors, fallback, decay=CONGRUENCE_DECAY, max_items=CONGRUENCE_MAX_HISTORY):

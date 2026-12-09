@@ -1,12 +1,3 @@
-"""Feature tables for M4 and M5 on fit and valid (D63-D65), with check D67b: the valid features must equal the saved M0, M1, M2 scores.
-Dev features are built only inside --final-dev of 04_10.
-
-Reads:  impressions, behaviors, news, data/raw/train/news.tsv, news_emotion_features_v2.parquet, news_emotion_raw28_v2.parquet,
-        the SBERT embeddings, the frozen M0 to M2 settings and valid scores.
-Writes: data/processed/ltr_features_fit.parquet, ltr_features_valid.parquet, results/tables/ltr_features_meta.json.
-Click statistics use only days strictly before the row's day (D64).
-Run:    python scripts/steps/04_09_ltr_features.py
-"""
 import json
 from pathlib import Path
 
@@ -39,3 +30,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# python scripts/steps/04_09_ltr_features.py

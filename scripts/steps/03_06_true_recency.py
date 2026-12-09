@@ -1,14 +1,3 @@
-"""True recency test (D39), analysis only, fit and valid (dev is never read).
-
-Short-term context = the user's clicks in earlier impressions of the log (strictly earlier time; last 1, 3, 5; no decay);
-long-term = the history profile. Sample: impressions with at least one earlier log click, candidates already clicked removed.
-Residual test: short-term congruence minus what the long-term profile explains inside the impression (slope from fit, applied to
-valid). Control: last k against the previous k log clicks.
-
-Reads:  impressions, behaviors, news, news_emotion_features_v2.parquet.
-Writes: results/tables/true_recency_signal.csv, true_recency_comparison.csv, true_recency_residual_by_category.csv, a meta file.
-Run:    python scripts/steps/03_06_true_recency.py
-"""
 import argparse
 import json
 from pathlib import Path
@@ -194,3 +183,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# to run
+# python scripts/steps/03_06_true_recency.py

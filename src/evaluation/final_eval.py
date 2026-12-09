@@ -1,9 +1,3 @@
-"""Final multi-metric evaluation from SAVED final dev predictions (no training, no new dev scoring of any model).
-
-Ranking metrics come from src.evaluation.metrics.impression_metrics through the same loop, sort order and seed as src.evaluation.evaluate.evaluate, so AUC,
-MRR, nDCG, P, R and HR equal the main tables exactly. The top-10 list used for diversity and coverage is taken in that same tie-break
-order (a second generator with the same seed, consumed in lock-step).
-"""
 import numpy as np
 import pandas as pd
 
@@ -11,6 +5,8 @@ from src.config import K_VALUES, PROCESSED, SEED
 from src.evaluation.evaluate import attach_scores
 from src.evaluation.metrics import impression_metrics, ranked_labels
 from src.evaluation.stats import holm, paired_test
+
+# final 8 metrics, from saved predictions only
 
 TOP = 10
 RANKING = ["auc", "mrr", "ndcg@5", "ndcg@10", "p@5", "r@10", "hr@5", "hr@10"]

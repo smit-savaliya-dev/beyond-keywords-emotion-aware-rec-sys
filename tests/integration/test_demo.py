@@ -1,4 +1,3 @@
-"""Smoke tests for the presentation demo (scripts/demo.py) and show_results.py --final."""
 import importlib
 import sys
 

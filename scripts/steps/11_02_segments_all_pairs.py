@@ -1,18 +1,3 @@
-"""Where does emotion help? Segment breakdown of the emotion gain for the three model pairs, on VALIDATION (14 Nov) only. Exploratory (D121).
-
-Pairs: Meaning match vs Meaning + emotion (M2 vs M3b+), LightGBM vs LightGBM + emotion (M4v6_R1 vs M5v6_R1, its frozen candidate F3 on valid),
-Neural vs Neural + emotion (M6 vs M7d). Gain = per-impression AUC of the emotion model minus its twin, from the saved per-impression
-validation files (src.evaluation.evaluate); per group: mean gain, 95% CI by user bootstrap, paired t-test p, dz (src.evaluation.subgroups.group_gains); Holm within
-each pair x breakdown. Groups below 500 impressions are kept and flagged "small".
-
-Breakdowns (per impression): reader consistency tertile (cut-offs fixed on fit, behaviour_e1_meta.json), clicked category (top categories by
-fit clicks), known history items (0, 1-5, 6-20, 21+), readers with / without history, the clicked article's dominant emotion (v2b label of the
-first clicked article).
-
-Reads:  results/per_impression/<model>__valid.parquet; data/processed behaviors / impressions (valid), news, labels, emotion features.
-Writes: results/tables/segments_all_pairs_valid.csv; results/figures/4_analysis/gain_by_segment_all_pairs.png (+ CSV in results/figure_data/).
-Run:    python scripts/steps/11_02_segments_all_pairs.py [--figure]
-"""
 import json
 import sys
 
@@ -129,3 +114,5 @@ if __name__ == "__main__":
     if "--figure" not in sys.argv:
         analyse()
     figure()
+
+# python scripts/steps/11_02_segments_all_pairs.py [--figure]

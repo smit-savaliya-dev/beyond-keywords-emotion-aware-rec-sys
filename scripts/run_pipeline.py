@@ -1,17 +1,4 @@
-"""Whole pipeline in order, rerunning only what is out of date. Stops at the first failure.
-
-A step reruns when its data inputs, its code (the script and the src/ modules it imports), its arguments or its
-outputs changed since its last successful run (content hashes; state in data/processed/.pipeline/).
-Downloads are create-only.
-
-  python scripts/run_pipeline.py --dry-run          # show what would run and why, run nothing
-  python scripts/run_pipeline.py                    # run everything that is out of date
-  python scripts/run_pipeline.py --adopt            # once: record existing outputs as up to date, run only the rest
-  python scripts/run_pipeline.py --rebuild          # rerun everything except GPU scoring (dev runs are never in the pipeline)
-  python scripts/run_pipeline.py --force-step 03_01  # rerun one step (and whatever then changes downstream)
-  python scripts/run_pipeline.py --from 03_01        # rerun this step and every later step
-  python scripts/run_pipeline.py --only 03_01 03_02 # consider only these steps (a stage such as 03 selects all its steps)
-"""
+"""Runs the whole pipeline in order, only steps that are out of date are rerun."""
 import argparse
 import sys
 import time
@@ -278,3 +265,12 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+# python scripts/run_pipeline.py --dry-run
+# python scripts/run_pipeline.py
+# python scripts/run_pipeline.py --adopt
+# python scripts/run_pipeline.py --rebuild
+# python scripts/run_pipeline.py --force-step 03_01
+# python scripts/run_pipeline.py --from 03_01
+# python scripts/run_pipeline.py --only 03_01 03_02

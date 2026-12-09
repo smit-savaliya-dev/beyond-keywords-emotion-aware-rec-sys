@@ -1,4 +1,3 @@
-"""Tests for src/emotion/goemotions.py (28 -> 6 mapping, resumable labelling)."""
 import numpy as np
 import pandas as pd
 import pytest

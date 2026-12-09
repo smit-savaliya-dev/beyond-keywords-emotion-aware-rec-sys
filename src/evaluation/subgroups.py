@@ -1,9 +1,3 @@
-"""Subgroup evaluation for the week-7 experiments: metrics per group, the gain of one model over another per group with a user-level
-bootstrap CI, trend tests and the shuffled-label control.
-
-Inputs: saved prediction files (imp_key, news_id, score) or per-impression metric tables, and a group label per impression or candidate.
-Outputs: one row per group with sizes, means, gains, CIs and a "too small" flag. Small groups are flagged, never dropped.
-"""
 import numpy as np
 import pandas as pd
 from scipy import stats as st

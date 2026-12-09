@@ -1,12 +1,3 @@
-"""RQ5, descriptive (D56, D68): where does one model beat another on dev? Per-impression AUC difference by clicked category,
-profile emotion and history length, plus example impressions. Selects and changes nothing.
-
-Reads:  dev per-impression files of the two models, dev impressions and histories, fit clicks (top categories), news, v2b labels.
-Writes: results/tables/<out>_dev.csv, <out>_examples_dev.csv, <out>_meta.json (default out: m3_where_it_helps).
-Run once by hand after the dev runs. It reads dev, so it is not a pipeline step.
-Run:    python scripts/steps/04_08_where_it_helps.py                    # M3 minus M2, every breakdown and the examples
-        python scripts/steps/04_08_where_it_helps.py --base M4_lightgbm --model M5_lightgbm_emotion --out m5_where_it_helps --compact
-"""
 import argparse
 import json
 
@@ -90,3 +81,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# usage
+# python scripts/steps/04_08_where_it_helps.py
+# python scripts/steps/04_08_where_it_helps.py --base M4_lightgbm --model M5_lightgbm_emotion --out m5_where_it_helps --compact

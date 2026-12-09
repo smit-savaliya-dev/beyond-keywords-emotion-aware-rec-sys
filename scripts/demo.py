@@ -1,17 +1,4 @@
-"""Live demo for the presentation, from SAVED files only (no model is run, the test day is never read). Each command takes a few seconds.
-
-  python scripts/demo.py table                 the final 10 models x 8 metrics (test day, standard setting), with display names
-  python scripts/demo.py impression <imp_key>  one VALIDATION impression: the candidates, the reader's emotion profile, the neural score (M6),
-                                               the personal emotion match, the Neural + emotion score (M7d) and the clicked article's rank
-                                               before and after
-  python scripts/demo.py headline <news_id>    one article: title, category, its saved emotion scores (8 emotions, percentile 0-1) and label
-  python scripts/demo.py rerank-example [imp]  the reusable re-ranker (src/ranking/emotion_rerank.py) on a 5-article toy list; with a VALIDATION
-                                               impression key, also the Meaning + emotion preset on that list against the saved M3b+ scores
-
-Reads:  results/tables/final_metrics_all_models.csv; data/processed behaviors / impressions (valid only), news, news_emotion_features_v2,
-        news_emotion_labels_variants; results/scores/{M6_nrms,M7d_nrms_emotion_fusion,M2_sbert,M3b_plus}__valid.parquet. Writes nothing.
-Examples: docs/guides/demo_script.md.
-"""
+"""usage: python scripts/demo.py table | impression <imp_key> | headline <news_id> | rerank-example [imp_key]"""
 import sys
 
 import numpy as np
@@ -147,3 +134,10 @@ def main(argv):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     main(sys.argv[1:])
+
+
+# to run
+# python scripts/demo.py table
+# python scripts/demo.py impression <imp_key>
+# python scripts/demo.py headline <news_id>
+# python scripts/demo.py rerank-example [imp]

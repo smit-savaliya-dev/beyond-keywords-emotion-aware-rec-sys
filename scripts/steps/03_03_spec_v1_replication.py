@@ -1,12 +1,3 @@
-"""Valid-set replication of the spec v1 candidates (D27), on the valid part only (dev is never read).
-
-Same statistics as the fit analysis. Rule (pre-declared): keep a candidate if it is significant at both levels on fit AND on valid
-has the same sign with an impression-level 95% CI that excludes 0.
-
-Reads:  impressions, behaviors, news_emotion_features.parquet, news_emotion_weighted.parquet, the fit signal tables.
-Writes: results/tables/emotion_spec_selection.csv, emotion_signal_valid.csv, emotion_spec_selection_meta.json.
-Run:    python scripts/steps/03_03_spec_v1_replication.py
-"""
 import argparse
 import json
 from pathlib import Path
@@ -76,3 +67,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# to run
+# python scripts/steps/03_03_spec_v1_replication.py

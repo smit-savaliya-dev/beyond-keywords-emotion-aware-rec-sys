@@ -1,13 +1,3 @@
-"""E7b (plan v5): M5b, LightGBM LambdaRank + emotion in five pre-declared variants (V1 to V5), 3 seeds each, each against its reference
-(the same features minus emotion, same hyperparameters and seeds). One variant is chosen by mean valid AUC; ties go to the simpler one.
-The final M5b is the mean of the 3 seeds' predictions, run on dev once.
-
-Reads:  the M4 feature tables (fit, valid), behaviours and impressions, behaviour_e2_choice.json, spec v5; dev features are built only in --final-dev.
-Writes: --tune: data/processed/ltr_features_v5_{fit,valid}.parquet, boosters, results/frozen/M5b_lightgbm_emotion.json, valid files,
-        results/tables/behaviour_e7_m5b_*.csv and _meta.json. --final-dev: dev files, a summary.csv row, a runs_log.csv row.
-Run:    python scripts/steps/06_08_e7_m5b.py --tune [--resume]
-        python scripts/steps/06_08_e7_m5b.py --final-dev    # once, after the frozen marker is in docs/decisions.md
-"""
 import argparse
 import json
 
@@ -179,3 +169,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# python scripts/steps/06_08_e7_m5b.py --tune [--resume]
+# python scripts/steps/06_08_e7_m5b.py --final-dev

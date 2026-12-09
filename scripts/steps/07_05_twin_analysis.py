@@ -1,10 +1,3 @@
-"""Stage 6 (plan v6): where does each final emotion model differ from its no-emotion twin? M5v6 vs M4v6, M7 vs M6, B1 vs B0, on valid
-(fold F4) and dev (read from the single saved prediction files): by consistency tertile, clicked category, history length, persona, time slot.
-
-Reads:  saved per-impression files; behaviours; news; E1 cut-offs; spec v5; frozen settings. Writes: results/tables/v6_twin_subgroups.csv,
-archive/figures/v6_improve/twin_*.png. Not a pipeline step: it reads saved dev result files and chooses nothing.
-Run:    python scripts/steps/07_05_twin_analysis.py
-"""
 import json
 
 import numpy as np
@@ -80,3 +73,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# python scripts/steps/07_05_twin_analysis.py

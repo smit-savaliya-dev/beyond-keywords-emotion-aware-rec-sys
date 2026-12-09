@@ -1,21 +1,3 @@
-"""CA2 congruence measures not evaluated before: dominant-emotion match and per-class affinity, as single click signals (D120).
-
-Fit (9-13 Nov) and validation (14 Nov) only; the test day is never loaded. Same method as the existing signals (scripts/steps/03_02_congruence.py,
-src/evaluation/click_signal.py): per impression the clicked-minus-unclicked difference of the signal, one-sample t-test and dz, Holm across the signals
-of a part, a user-level t-test; plus the within-impression AUC of the signal alone (src.evaluation.subgroups.fast_metrics, ties count one half as in the
-harness) and a shuffled-click control (clicks permuted within impressions, src.evaluation.click_signal.permute_within_groups).
-
-Signals per candidate (reader = last 50 known history clicks; readers with an empty history are excluded and counted):
-  dominant_match            1 if the article's v2b label equals the reader's dominant label (most frequent label of the history; ties alphabetical)
-  dominant_match_personal   dominant_match minus 1[article label == the corpus's most frequent label] (corpus-profile control, as *_personal)
-  class_affinity            share of the reader's history clicks with the same v2b label as the article (0-1)
-  class_affinity_personal   class_affinity minus the corpus share of that label
-  cosine_personal           the existing main measure for reference: cos(article, profile) - cos(article, corpus mean), go_pct, last 50, decay 0.9
-
-Reads:  data/processed behaviors / impressions (fit, valid), news_emotion_features_v2 (go_pct), news_emotion_labels_variants (label_v2b).
-Writes: results/tables/congruence_measures_ca2.csv.
-Run:    python scripts/steps/11_01_congruence_measures_ca2.py
-"""
 import numpy as np
 import pandas as pd
 
@@ -99,3 +81,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# to run
+# python scripts/steps/11_01_congruence_measures_ca2.py

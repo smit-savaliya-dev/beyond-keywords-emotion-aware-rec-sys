@@ -1,4 +1,3 @@
-"""Tests for scripts/tools/check_setup.py: requirement parsing, version comparison and the run level, with small fakes."""
 import importlib
 import sys
 

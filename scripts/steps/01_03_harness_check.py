@@ -1,9 +1,3 @@
-"""Prove the evaluation harness on real data with fake models whose results are known in advance.
-
-Reads:  data/processed/impressions.parquet (fit and valid).
-Writes: nothing; prints each check and stops if one fails (random scores give AUC about 0.5, constant 0.5, oracle 1.0, anti-oracle 0).
-Run:    python scripts/steps/01_03_harness_check.py
-"""
 import argparse
 import sys
 from pathlib import Path
@@ -62,3 +56,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# python scripts/steps/01_03_harness_check.py

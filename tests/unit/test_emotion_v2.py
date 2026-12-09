@@ -1,4 +1,3 @@
-"""Tests for src/emotion/emotion_v2.py (grid, selection rule, labels)."""
 import numpy as np
 import pandas as pd
 import pytest

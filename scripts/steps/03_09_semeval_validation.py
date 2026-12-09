@@ -1,12 +1,3 @@
-"""External validation on SemEval-2007 Task 14 Affective Text. Pre-declared in D46-D48.
-
-The trial split (250) selects the labelling rule, the test split (1,000) reports. Threshold-free correlations are primary and label
-agreement follows. Headlines only, so this validates the title part of the scoring. Reads no MIND impressions.
-
-Reads:  SemEval files, semeval_raw28.parquet, news_emotion_raw28_title.parquet, emotion_label_variants_grid.csv, NRC lexicons.
-Writes: results/tables/semeval2007_validation.csv, semeval2007_selection_trial.csv, semeval2007_per_class.csv and a meta file.
-Run:    python scripts/steps/03_09_semeval_validation.py
-"""
 import argparse
 import json
 
@@ -64,3 +55,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# python scripts/steps/03_09_semeval_validation.py

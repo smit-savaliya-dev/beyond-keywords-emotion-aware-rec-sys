@@ -1,23 +1,3 @@
-"""Final multi-metric evaluation, from the SAVED final dev predictions (no model is trained or newly scored on dev), in two parts:
-
-1. every_model (plan v7 follow-up): every final model of both settings, many metrics, the twin gains of every pair and the dataset
-   overview. The only new score vectors are the two same-weight Combined + emotion blends, rebuilt from the saved component scores at the
-   Combined twin's own valid-chosen weight (the fair comparison, D97).
-2. chosen_pairs (week 9, D109): one no-emotion model per approach, chosen on VALID AUC in the standard setting, and its emotion twin, with
-   8 metrics; the gain is the emotion model minus its twin on the same impressions, its 95% CI and paired t-test p clustered by user
-   (src.evaluation.stats.clustered_paired_test), Holm over all 4 pairs x 8 metrics (standard setting); the real-time pair (figure 10
-   only) has its own Holm family of 8. Part 2 reads the same-weight blends written by part 1.
-
-Metrics come from src.evaluation.metrics through src.evaluation.evaluate / final_eval (same tie-breaks), and every per-impression value is
-checked against the saved per-impression file of the main evaluation. M7d's dev scores are from its one approved run (D107).
-
-Reads:  results/scores/*__dev.parquet, results/per_impression/*__dev.parquet, results/tables/summary.csv, v6_blends_choice.json,
-        v7_blends_choice.json; data/processed impressions, news (categories), news_emotion_labels_variants (v2b labels).
-Writes: part 1: results/tables/final_all_metrics.csv, final_twin_gains_all_metrics.csv, final_dataset_overview.csv;
-        part 2: results/tables/final_model_choice_valid.csv, final_metrics_all_models.csv, final_emotion_gains_all_metrics.csv,
-        all_versions_full.csv.
-Run:    python scripts/steps/08_03_final_metrics.py [--part every-model | chosen-pairs]   (default: both, in that order)
-"""
 import argparse
 import importlib
 import json
@@ -105,6 +85,7 @@ RT_PAIR = ("M4v6", "M5v6")
 
 
 # ---------------------------------------------------------------- part 1: every final model
+# 8 metrics for every final model from the saved test-day predictions
 def saved_scores(code):
     return pd.read_parquet(RESULTS / "scores" / f"{code}__dev.parquet")
 
@@ -328,3 +309,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--part", choices=["all", "every-model", "chosen-pairs"], default="all")
     main(ap.parse_args().part)
+
+
+# usage
+# python scripts/steps/08_03_final_metrics.py [--part every-model | chosen-pairs]

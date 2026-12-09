@@ -1,8 +1,3 @@
-"""Terminal summary of the project, built only from saved result tables.
-
-Inputs: results/tables/*.csv and data_summary.json. Impression data, including dev, is never read: dev metrics come from
-summary.csv, written once by the --final-dev runs. Output: the text printed by scripts/show_results.py.
-"""
 import json
 
 import pandas as pd

@@ -1,14 +1,4 @@
-"""Plan v7, Step 1: tree models in the two regimes. R1 STANDARD = previous-days-only behavioural features (primary); R2 REAL-TIME = M4v6 / M5v6.
-
-  --build            previous-days-only (pd_) columns for every candidate row; fit / valid side files in the row order of ltr_v6_{part}.parquet
-  --tune MODEL ...   Optuna, 8 trials on F3 + F4 (seed 42), the plan-v6 space and budget, resumable (sqlite study optuna_v7.db)
-  --evaluate MODEL   best setting x seeds 42-44 x folds F1-F4 -> results/tables/v7_folds.csv; the F4 3-seed mean is the valid file
-  --controls         shuffled labels on F4 with a fixed number of rounds (D92), R1 twin + R1 emotion + R2 twin + R2 emotion
-  --select           Rule 8 in R1 (twin M4v6_R1) -> v7_selection.json; freezes M4v6_R1 and M5v6_R1
-  --final-dev LABEL  retrain on days 9-14 with frozen settings, dev once, 3-seed mean (guarded by the decision log)
-Models: T1_M4cols (old M4 columns), M4v6_R1 (R1 twin), M5v6_R1_F2 / _F3 / _F6 (R1 emotion). The R2 pair (M4v6, M5v6_F2) is read from plan v6.
-Reads: ltr_v6_{fit,valid}.parquet, impressions, the plan-v6 study (R2 settings). Writes: data/processed/ltr_v7_*, results/tables/v7_*.
-"""
+# R1 = previous days only (main one), R2 = same day clicks allowed
 import argparse
 import importlib
 import json

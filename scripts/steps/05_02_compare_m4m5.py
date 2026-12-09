@@ -1,11 +1,3 @@
-"""Paired comparisons of M4, M5 and the controls (D68): per-impression metrics with Holm, 95% CI and dz; user-level AUC as a robustness check.
-Never scores a model.
-
-Reads:  results/per_impression/ files of M2 to M5 and the controls, behaviors, impressions, data_summary.json.
-Writes: results/tables/m4m5_comparison.csv, m4m5_user_level.csv and m5_fresh_items.csv (the part is a column).
-Run:    python scripts/steps/05_02_compare_m4m5.py --part valid
-        python scripts/steps/05_02_compare_m4m5.py --part dev       # by hand, after the --final-dev runs
-"""
 import argparse
 
 import pandas as pd
@@ -46,3 +38,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# to run
+# python scripts/steps/05_02_compare_m4m5.py --part valid
+# python scripts/steps/05_02_compare_m4m5.py --part dev

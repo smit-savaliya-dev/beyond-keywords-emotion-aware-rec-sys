@@ -1,4 +1,3 @@
-"""Tests for src/utils/terminal_summary.py (summary text, no impression data)."""
 import ast
 import json
 from pathlib import Path

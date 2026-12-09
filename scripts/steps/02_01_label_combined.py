@@ -1,10 +1,3 @@
-"""Baseline emotion labels: GoEmotions on title + abstract as one text. Resumable (re-run to continue).
-
-Reads:  data/processed/news.parquet.
-Writes: news_emotion_raw28.parquet, news_emotion.parquet, news_emotion_meta.json (chunks in emotion_chunks/). Never overwritten.
-Run:    python scripts/steps/02_01_label_combined.py --smoke    # 12 headlines, writes nothing
-        python scripts/steps/02_01_label_combined.py            # full run (GPU used automatically)
-"""
 import argparse
 import json
 from pathlib import Path
@@ -59,3 +52,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# python scripts/steps/02_01_label_combined.py --smoke
+# python scripts/steps/02_01_label_combined.py

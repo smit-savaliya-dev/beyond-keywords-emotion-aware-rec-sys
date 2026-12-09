@@ -1,16 +1,3 @@
-"""The final chart set (results/figures/), built only from saved tables: no training, no dev scoring.
-
-Reads:  results/tables/final_all_metrics.csv, final_twin_gains_all_metrics.csv, final_dataset_overview.csv, summary.csv,
-        v7_subgroups.csv, v7_single_feature_auc.csv, v7_fold_evidence.csv, v7_fold_means.csv, behaviour_e5_within_category_auc.csv,
-        behaviour_e5_m3_gain_within_category.csv, emotion_weighted_vs_combined.json, emotion_label_variants_grid.csv,
-        emotion_v2_choice.json, story_emotion_mix.csv, semeval2007_validation.csv, emotion_signal_v2.csv,
-        v7_dev_shuffled_controls.csv; src.config (history length).
-Writes: the PNGs of 1_method/, 2_data/, 4_analysis/ and 6_supporting_evidence/ listed in CHARTS (results/figures/), and the plotted
-        numbers and exact label text of each in results/figure_data/ (same folder and name, .csv). Names and colours: src/utils/plot_style.py.
-        The other charts in those folders are written by 08_04_results_figures, 09_02_combined_m7d, 10_01_*, 10_02_*, 11_02_* and the EDA scripts
-        (index: results/figures/README.md).
-Run:    python scripts/steps/07_07_final_figures.py [--out DIR]
-"""
 import argparse
 import json
 
@@ -615,3 +602,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(FIGURES))
     main(type(FIGURES)(ap.parse_args().out))
+
+# Run:
+# python scripts/steps/07_07_final_figures.py [--out DIR]

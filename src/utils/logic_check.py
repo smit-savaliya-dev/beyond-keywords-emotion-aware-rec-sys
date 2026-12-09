@@ -1,12 +1,9 @@
-"""Proof that a presentation-only edit changed no logic: compare Python files as normalised syntax trees.
-
-Normalising drops docstrings (comments never reach the tree) and maps renamed modules and script names
-to their new names, so only real code differences remain. Input: source text. Output: per-statement dumps.
-"""
 import ast
 import hashlib
 import json
 import re
+
+# compares normalised syntax trees so comment edits dont count
 
 
 class _Rename(ast.NodeTransformer):

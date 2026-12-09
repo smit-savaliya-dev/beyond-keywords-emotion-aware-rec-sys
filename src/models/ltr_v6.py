@@ -1,15 +1,11 @@
-"""Week-8 tree models (plan v6): the extra no-emotion features of M4v6, the user-relative emotion features of M5v6, rolling-origin folds,
-Optuna tuning with a fixed budget, fold evaluation and the final retrain on days 9-14.
-
-Every feature is time-causal: it uses the history column, item text, or impressions with a timestamp strictly earlier than the row.
-Inputs: impressions (all parts, for the time-causal counts), the M4 feature tables, emotion tables. Outputs: feature frames, fold scores.
-"""
 import json
 
 import numpy as np
 import pandas as pd
 
 from src.config import LTR_DAY1_PRIOR, PROCESSED
+
+#M4v6 / M5v6 features. emotion ones are relative to the reader
 
 WINDOWS_H = [1, 6, 24]
 CTR_A = 10.0      # smoothing as M0's frozen a; prior = LTR_DAY1_PRIOR, a fixed constant (never computed from data)

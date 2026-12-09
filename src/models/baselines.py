@@ -1,7 +1,3 @@
-"""M0 popularity (smoothed CTR) and M1 TF-IDF (history profile cosine). No emotion.
-
-Inputs: click statistics, news texts and user histories. Outputs: one score per candidate row.
-"""
 import numpy as np
 import pandas as pd
 from scipy import sparse

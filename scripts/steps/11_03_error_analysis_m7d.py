@@ -1,14 +1,3 @@
-"""Error-analysis examples for the final neural pair: Neural + emotion (M7d) against Neural (M6), on VALIDATION (14 Nov) only (D122).
-
-The same recipe as the LightGBM error analysis (scripts/steps/08_02_regime_analysis.error_analysis), from saved validation files: per impression with
-at least 10 candidates, AUC of M7d minus AUC of M6; the 10 largest gains and the 10 largest losses; for each the first clicked headline, its
-category and two strongest emotions, the reader's profile summary (two strongest emotions of the last-50 profile, known history items,
-consistency), the personal match of the clicked article and its rank in the list, and where each model put the clicked article.
-
-Reads:  results/per_impression/{M6_nrms,M7d_nrms_emotion_fusion}__valid.parquet, results/scores/<same>__valid.parquet; data/processed (valid).
-Writes: results/tables/error_analysis_m7d_valid.csv; a new section at the end of docs/results/error_analysis_final.md (replaced on a rerun).
-Run:    python scripts/steps/11_03_error_analysis_m7d.py
-"""
 import numpy as np
 import pandas as pd
 
@@ -113,3 +102,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Run:
+# python scripts/steps/11_03_error_analysis_m7d.py

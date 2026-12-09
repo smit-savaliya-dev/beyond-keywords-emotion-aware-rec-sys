@@ -1,7 +1,3 @@
-"""Item-level diagnostics of the emotion feature table: distributions and cross-source correlations.
-
-Inputs: news_emotion_features.parquet (no clicks). Outputs: summary tables and one correlation heatmap.
-"""
 import numpy as np
 import pandas as pd
 

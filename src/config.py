@@ -1,8 +1,4 @@
-"""Every constant of the project in one place: paths, seeds, model grids, emotion settings, chart lists.
-
-Nothing here runs code with side effects; other modules import the names they need. Changing a value that a pipeline step uses
-makes that step (and what follows) rerun.
-"""
+# all the constants - paths, seeds, grids, emotion settings, chart lists
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]

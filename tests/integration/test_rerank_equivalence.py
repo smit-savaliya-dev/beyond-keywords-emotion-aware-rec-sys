@@ -1,5 +1,3 @@
-"""The reusable emotion re-ranker against the project: its PRESETS hold the frozen settings, it needs numpy only, and it reproduces the
-saved Meaning + emotion (M3b+) and Neural + emotion (M7d) validation scores exactly (skipped without data/processed)."""
 import importlib
 import json
 import sys

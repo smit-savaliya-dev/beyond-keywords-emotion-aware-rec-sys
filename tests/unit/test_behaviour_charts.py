@@ -1,4 +1,3 @@
-"""Tests for src/utils/behaviour_charts.py: every chart type writes a PNG; small fakes, no data files."""
 import numpy as np
 
 from src.utils import behaviour_charts as bc

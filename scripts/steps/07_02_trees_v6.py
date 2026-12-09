@@ -1,13 +1,3 @@
-"""Stage 2 (plan v6): M4v6 (no emotion) and the M5v6 variants F1-F6 (user-relative emotion), LightGBM LambdaRank on rolling-origin folds.
-
-  --build            feature frame for fit + valid (data/processed/ltr_v6_fitvalid.parquet; extra features cached for all parts)
-  --tune MODEL ...   Optuna, 8 trials on F3 + F4 (seed 42), resumable (sqlite study)
-  --evaluate MODEL   best setting x seeds 42-44 x folds F1-F4; fold results and the F4 (valid) 3-seed-mean prediction
-  --controls         every model retrained on F4 with labels permuted within impressions
-  --select           Rule 8; writes v6_trees_selection.json
-  --final-dev MODEL  retrain on days 9-14 (rounds = mean best iteration over folds), dev once, 3-seed mean
-Reads: M4 feature tables, impressions, behaviours, news, emotion tables, saved M2 scores. Writes: results/tables/v6_trees_*.csv, results files.
-"""
 import argparse
 import json
 
@@ -25,6 +15,8 @@ from src.models.ltr_v6 import (FOLDS, NORM_COLS, emotion_columns, extra_features
                                within_impression)
 from src.utils.run_registry import append_run, check_final_dev, frozen_marker, save_frozen
 from src.evaluation.subgroups import fast_metrics
+
+# lightgbm twins M4v6 / M5v6, tuned on the rolling folds
 
 FRAME = PROCESSED / "ltr_v6_fitvalid.parquet"
 EXTRA = PROCESSED / "ltr_v6_extra.parquet"

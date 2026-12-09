@@ -1,4 +1,3 @@
-"""Tests for src/models/ltr_v6.py (time-causal window counts, within-impression normalisation, rolling folds) and leakage, with small fakes."""
 import numpy as np
 import pandas as pd
 import pytest

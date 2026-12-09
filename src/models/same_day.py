@@ -1,10 +1,3 @@
-"""Same-day signal audit (final check): which M4v6 features use clicks or impressions from the day being scored, and previous-days-only
-versions of them.
-
-A row on day D at time t. The M4v6 extra features count events strictly before t, so on day D they include earlier impressions and clicks
-of day D itself (on the final test day: earlier dev-day labels). The "pd_" versions below use only events before 00:00 of day D.
-Inputs: impressions (all parts). Output: frame imp_key, news_id + pd_ features.
-"""
 import numpy as np
 import pandas as pd
 

@@ -1,11 +1,3 @@
-"""Paired comparison of M1 against M0 on per-impression metrics (paired t-test, 95% CI, dz, Holm across metrics).
-
-Also sanity checks: the same impression count for every model and every model above random (AUC 0.5). Never scores a model.
-
-Reads:  results/per_impression/{M0,M1}__valid.parquet and data_summary.json.
-Writes: results/tables/baselines_comparison.csv and baselines_sanity.csv.
-Run:    python scripts/steps/04_03_compare_baselines.py --part valid
-"""
 import argparse
 import json
 
@@ -65,3 +57,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# python scripts/steps/04_03_compare_baselines.py --part valid

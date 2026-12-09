@@ -1,12 +1,3 @@
-"""M1 TF-IDF: vectoriser fitted on train-split news only (label-free); user vector = mean or decay-weighted mean of the last
-50 history items; score = cosine(user, candidate); cold start scores 0 (ties are broken by the harness).
-
-Reads:  impressions, behaviors, news.parquet, data/raw/train/news.tsv.
-Writes: --tune: results/frozen/M1_tfidf.json, results/tables/m1_tfidf_tuning_valid.csv, valid scores and per-impression files.
-        --final-dev: dev files, a summary.csv row and a runs_log.csv row.
-Run:    python scripts/steps/04_02_m1_tfidf.py --tune         # valid only: 8 configs (M1_GRID), pick by valid AUC
-        python scripts/steps/04_02_m1_tfidf.py --final-dev    # once, by hand, frozen settings
-"""
 import argparse
 import itertools
 import json
@@ -109,3 +100,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# Run:
+# python scripts/steps/04_02_m1_tfidf.py --tune
+# python scripts/steps/04_02_m1_tfidf.py --final-dev

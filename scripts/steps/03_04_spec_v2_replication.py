@@ -1,9 +1,3 @@
-"""Re-apply the D27 replication rule on the v2 features (fit, then valid; dev is never read), per D32.
-
-Reads:  impressions, behaviors, news_emotion_features_v2.parquet, news_emotion_raw28_v2.parquet.
-Writes: results/tables/emotion_signal_v2.csv (used by the story charts), emotion_spec_v2_selection.csv and its meta file.
-Run:    python scripts/steps/03_04_spec_v2_replication.py
-"""
 import argparse
 import json
 from pathlib import Path
@@ -79,3 +73,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# python scripts/steps/03_04_spec_v2_replication.py

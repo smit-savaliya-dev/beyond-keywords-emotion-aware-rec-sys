@@ -1,4 +1,3 @@
-"""Tests for src/emotion/emotion_spec.py (spec loading, hash lock, replication rule)."""
 import json
 import re
 

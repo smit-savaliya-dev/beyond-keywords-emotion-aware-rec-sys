@@ -1,4 +1,3 @@
-"""Tests for src/evaluation/stats.py, src/utils/run_registry.py and src/models/baselines.py."""
 import json
 
 import numpy as np

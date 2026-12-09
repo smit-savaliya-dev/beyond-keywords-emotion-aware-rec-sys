@@ -1,4 +1,3 @@
-"""Tests for src/evaluation/click_signal.py (within-impression differences, signal tests, Holm families)."""
 import numpy as np
 import pandas as pd
 import pytest

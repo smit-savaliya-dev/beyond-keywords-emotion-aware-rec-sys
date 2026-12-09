@@ -1,8 +1,3 @@
-"""Results snapshot: copy tables and emotion outputs, then prove a later rebuild reproduces them.
-
-Inputs: result folders. Outputs: a manifest with hashes and key numbers. Tables must match within 1e-9; scores, boosters and
-figures are compared byte for byte. Volatile metadata (run info, timestamps) is ignored.
-"""
 import json
 import shutil
 

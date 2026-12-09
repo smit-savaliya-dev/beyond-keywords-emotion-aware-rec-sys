@@ -1,4 +1,3 @@
-"""Tests for src/ranking/fusion.py (min-max, fusion, D54 checks)."""
 import numpy as np
 import pandas as pd
 import pytest

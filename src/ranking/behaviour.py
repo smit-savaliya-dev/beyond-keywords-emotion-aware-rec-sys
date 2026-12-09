@@ -1,10 +1,3 @@
-"""User-behaviour features for the week-7 experiments (plan v5, spec v5): consistency, window and same-day profiles, drift, item exposure,
-time slots and personas. Every feature is time-causal: it uses the history column (which ends before the log period) or events with a
-timestamp strictly earlier than the impression.
-
-Inputs: history row lists, item emotion vectors, click and impression logs. Outputs: one value per profile row, impression or candidate.
-Profiles reuse src.ranking.congruence, so there is one profile definition in the project.
-"""
 import numpy as np
 import pandas as pd
 

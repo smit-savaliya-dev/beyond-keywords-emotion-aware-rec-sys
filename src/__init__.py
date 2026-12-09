@@ -1,1 +1,1 @@
-"""Beyond Keywords: emotion-aware news ranking. Settings: src/config.py."""
+"""Beyond Keywords project code (settings in config.py)"""

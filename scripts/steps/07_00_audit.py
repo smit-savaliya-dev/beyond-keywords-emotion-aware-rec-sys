@@ -1,11 +1,3 @@
-"""Stage 0 audit (week 8): item overlap, seed noise floor of M4 and M5, M4 feature inventory and ablation, tuning parity, valid-day vs
-dev-day differences, and how much M5 relied on raw item-level emotion. Fit and valid only for every model fit; dev is read as metadata
-(candidate counts, history lengths, categories, item ids), never as model output.
-
-Reads:  impressions, behaviours, news, the M4 feature tables (fit, valid), frozen M4 and M5 settings, m5_feature_importance.csv, runs_log.csv.
-Writes: results/tables/audit_v6_*.csv; archive/figures/v6_improve/audit_*.png.
-Run:    python scripts/steps/07_00_audit.py
-"""
 import json
 
 import numpy as np
@@ -131,3 +123,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# python scripts/steps/07_00_audit.py

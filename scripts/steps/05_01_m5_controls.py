@@ -1,13 +1,3 @@
-"""Item-identity controls for M5 (D69): does the M5 gain come from what emotion means, or from emotion scores acting as an item ID?
-All controls use M5's hyperparameters and are compared with M4 at the same hyperparameters and seed.
-
-Reads:  impressions, the feature tables from 04_09, the frozen M5 settings, news_emotion_features_v2.parquet.
-Writes: --tune: frozen settings of M5_permuted_items and M5_congruence_only, results/tables/m5_controls_valid.csv, m5_controls_meta.json,
-        valid per-impression files. --final-dev: dev files for one control, a summary.csv row and a runs_log.csv row.
-Run:    python scripts/steps/05_01_m5_controls.py --tune             # valid only: 3 controls x 3 seeds
-        python scripts/steps/05_01_m5_controls.py --tune --resume    # reuse finished runs after an interruption
-        python scripts/steps/05_01_m5_controls.py --final-dev --model M5_permuted_items     # once; also M5_congruence_only
-"""
 import argparse
 import json
 import sys
@@ -127,3 +117,9 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# Run:
+# python scripts/steps/05_01_m5_controls.py --tune
+# python scripts/steps/05_01_m5_controls.py --tune --resume
+# python scripts/steps/05_01_m5_controls.py --final-dev --model M5_permuted_items

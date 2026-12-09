@@ -1,11 +1,3 @@
-"""Week-9 figures: one pair per approach (chosen on valid AUC, D109), 8 metrics, emotion gains; built only from saved tables.
-
-Reads:  results/tables/final_metrics_all_models.csv, final_emotion_gains_all_metrics.csv (scripts/steps/08_03_final_metrics.py).
-Writes: results/figures/3_results/01_metrics_table ... 11_emotion_gain_auc and results/figures/1_method/12_metrics_explained (.png);
-        the plotted numbers of each in results/figure_data/ (same folder and name, .csv). Colours and names: src/utils/plot_style.py
-        (FAMILY_SHADES). The week-9 copies, their README and the one-page overview were removed in the reorganisation (D117, D123).
-Run:    python scripts/steps/08_04_results_figures.py [--out DIR]
-"""
 import argparse
 import textwrap
 
@@ -480,3 +472,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(FIGURES))
     main(type(FIGURES)(ap.parse_args().out))
+
+
+# python scripts/steps/08_04_results_figures.py [--out DIR]

@@ -1,4 +1,3 @@
-"""Tests for src/utils/pipeline.py (step runner, stamps, hash cache)."""
 import json
 
 import pytest

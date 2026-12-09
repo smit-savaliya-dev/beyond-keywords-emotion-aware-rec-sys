@@ -1,10 +1,3 @@
-"""Mean dev AUC with a 95% CI for every model that has run, from the saved per-impression results.
-
-Reads:  results/per_impression/*__dev.parquet. Scores nothing and reads no impressions.
-Writes: results/tables/model_ladder.csv.
-Run by hand after a --final-dev run; it is not a pipeline step, because it reads dev result files.
-Run:    python scripts/steps/05_04_model_ladder.py
-"""
 import pandas as pd
 
 import _bootstrap  # noqa: F401
@@ -22,3 +15,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# python scripts/steps/05_04_model_ladder.py

@@ -1,11 +1,3 @@
-"""Stage 5 (plan v6): blends of the tree and NRMS models. B0 = w z(M4v6) + (1 - w) z(M6), B1 = w z(M5v6) + (1 - w) z(M7), z-scores within
-each impression, w chosen on valid (fold F4 predictions); B1b adds v z(personal match), kept only if it beats B1 on valid (p < 0.05).
-Dev is evaluated once per blend from the already-saved dev predictions of its parts (no model is rerun).
-
-Reads:  saved valid and dev scores of M4v6, M5v6 (its source on valid), M6 and the selected M7; frozen settings; behaviours (personal match).
-Writes: results/tables/v6_blends_*.csv, valid and dev files of B0, B1 (and B1b if kept); archive/figures/v6_improve/blend_weights.png.
-Run:    python scripts/steps/07_04_blends.py
-"""
 import json
 
 import numpy as np
@@ -90,3 +82,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# Run:
+# python scripts/steps/07_04_blends.py

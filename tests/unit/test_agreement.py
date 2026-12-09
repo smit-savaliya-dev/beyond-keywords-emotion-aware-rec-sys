@@ -1,4 +1,3 @@
-"""Tests for src/emotion/agreement.py (kappa bands, bootstrap agreement)."""
 import pytest
 
 from src.emotion.agreement import agreement, compare_sources, kappa_band

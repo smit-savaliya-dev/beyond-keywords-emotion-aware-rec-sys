@@ -1,4 +1,3 @@
-"""Tests for src/evaluation/evaluate.py (score contract and evaluation path)."""
 import numpy as np
 import pandas as pd
 import pytest

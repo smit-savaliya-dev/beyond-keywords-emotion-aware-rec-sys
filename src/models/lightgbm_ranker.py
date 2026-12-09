@@ -1,8 +1,3 @@
-"""M4 and M5: LightGBM ranker features, the time-safe popularity feature, negative sampling and training (D63-D67).
-
-Inputs: impressions, histories, item features and the frozen M0-M2 scores. Outputs: feature tables, boosters in
-data/processed/ltr_models/ and per-impression scores.
-"""
 import hashlib
 import itertools
 import json
@@ -26,6 +21,7 @@ from src.utils.run_registry import load_frozen, load_rows
 from src.models.sbert import load_embeddings, profile_cosine
 
 
+# features, negative sampling and training for the lightgbm rankers
 def spec_features(spec=None):
     """The spec's item and congruence features: (item list, congruence list)."""
     spec = spec or load_spec()

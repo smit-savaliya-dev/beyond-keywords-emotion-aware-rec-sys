@@ -1,13 +1,11 @@
-"""Weighted title/abstract GoEmotions layer: field texts, weighted raw scores, go_* and go_dist_* features.
-
-Inputs: news texts and the saved title/abstract raw 28 scores. Outputs: feature tables with go_*, go_dist_*, go_vad_* columns.
-"""
 import numpy as np
 import pandas as pd
 
 from src.config import ABSTRACT_WEIGHT, GO_FEATURES, GO_VAD_OVERRIDES, TITLE_WEIGHT, VAD_DIMS
 from src.emotion.goemotions import GOEMOTIONS_LABELS, SIX_CLASSES
 from src.emotion.lexicon import resolve_terms
+
+# title and abstract scored separately, then averaged
 
 GO_EMOTIONS = list(GO_FEATURES)
 GO_VAD_LABELS = [label for label in GOEMOTIONS_LABELS if label != "neutral"]

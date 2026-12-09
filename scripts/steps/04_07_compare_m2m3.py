@@ -1,11 +1,3 @@
-"""Paired comparisons of M2 and M3 (D51, D55): per-impression metrics with Holm, 95% CI and dz; user-level AUC as a robustness check.
-Never scores a model.
-
-Reads:  results/per_impression/{M1,M2,M3}__<part>.parquet, behaviors, data_summary.json.
-Writes: results/tables/m2m3_comparison.csv and m2m3_user_level.csv (the part is a column).
-Run:    python scripts/steps/04_07_compare_m2m3.py --part valid
-        python scripts/steps/04_07_compare_m2m3.py --part dev       # by hand, after both --final-dev runs
-"""
 import argparse
 
 import pandas as pd
@@ -36,3 +28,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# python scripts/steps/04_07_compare_m2m3.py --part valid
+# python scripts/steps/04_07_compare_m2m3.py --part dev

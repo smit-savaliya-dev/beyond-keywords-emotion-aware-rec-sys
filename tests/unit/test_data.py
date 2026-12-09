@@ -1,4 +1,3 @@
-"""Tests for src/data/mind.py (parsing, parts, integrity checks)."""
 import pytest
 
 from src.data.mind import build_all, check_official_counts, integrity_problems

@@ -1,19 +1,3 @@
-"""Plan v8 (docs/history/plans/experiments_plan_v8.md, D105): improving the neural ranker + emotion. Every choice on valid; dev is read only by
---final-dev (M7d once, approved by the student, frozen marker recorded first, D107).
-
-M7d: late fusion of each M6 seed with the personal match (M3 recipe), alpha cross-fitted over two user halves of valid.
-M7e: NRMS + trained personal-match head (fit-standardised input, emotion learning rate 1e-2). M7f: M7e + item-emotion projection.
-
-Reads:  M6 checkpoints (data/processed/nrms_runs/M6_s*), news and emotion tables, fit and valid candidates and histories,
-        results/tables/v6_nrms_seeds_valid.csv (M6 seed rows and noise).
-Writes: data/processed/nrms_runs/<model>_s<seed>/ (+ valid_scores.npy per seed); results/tables/v8_nrms_seeds_valid.csv,
-        v8_m7d_alpha_grid.csv, v8_nrms_rule8.csv, v8_nrms_selection.json; valid scores/per-impression files of each variant.
-Run:    python scripts/steps/09_01_nrms_v8.py --fusion                # M7d and its permuted control (minutes)
-        python scripts/steps/09_01_nrms_v8.py --train M7e M7f         # about one hour per variant (3 seeds), resumable
-        python scripts/steps/09_01_nrms_v8.py --ctrl M7e              # permuted-emotion control of a trained variant
-        python scripts/steps/09_01_nrms_v8.py --select
-        python scripts/steps/09_01_nrms_v8.py --freeze-m7d, then --final-dev  # after the frozen marker is in docs/decisions.md
-"""
 import argparse
 import json
 
@@ -30,6 +14,8 @@ from src.models.nrms import NRMS
 from src.models.nrms_runs import RUN_DIR, Tables, news_tables, part_data, personal_match_stats, score_part, train_run
 from src.utils.run_registry import append_run, check_final_dev, frozen_marker, save_frozen
 from src.evaluation.subgroups import fast_metrics
+
+# M7d = each M6 seed fused with the personal match, alpha cross fitted
 
 SEEDS = [42, 43, 44]
 MODES = {"M7e": "e", "M7f": "f"}
@@ -286,3 +272,12 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# usage
+# python scripts/steps/09_01_nrms_v8.py --fusion
+# python scripts/steps/09_01_nrms_v8.py --train M7e M7f
+# python scripts/steps/09_01_nrms_v8.py --ctrl M7e
+# python scripts/steps/09_01_nrms_v8.py --select
+# python scripts/steps/09_01_nrms_v8.py --freeze-m7d
+# python scripts/steps/09_01_nrms_v8.py --final-dev

@@ -1,9 +1,3 @@
-"""Download SemEval-2007 Task 14 Affective Text (Strapparava & Mihalcea, 2007) and verify its checksum.
-
-Reads:  the SemEval archive (internet, needs curl; sha256 checked).
-Writes: data/external/semeval2007/ (git-ignored).
-Run:    python scripts/steps/01_05_download_semeval.py
-"""
 import _bootstrap  # noqa: F401
 from src.config import SEMEVAL_DIR, SEMEVAL_SPLITS
 from src.emotion.semeval import download_archive, load_semeval, split_files
@@ -19,3 +13,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# to run
+# python scripts/steps/01_05_download_semeval.py

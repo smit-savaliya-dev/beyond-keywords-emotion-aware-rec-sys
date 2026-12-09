@@ -1,4 +1,3 @@
-"""Tests for src/emotion/semeval.py (loading, gold classes, rules, verdict)."""
 import io
 import tarfile
 

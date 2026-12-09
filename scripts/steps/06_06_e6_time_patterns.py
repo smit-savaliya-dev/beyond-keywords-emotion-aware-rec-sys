@@ -1,10 +1,3 @@
-"""E6 (plan v5, exploratory): ranking quality and the emotion gain by time of day and weekday/weekend, and the emotion of clicked items by hour.
-Fit scores are computed with the frozen M2 and M3 settings; valid and dev come from the saved prediction files. No claims, no family.
-
-Reads:  fit, valid and dev behaviours and impressions; saved M2 and M3 per-impression files; the fit M4 feature table (M2 score); spec v5.
-Writes: results/tables/behaviour_e6_*.csv; archive/figures/v5_behaviour/e6_*.png.
-Run:    python scripts/steps/06_06_e6_time_patterns.py
-"""
 import numpy as np
 import pandas as pd
 
@@ -66,3 +59,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# usage
+# python scripts/steps/06_06_e6_time_patterns.py

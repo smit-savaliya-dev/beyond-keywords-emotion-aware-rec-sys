@@ -1,13 +1,3 @@
-"""Equivalence check of the reusable re-ranker (src/ranking/emotion_rerank.py, D124-D125): recompute the Meaning + emotion (M3b+) and Neural +
-emotion (M7d) scores of every VALIDATION impression (14 Nov) with emotion_rerank and its PRESETS, one impression at a time, and compare
-them with the saved scores of the original models. The test day is never read; nothing is trained or rescored.
-
-Reads:  data/processed behaviours, impressions and emotion features (valid only, through src.ranking.behaviour_runs.load_context);
-        results/scores/{M2_sbert,M3b_plus,M7d_nrms_emotion_fusion}__valid.parquet; the saved per-seed M6 validation scores
-        data/processed/nrms_runs/M6_s{42,43,44}/valid_scores.npy; results/per_impression/{M3b_plus,M7d_nrms_emotion_fusion}__valid.parquet.
-Writes: results/tables/rerank_equivalence_valid.json (max absolute score difference, identical scores, mean AUC recomputed vs saved).
-Run:    python scripts/steps/11_04_rerank_equivalence.py
-"""
 import json
 
 import numpy as np
@@ -19,6 +9,8 @@ from src.config import PROCESSED, RESULTS, TABLES
 from src.ranking.emotion_rerank import PRESETS, emotion_rerank
 from src.evaluation.evaluate import evaluate
 from src.utils.provenance import run_info
+
+# re-ranker should give the same scores as saved M3b+ and M7d
 
 MODELS = {"M3b_plus": "meaning_plus_emotion", "M7d_nrms_emotion_fusion": "neural_plus_emotion"}
 SEEDS = [42, 43, 44]                                      # the M7d seed order of the frozen alphas
@@ -92,3 +84,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# usage
+# python scripts/steps/11_04_rerank_equivalence.py

@@ -1,10 +1,3 @@
-"""NRC EmoLex and VAD features (title and abstract weighted) and the classifier-derived go_vad_* features.
-
-Reads:  news.parquet, news_emotion_raw28_weighted.parquet, the NRC lexicons in data/external/nrc/.
-Writes: news_emotion_nrc_features.parquet, news_emotion_go_vad.parquet, news_emotion_lexicon_meta.json,
-        results/tables/lexicon_coverage.json and lexicon_top_words.csv.
-Run:    python scripts/steps/02_03_lexicon_features.py    # CPU, about a minute
-"""
 import argparse
 import json
 from pathlib import Path
@@ -95,3 +88,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# python scripts/steps/02_03_lexicon_features.py

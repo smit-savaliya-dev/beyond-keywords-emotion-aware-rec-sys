@@ -1,4 +1,3 @@
-"""Tests for src/utils/logic_check.py (normalised syntax-tree comparison)."""
 from src.utils.logic_check import differences, digest, normalised_statements
 
 OLD = '''"""Header."""

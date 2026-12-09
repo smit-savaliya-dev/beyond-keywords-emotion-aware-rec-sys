@@ -1,4 +1,3 @@
-"""Tests for src/ranking/congruence.py (user profiles and congruence measures)."""
 import numpy as np
 import pandas as pd
 import pytest

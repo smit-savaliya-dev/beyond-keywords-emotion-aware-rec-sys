@@ -1,11 +1,3 @@
-"""Prove that a change did not alter results: --take stores a manifest and copies, --check compares (floats within 1e-9).
-
-  python scripts/tools/snapshot_results.py --take [--tag NAME]
-  python scripts/tools/snapshot_results.py --check [--tag NAME]
-
-The default tag is pre_cleanup. Tables, frozen settings and processed data are compared with a tolerance;
-scores, per-impression files, boosters and figures are compared byte for byte (hash manifest NAME_hashes.json).
-"""
 import argparse
 import json
 import sys
@@ -64,3 +56,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# python scripts/tools/snapshot_results.py --take [--tag NAME]
+# python scripts/tools/snapshot_results.py --check [--tag NAME]

@@ -1,4 +1,3 @@
-"""Tests for src/evaluation/subgroups.py (fast metrics, group gains with a user bootstrap, trend tests, shuffled labels)."""
 import numpy as np
 import pandas as pd
 import pytest

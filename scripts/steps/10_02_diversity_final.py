@@ -1,23 +1,3 @@
-"""Week 10, task C: does emotion matching narrow what readers see? Diversity of the top 10 of the FINAL models.
-
-Pairs (standard setting): Meaning match vs Meaning + emotion (M2 vs M3b+), LightGBM vs LightGBM + emotion (M4v6_R1 vs M5v6_R1, on valid its
-frozen candidate F3), Neural vs Neural + emotion (M6 vs M7d), Combined ranker vs Combined + emotion with the final neural + emotion (B0_R1 vs
-B1d at w 0.6, task A). Validation (14 Nov) is the main result; the test day (15 Nov) is a secondary, descriptive check from the SAVED test-day
-scores only. No click label of either day is read: the top 10 depends only on the scores and the tie-break order of src.evaluation.evaluate (same seed,
-same impression order; checked against src.evaluation.final_eval.evaluate_with_lists on valid), and every measure uses article features and the reader's
-history.
-
-Per impression, each model's top 10: distinct dominant emotions and their entropy (v2b labels, as emo_div@10), distinct categories and their
-entropy, emotional narrowing (share of the top 10 whose dominant emotion equals the reader's dominant emotion = most frequent v2b label of the
-last 50 history clicks), intra-list emotional distance (mean pairwise cosine distance of the go_pct vectors). Per model: catalogue coverage
-(share of the part's candidate articles that reach any top 10). Emotion model minus twin: user-clustered paired t-test (coverage: bootstrap by
-reader), Holm over all metrics x pairs per part, dz, and the difference in % of the twin.
-
-Reads:  results/scores/<model>__{valid,dev}.parquet; data/processed behaviors (histories), news (category), news_emotion_labels_variants (v2b),
-        news_emotion_features_v2 (go_pct). Writes: results/tables/diversity_final_{valid,test}.csv, diversity_final_per_model.csv;
-        results/figures/4_analysis/{diversity_final,coverage_final}.png (plotted numbers: results/figure_data/4_analysis/, .csv).
-Run:    python scripts/steps/10_02_diversity_final.py [--figures]
-"""
 import sys
 import textwrap
 
@@ -348,3 +328,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# python scripts/steps/10_02_diversity_final.py [--figures]

@@ -1,14 +1,4 @@
-"""Congruence signal on the fit part only: is a candidate closer to the user's history profile when clicked (dz > 0)
-or further away (dz < 0, mood repair)? Descriptive, no model.
-
-Profile = recency-weighted mean (decay 0.9, last 50) of the history item vectors; cold start = corpus mean. Each measure is also
-taken against a generic profile (corpus mean) and a random other user's profile: personal = raw - generic. Shared code:
-src.ranking.congruence.congruence_features.
-
-Reads:  impressions, behaviors, news, news_emotion_features.parquet, news_emotion_weighted.parquet.
-Writes: results/tables/congruence_signal_fit.csv, congruence_signal_by_category_fit.csv, and a meta file.
-Run:    python scripts/steps/03_02_congruence.py
-"""
+# are clicked articles closer to the reader profile than skipped ones?
 import argparse
 import json
 from pathlib import Path
@@ -153,3 +143,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# to run
+# python scripts/steps/03_02_congruence.py

@@ -1,8 +1,4 @@
-"""MIND-small loading and preparation: news, behaviours, one row per candidate (impression) and the integrity checks.
-
-Inputs: data/raw/{train,dev}/news.tsv and behaviors.tsv. Outputs: data/processed/news.parquet, behaviors.parquet,
-impressions.parquet and data_summary.json. Parts: fit is the train split without its last day, valid is that last day, dev is the dev split.
-"""
+# MIND-small: parse, one row per candidate, integrity checks
 import csv
 import json
 

@@ -1,5 +1,3 @@
-"""External validation on SemEval-2007 Task 14 Affective Text (Strapparava & Mihalcea, 2007): loading, gold classes, rules, verdict.
-Headlines only: this validates the title part of the MIND scoring. Trial selects, test reports (D46-D48)."""
 import hashlib
 import html
 import re

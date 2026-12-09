@@ -1,19 +1,3 @@
-"""Week 10, task B: congruence vs contrast. Do readers click articles whose emotion is SIMILAR to their usual emotions, or DIFFERENT?
-
-Fit (9-13 Nov) and validation (14 Nov) only: the test day is never loaded (only the parts in PARTS are read, checked in load()).
-Similarity = the personal emotion match of the final emotion models: cosine(article, reader profile) - cosine(article, corpus mean), profile =
-plain mean of the reader's last 50 known history clicks (the frozen M3b+ window: size 50, decay 1.0); src.ranking.behaviour.window_profiles /
-personal_match, which are built on src.ranking.congruence.user_profiles / cosine_rows (no second version). Readers with an empty history are excluded
-and counted. Every cut-off (similarity deciles, popularity groups, negative / positive reader groups) is fixed on fit and applied to valid.
-
-Reads:  data/processed impressions (fit, valid), behaviors, news (category), news_emotion_features_v2 (go_pct vectors).
-Writes: results/tables/congruence_vs_contrast_{deciles,controls,within_impression,mood_repair,cuts,summary}.csv;
-        results/figures/4_analysis/{congruence_curve,congruence_within_impression,mood_repair}.png and
-        results/figures/6_supporting_evidence/congruence_controls.png (plotted numbers: results/figure_data/, same folder and name, .csv).
-        --profile m7d: congruence_vs_contrast_m7d_profile_*.csv and 6_supporting_evidence/congruence_profile_comparison.png.
-Run:    python scripts/steps/10_01_congruence_contrast.py
-"""
-
 import numpy as np
 import pandas as pd
 
@@ -38,6 +22,7 @@ PART_COLOUR = {"fit": ps.FAMILY_SHADES["LightGBM"][1], "valid": ps.FAMILY_SHADES
 
 
 # ------------------------------------------------------------------------------------------------------------------------ data
+# congruence vs contrast
 def popularity_earlier_days():
     """Clicks of each article on STRICTLY earlier calendar days (fit and valid days only). -> Series by (imp_key, news_id)."""
     i = pd.read_parquet(PROCESSED / "impressions.parquet", columns=["imp_key", "part", "news_id", "label", "time"],
@@ -485,3 +470,6 @@ if __name__ == "__main__":
         if "--figures" not in sys.argv:
             analyse()
         figures()
+
+
+# python scripts/steps/10_01_congruence_contrast.py

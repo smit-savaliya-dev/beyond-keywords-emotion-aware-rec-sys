@@ -1,4 +1,3 @@
-"""Tests for src/models/same_day.py: previous-days-only features never see an event of the row's own day."""
 import numpy as np
 import pandas as pd
 import pytest

@@ -1,4 +1,3 @@
-"""Tests for src/evaluation/where_it_helps.py (RQ5 breakdowns)."""
 import numpy as np
 import pandas as pd
 

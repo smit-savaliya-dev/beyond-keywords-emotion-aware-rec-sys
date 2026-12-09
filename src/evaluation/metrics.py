@@ -1,11 +1,8 @@
-"""Per-impression ranking metrics (official MIND definitions).
-
-Inputs: labels and scores of one impression. Outputs: AUC, MRR, nDCG, precision, recall and hit rate at 5 and 10.
-"""
 import numpy as np
 from scipy.stats import rankdata
 
 
+# official MIND definitions (AUC, MRR, nDCG)
 def auc(labels, scores):
     """Area under the ROC curve of one impression (average ranks for ties); NaN if one label class is missing."""
     labels = np.asarray(labels, dtype=float)

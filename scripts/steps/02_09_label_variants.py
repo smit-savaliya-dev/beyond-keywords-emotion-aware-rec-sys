@@ -1,10 +1,3 @@
-"""Stance-excluded labelling variants (D38): v2b ignores approval and disapproval, v2c also realization.
-
-Reads:  news_emotion_raw28_v2.parquet and emotion_v2_choice.json (no GPU).
-Writes: news_emotion_labels_variants.parquet, results/tables/emotion_label_variants_grid.csv and its meta file.
-Reporting labels only: soft model features do not change. The variant is chosen on the SemEval trial split (D47).
-Run:    python scripts/steps/02_09_label_variants.py
-"""
 import argparse
 import json
 from pathlib import Path
@@ -56,3 +49,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# usage
+# python scripts/steps/02_09_label_variants.py

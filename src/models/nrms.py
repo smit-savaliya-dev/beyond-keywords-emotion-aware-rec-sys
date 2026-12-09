@@ -1,15 +1,4 @@
-"""NRMS (Wu et al., 2019) for M6, and its emotion variants for M7 (plan v6, stages 3 and 4).
-
-News encoder: word embeddings -> dropout -> multi-head self-attention (16 heads x 16 dims) -> dropout -> additive attention (query 200) -> 256-d.
-User encoder: multi-head self-attention over the clicked-news vectors -> additive attention. Score = dot(user, news).
-M7a adds a small linear projection of the item emotion vector to every news vector; M7b adds g(user) * w * cos(user emotion profile, item emotion),
-with g a small gate on the user's emotional consistency and history length; M7c does both. M7ctrl uses item emotion vectors permuted across items.
-Plan v8: M7e adds (w0 + w1 * consistency) * z(personal match), the personal match standardised with fit statistics; M7f adds the M7a
-projection too. Their emotion parameters are listed by emotion_parameters() so they can get their own learning rate.
-
-Inputs: token ids of every title, history rows, candidate rows with labels. Outputs: trained weights and scores per candidate.
-Training uses one clicked candidate plus K non-clicks sampled from the same impression (softmax cross-entropy over K + 1).
-"""
+# NRMS (Wu et al., 2019) + the emotion variants used for M7
 import math
 
 import numpy as np

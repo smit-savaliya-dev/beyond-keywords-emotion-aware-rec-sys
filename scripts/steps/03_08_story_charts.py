@@ -1,9 +1,3 @@
-"""The eight story charts on the data and emotion layer, and the data behind them.
-
-Reads:  saved item-level emotion files and fit/valid result tables. No clicks are loaded and dev is never read.
-Writes: archive/figures/basic/*.png and results/tables/story_*.csv.
-Run:    python scripts/steps/03_08_story_charts.py
-"""
 import argparse
 import json
 from pathlib import Path
@@ -146,3 +140,5 @@ STORY_TITLES = {3: "Abstracts reach higher emotion intensity than titles", 4: "E
 
 if __name__ == "__main__":
     main()
+
+# python scripts/steps/03_08_story_charts.py

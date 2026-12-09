@@ -1,4 +1,3 @@
-"""Tests for src/emotion/diagnostics.py (item-level emotion diagnostics)."""
 import numpy as np
 import pandas as pd
 import pytest

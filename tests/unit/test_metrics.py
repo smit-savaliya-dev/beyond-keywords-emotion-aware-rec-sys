@@ -1,5 +1,4 @@
-"""Tests for src/evaluation/metrics.py: hand-worked lists, sklearn AUC with ties, the official MIND MRR and nDCG code, and lists
-shorter than k. Every model is scored with these functions, so they are checked first."""
+# small hand worked lists, checked against sklearn too
 import numpy as np
 import pytest
 from sklearn.metrics import roc_auc_score

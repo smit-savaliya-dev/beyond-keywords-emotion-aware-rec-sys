@@ -1,4 +1,4 @@
-# Beyond Keywords: Does Emotional Context Improve Engagement-Based Ranking in Recommender Systems? Evidence from a Comparison of Ranking Models with and without Emotion on Microsoft News Click Logs
+# Beyond Keywords: Does Emotion Improve Engagement-Based Ranking in Recommender Systems?
 
 **Does matching the emotional tone of a news article to the emotions of a reader's recent clicks rank news better than matching the content alone?**
 
@@ -65,10 +65,10 @@ once on a later test day of real click logs.
 
 ## Research question, sub-questions and objectives
 
-**Research question.** To what extent does incorporating emotional context, by matching the emotional tone of candidate items to the
+**Research question.** *To what extent does incorporating emotional context, by matching the emotional tone of candidate items to the
 emotional profile of user's recent clicks, improve engagement-based ranking performance beyond content matching, compared with semantic,
 gradient-boosted, neural and blended rankers that differ only in the emotion signal, and with keyword and popularity baselines, when
-evaluated on real user click logs?
+evaluated on real user click logs?*
 
 - **SQ1:** Does a reader-item emotion signal exist in click behaviour, and do readers prefer emotionally similar or contrasting content?
 - **SQ2:** Does including the signal improve each ranker family over its twin, consistently over time?
@@ -410,8 +410,8 @@ r.order, r.rank_change, r.emotion_contribution
 
 ## Citation and acknowledgements
 
-> Savaliya, S.G. (2026) *Beyond Keywords: Does Emotional Context Improve Engagement-Based Ranking in Recommender Systems? Evidence from a
-> Comparison of Ranking Models with and without Emotion on Microsoft News Click Logs*. MSc Research Practicum, MSc in Data Analytics.
+> Savaliya, S.G. (2026) *Beyond Keywords: Does Emotion Improve Engagement-Based Ranking in Recommender Systems?* MSc Research Practicum,
+> MSc in Data Analytics.
 > School of Computing, National College of Ireland.
 
 Built on: MIND (Wu et al., 2020), GoEmotions (Demszky et al., 2020), NRC EmoLex (Mohammad and Turney, 2013) and NRC VAD (Mohammad, 2018),

@@ -1,9 +1,3 @@
-"""Title-weight and threshold grid on the saved raw 28 scores (no GPU), with selection rule D30.
-
-Reads:  impressions, behaviors, news_emotion_raw28_title.parquet and _abstract.parquet (fit and valid; dev is never read).
-Writes: results/tables/emotion_v2_grid.csv, emotion_v2_weight_congruence.csv, emotion_v2_choice.json.
-Run:    python scripts/steps/02_07_v2_grid.py
-"""
 import argparse
 import json
 from pathlib import Path
@@ -99,3 +93,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# to run
+# python scripts/steps/02_07_v2_grid.py

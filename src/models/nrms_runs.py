@@ -1,9 +1,3 @@
-"""Data preparation, training (checkpointed, resumable, AMP) and scoring for NRMS M6 and M7 (plan v6).
-
-Inputs: news titles (tokenised with the cached all-mpnet-base-v2 tokenizer; its input embeddings initialise the word embeddings, D80),
-the GoEmotions raw scores and VAD values, and one part's candidates and histories from src.ranking.behaviour_runs.
-Outputs: per-epoch checkpoints and logs in data/processed/nrms_runs/<run>/, and one score per candidate row in harness order.
-"""
 import json
 import time
 from dataclasses import dataclass

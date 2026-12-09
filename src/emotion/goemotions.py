@@ -1,8 +1,4 @@
-"""GoEmotions (28 labels) -> 6 emotion classes, plus resumable corpus labelling.
-
-Inputs: news texts and the SamLowe/roberta-base-go_emotions classifier. Outputs: raw 28-label scores and a 6-class table;
-labelling writes chunks, so an interrupted run resumes.
-"""
+#GoEmotions 28 labels mapped to 6 classes, labelling can resume
 import hashlib
 import json
 

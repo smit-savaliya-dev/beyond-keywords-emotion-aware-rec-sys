@@ -1,12 +1,3 @@
-"""Do the results change if go_pct_* percentiles are fitted on train-split items only? (Q03, D40)
-
-Reruns the 8 go_pct_* click signals and cong_pct_cos on fit and valid (dev is never read) and compares dz with the current
-features. The current features stay in use; this is a robustness check.
-
-Reads:  impressions, behaviors, news_emotion_features_v2.parquet, emotion_signal_v2.csv, data/raw/train/news.tsv.
-Writes: results/tables/percentile_robustness.csv and percentile_robustness_meta.json.
-Run:    python scripts/steps/03_07_percentile_robustness.py
-"""
 import argparse
 import json
 from pathlib import Path
@@ -74,3 +65,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# usage
+# python scripts/steps/03_07_percentile_robustness.py

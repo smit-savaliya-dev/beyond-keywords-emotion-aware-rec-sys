@@ -1,9 +1,3 @@
-"""Shared run context for the week-7 experiments: one part's candidates, profiles, emotion vectors and M2 scores, plus the M3-style
-fusion and fast evaluation used by every experiment script.
-
-Inputs: data/processed tables and the saved M2 scores (valid, dev) or the M4 feature table (fit, which holds the same M2 score).
-Outputs: a Context object; fused scores; per-impression metric tables (AUC identical to the harness).
-"""
 from dataclasses import dataclass
 
 import numpy as np

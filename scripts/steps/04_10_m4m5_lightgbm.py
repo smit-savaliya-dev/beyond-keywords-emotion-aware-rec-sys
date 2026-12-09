@@ -1,13 +1,3 @@
-"""M4 LightGBM (no emotion), M5 = M4 + emotion (spec v4), and M5-all (robustness, valid only). D63-D67.
-
-Reads:  impressions and the feature tables from 04_09.
-Writes: --tune: frozen settings of M4, M5 and M5-all, results/tables/m4m5_tuning_valid.csv, m4m5_seed_variability_valid.csv,
-        m4m5_meta.json, boosters in data/processed/ltr_models/, valid scores and per-impression files. Stops if a D67 check fails.
-        --final-dev: dev files for M4 or M5, a summary.csv row and a runs_log.csv row; the frozen booster is loaded, never retrained.
-Run:    python scripts/steps/04_10_m4m5_lightgbm.py --tune             # valid only: 8 configs per model, seeds, shuffled control, checks
-        python scripts/steps/04_10_m4m5_lightgbm.py --tune --resume    # reuse finished runs after an interruption
-        python scripts/steps/04_10_m4m5_lightgbm.py --final-dev --model M4_lightgbm    # once, by hand
-"""
 import argparse
 import json
 import sys
@@ -171,3 +161,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# python scripts/steps/04_10_m4m5_lightgbm.py --tune
+# python scripts/steps/04_10_m4m5_lightgbm.py --tune --resume
+# python scripts/steps/04_10_m4m5_lightgbm.py --final-dev --model M4_lightgbm

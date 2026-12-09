@@ -1,7 +1,3 @@
-"""Agreement between emotion labels: Cohen's kappa with a bootstrap interval, accuracy and macro-F1.
-
-Inputs: two label lists (reference and prediction). Outputs: a dict of agreement numbers, or a table for several sources.
-"""
 import warnings
 
 import numpy as np

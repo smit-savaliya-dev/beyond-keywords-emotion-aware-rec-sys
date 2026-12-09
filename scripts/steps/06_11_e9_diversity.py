@@ -1,11 +1,3 @@
-"""E9 (plan v5): does emotion matching narrow what users see? Emotion diversity (distinct v2b labels) and category diversity (distinct
-categories) of each model's top 10 per impression, valid and dev, from the saved prediction files. Paired t-tests against M2. Descriptive.
-
-Reads:  saved scores of M2, M3, M3b+, M4, M5b; news categories; v2b labels; impressions.
-Writes: results/tables/behaviour_e9_diversity.csv; archive/figures/v5_behaviour/e9_diversity.png.
-Not a pipeline step: it reads saved dev result files.
-Run:    python scripts/steps/06_11_e9_diversity.py
-"""
 import numpy as np
 import pandas as pd
 
@@ -54,3 +46,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# usage
+# python scripts/steps/06_11_e9_diversity.py

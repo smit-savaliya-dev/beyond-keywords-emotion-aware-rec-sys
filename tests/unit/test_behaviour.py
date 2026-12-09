@@ -1,4 +1,3 @@
-"""Tests for src/ranking/behaviour.py (consistency, windows, same-day profiles, drift, exposure, personas) and its leakage rules."""
 import numpy as np
 import pandas as pd
 import pytest

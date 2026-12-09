@@ -1,11 +1,3 @@
-"""Where do the emotion features rank inside M5? LightGBM gain importance and mean |pred_contrib| on seeded valid impressions (D68).
-Dev is never read.
-
-Reads:  data/processed/ltr_features_valid.parquet and the frozen M5 booster.
-Writes: results/tables/m5_feature_importance.csv, m5_feature_importance_meta.json, archive/figures/results/m5_feature_importance.png (the earlier
-        week-4 M5, not a final model, so its chart is with the other week-6 results charts).
-Run:    python scripts/steps/05_03_feature_importance.py
-"""
 import json
 
 import pandas as pd
@@ -40,3 +32,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# python scripts/steps/05_03_feature_importance.py

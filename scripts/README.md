@@ -2,8 +2,8 @@
 
 Entry points here: `run_pipeline.py`, `show_results.py`, `demo.py`. The numbered scripts (sections 01-11 below) are in **`steps/`**, run
 as `python scripts/steps/<name>.py`; helpers are in `tools/`. Thin scripts in run order; all logic is in `src/`. Step id = file name
-without `.py`. Each script's docstring lists what it reads, writes
-and its options. **Kind:** *pipeline* = run by `python scripts/run_pipeline.py` (fit and validation only); *by hand* = run once in order,
+without `.py`. The run commands of each script are listed at the end of the file.
+**Kind:** *pipeline* = run by `python scripts/run_pipeline.py` (fit and validation only); *by hand* = run once in order,
 outside the pipeline; *tool* = helper. **Test day:** how the script touches the test day (15 Nov), if at all.
 
 

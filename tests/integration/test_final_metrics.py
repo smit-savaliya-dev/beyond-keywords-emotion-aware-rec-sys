@@ -1,4 +1,3 @@
-"""Final multi-metric tables (scripts/steps/08_03_final_metrics.py, src/evaluation/final_eval.py) and the final chart set (scripts/steps/07_07_final_figures.py)."""
 import importlib
 import sys
 

@@ -1,7 +1,3 @@
-"""RQ5, descriptive: where one model differs from another on dev (D56, D68). Nothing here selects or changes a model.
-
-Inputs: per-impression AUC differences, histories and item labels. Outputs: breakdown tables and example impressions.
-"""
 import numpy as np
 import pandas as pd
 

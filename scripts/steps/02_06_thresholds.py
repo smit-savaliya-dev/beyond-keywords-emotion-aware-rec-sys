@@ -1,9 +1,3 @@
-"""Item-level threshold sensitivity (no labels, no clicks): class shares on the full corpus for every pre-declared threshold.
-
-Reads:  news_emotion_raw28_weighted.parquet, news_emotion_features.parquet, news_emotion_weighted.parquet.
-Writes: results/tables/emotion_threshold_neutral_share.csv and its meta file.
-Run:    python scripts/steps/02_06_thresholds.py
-"""
 import argparse
 import json
 from pathlib import Path
@@ -46,3 +40,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# python scripts/steps/02_06_thresholds.py

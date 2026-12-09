@@ -1,8 +1,3 @@
-"""EDA figures for MIND-small: six individual captioned PNGs plus one combined overview.
-
-Inputs: news, behaviours and impressions of the fit part, and data_summary.json (dev is never read).
-Outputs: PNGs in results/figures/5_eda/ and eda_stats.json in results/figure_data/5_eda/.
-"""
 import json
 import textwrap
 

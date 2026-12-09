@@ -1,10 +1,4 @@
-"""Check that this computer can run the project, and say what is missing and how to get it. Reads nothing large and writes nothing.
-
-Reports: Python version, the packages in requirements.txt, GPU, memory and disk, the datasets and saved files, and which run level is
-possible: 1 = tests, summaries and charts from saved tables (no data needed); 2 = the CPU smoke pipeline (needs MIND-small);
-3 = the full pipeline (also the NRC lexicons; a GPU makes the scoring steps hours instead of days).
-Run:    python scripts/tools/check_setup.py
-"""
+# check this machine can run the project (python, packages, gpu, disk)
 import importlib.metadata as md
 import platform
 import re
@@ -126,3 +120,5 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+# python scripts/tools/check_setup.py

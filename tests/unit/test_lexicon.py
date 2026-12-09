@@ -1,4 +1,3 @@
-"""Tests for src/emotion/lexicon.py (NRC loaders, tokeniser, lexicon features)."""
 import numpy as np
 import pytest
 

@@ -1,16 +1,3 @@
-"""Week 10, task A (secondary result): Combined + emotion rebuilt with the final neural + emotion model (M7d).
-
-B1d = w z(LightGBM + emotion) + (1 - w) z(Neural + emotion, M7d), z-scores within each impression, the same recipe as B0 / B1
-(scripts/steps/07_04_blends.py). Main comparison: B1d vs B0_R1 at the SAME weight, B0_R1's valid-chosen w (v7_blends_choice.json). B1d at its own
-best valid weight is reported too, labelled optimistic. No model is trained or rerun: only saved score files are blended.
-
-Modes:
-  python scripts/steps/09_02_combined_m7d.py            validation only (14 Nov): results/tables/combined_m7d_valid.csv, combined_m7d_valid_weights.csv
-  python scripts/steps/09_02_combined_m7d.py --test     the ONE test-day read (15 Nov), allowed only after the freeze entry D111 is committed;
-                                               writes combined_m7d_test.csv, the B1d score files, one new row in all_versions_full.csv
-                                               and results/frozen/B1d_test_read.json (a second --test run refuses)
-  python scripts/steps/09_02_combined_m7d.py --figure   the figure (results/figures/3_results/combined_m7d_comparison.png) from the saved CSVs only
-"""
 import argparse
 import importlib
 import json
@@ -265,3 +252,7 @@ if __name__ == "__main__":
         figure()
     else:
         validation()
+
+# python scripts/steps/09_02_combined_m7d.py
+# python scripts/steps/09_02_combined_m7d.py --test
+# python scripts/steps/09_02_combined_m7d.py --figure

@@ -1,4 +1,3 @@
-"""Week 10: Combined + emotion with M7d (task A), congruence vs contrast (task B), diversity with the final models (task C)."""
 import json
 import subprocess
 

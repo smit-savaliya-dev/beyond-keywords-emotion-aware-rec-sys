@@ -1,9 +1,3 @@
-"""One naming and colour scheme for every final chart (scripts/steps/07_07_final_figures.py).
-
-Charts never show an internal code alone: DISPLAY gives the plain name. Colours are colour-blind safe (Okabe-Ito):
-grey = baselines, blue = without emotion, orange = with emotion, light grey (+ the words "not significant") = Holm p > 0.05,
-vermilion = a significant loss.
-"""
 import textwrap
 import time
 from pathlib import Path

@@ -1,12 +1,3 @@
-"""Stages 3-4 (plan v6): NRMS M6 and the emotion variants M7a/b/c and M7ctrl. Trained on fit (days 9-13) with early stopping on valid
-(fold F4); 3 seeds each; checkpointed and resumable. --final-dev scores dev once per model with the 3 seeds' best checkpoints (mean).
-
-Reads:  news titles, emotion tables, fit and valid (and for --final-dev dev) candidates and histories.
-Writes: data/processed/nrms_runs/<model>_s<seed>/; results/tables/v6_nrms_*.csv; valid (and dev) scores and per-impression files.
-Run:    python scripts/steps/07_03_nrms.py --train M6 M7a M7b M7c      # any subset; resumes finished epochs
-        python scripts/steps/07_03_nrms.py --ctrl M7b                  # the control for the selected variant
-        python scripts/steps/07_03_nrms.py --final-dev M6 M7b M7ctrl   # once, after the frozen markers are in docs/decisions.md
-"""
 import argparse
 import json
 
@@ -145,3 +136,9 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# to run
+# python scripts/steps/07_03_nrms.py --train M6 M7a M7b M7c
+# python scripts/steps/07_03_nrms.py --ctrl M7b
+# python scripts/steps/07_03_nrms.py --final-dev M6 M7b M7ctrl

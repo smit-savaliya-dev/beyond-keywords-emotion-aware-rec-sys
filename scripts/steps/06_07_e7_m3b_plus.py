@@ -1,13 +1,3 @@
-"""E7a (plan v5): M3b+ = M2 + emotion with the best pre-declared combination of the E1 and E2 findings, chosen on valid in a fixed order:
-(1) the E2 history window, (2) the same-day blend if the E2 value rule kept it, (3) alpha per consistency tertile if it beats alpha 0.8 on
-valid (p < 0.05), else 0.8. Frozen, then dev once.
-
-Reads:  valid (and, for --final-dev, dev) behaviours and impressions; saved M2 scores; behaviour_e1_meta.json, behaviour_e2_choice.json; spec v5.
-Writes: --tune: results/frozen/M3b_plus.json, valid scores and per-impression files, behaviour_e7_m3bp_valid.csv and _meta.json.
-        --final-dev: dev files, a summary.csv row, a runs_log.csv row, behaviour_e7_m3bp_dev_meta.json (same-day coverage on dev).
-Run:    python scripts/steps/06_07_e7_m3b_plus.py --tune
-        python scripts/steps/06_07_e7_m3b_plus.py --final-dev    # once, after the frozen marker is in docs/decisions.md
-"""
 import argparse
 import json
 
@@ -115,3 +105,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# python scripts/steps/06_07_e7_m3b_plus.py --tune
+# python scripts/steps/06_07_e7_m3b_plus.py --final-dev

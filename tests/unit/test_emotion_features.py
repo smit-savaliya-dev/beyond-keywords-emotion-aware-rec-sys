@@ -1,4 +1,3 @@
-"""Tests for src/emotion/emotion_features.py (weighted title/abstract features)."""
 import json
 
 import numpy as np

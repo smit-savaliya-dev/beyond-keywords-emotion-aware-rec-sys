@@ -1,11 +1,3 @@
-"""M0 popularity: Beta-smoothed item CTR (clicks + a*p) / (shown + a) towards the global CTR p; unseen items get p.
-
-Reads:  impressions (click statistics from fit; fit + valid for the dev run).
-Writes: --tune: results/frozen/M0_popularity.json, results/tables/m0_popularity_tuning_valid.csv, valid scores and per-impression files.
-        --final-dev: dev scores, per-impression file, a summary.csv row and a runs_log.csv row.
-Run:    python scripts/steps/04_01_m0_popularity.py --tune         # valid only: picks a by valid AUC (part of the pipeline)
-        python scripts/steps/04_01_m0_popularity.py --final-dev    # once, by hand, with the frozen a
-"""
 import argparse
 import json
 from pathlib import Path
@@ -78,3 +70,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# usage
+# python scripts/steps/04_01_m0_popularity.py --tune
+# python scripts/steps/04_01_m0_popularity.py --final-dev

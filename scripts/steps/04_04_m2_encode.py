@@ -1,9 +1,3 @@
-"""Encode every news item with all-mpnet-base-v2, one cache per text variant (D50). GPU, resumable, no labels involved.
-
-Reads:  data/processed/news.parquet.
-Writes: sbert_title.npy, sbert_text.npy with their id tables, and sbert_meta.json (chunks in sbert_chunks_*/).
-Run:    python scripts/steps/04_04_m2_encode.py
-"""
 import argparse
 import json
 from pathlib import Path
@@ -44,3 +38,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# python scripts/steps/04_04_m2_encode.py

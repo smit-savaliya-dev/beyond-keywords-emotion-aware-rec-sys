@@ -1,13 +1,3 @@
-"""Score titles and abstracts separately with GoEmotions, combine them with the field weights, build go_* features.
-
-Reads:  data/processed/news.parquet and the combined baseline files (never touched).
-Writes: news_emotion_raw28_{title,abstract,weighted}.parquet, news_emotion_weighted.parquet, news_emotion_go_features.parquet,
-        news_emotion_weighted_meta.json, results/tables/emotion_weighted_vs_combined.json (chunks in emotion_chunks_title/, _abstract/).
-Run:    python scripts/steps/02_02_score_fields.py --measure    # token lengths (CPU)
-        python scripts/steps/02_02_score_fields.py --smoke      # 12 items and a GPU memory check, writes nothing
-        python scripts/steps/02_02_score_fields.py              # full run, resumable
-        python scripts/steps/02_02_score_fields.py --report     # combined vs weighted summary from saved files
-"""
 import argparse
 import json
 from pathlib import Path
@@ -167,3 +157,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# python scripts/steps/02_02_score_fields.py --measure
+# python scripts/steps/02_02_score_fields.py --smoke
+# python scripts/steps/02_02_score_fields.py
+# python scripts/steps/02_02_score_fields.py --report
